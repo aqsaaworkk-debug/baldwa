@@ -6,11 +6,15 @@
 .contact-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
 /* Placeholder text style, also used by Projects.tsx */
 .ph{color:var(--gold-deep);font-size:.95em}
+/* Card variant (Contact page hero): the form alone, on solid almond so it reads over both the blue band and the page */
+.contact--card{padding:0;overflow:visible}
+.contact--card .contact-in{display:block}
+.contact--card .enq{max-width:none;justify-self:auto;border:0;background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 40px 80px -40px rgba(28,40,54,.55)}
 
 .contact-head .eyebrow{color:var(--gold-deep)}
 .contact-head h2{margin-top:16px;max-width:12ch;font-size:clamp(36px,4.4vw,66px);line-height:1.05}
 .contact-head h2 em{color:var(--gold-deep)}
-.contact-head .lede{margin-top:20px;font-size:18px}
 
 /* Form panel */
 .enq{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;max-width:600px;justify-self:end;width:100%;
@@ -48,11 +52,10 @@
 .form-note.err{color:#a3270f}
 
 /* On the blue smoke canvas (html.tone-light, PageTone.tsx): light text, light hairlines */
-.contact-head :is(.eyebrow,h2,h2 em,.lede),.fld label,.fld-l,.fld i,.fld input,.fld textarea,.chips label,.form-note{transition:color .6s,border-color .6s,background-color .25s}
+.contact-head :is(.eyebrow,h2,h2 em),.fld label,.fld-l,.fld i,.fld input,.fld textarea,.chips label,.form-note{transition:color .6s,border-color .6s,background-color .25s}
 html.tone-light .contact-head .eyebrow{color:var(--paper)}
 html.tone-light .contact-head h2{color:#fff}
 html.tone-light .contact-head h2 em,html.tone-light .fld i{color:var(--gold)}
-html.tone-light .contact-head .lede{color:rgba(242,237,231,.88)}
 html.tone-light :is(.fld label,.fld-l){color:rgba(242,237,231,.82)}
 html.tone-light :is(.fld input,.fld textarea){color:#fff;border-bottom-color:rgba(242,237,231,.4)}
 html.tone-light :is(.fld input,.fld textarea):focus{border-bottom-color:#fff}
@@ -69,7 +72,6 @@ html.tone-light .form-note.err{color:#ffd0c2}
 }
 @media (max-width:560px){
   .enq{grid-template-columns:1fr}
-  .contact-head .lede{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){
   .fld input,.fld textarea,.chips label,.btn-pop,.btn-pop svg{transition:none}

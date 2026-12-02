@@ -6,7 +6,7 @@ import { hasWebGL, prefersReducedMotion } from '@/lib/dom';
 import { createCloudReveal } from '@/lib/journey/cloudReveal2d';
 import { CHAPTERS, SCREENS, journey, lerp, pickQuality, range, smooth, stageT, type Quality } from '@/lib/journey/stages';
 import { BRAND, HOME } from '@/data/site';
-import { CLIPS, DRONE, FILM_CHAPTERS, FILM_SCREENS, HERO_FILM, JOIN, PART, clipTimes, droneAt, filmAt, filmT } from '@/lib/journey/film';
+import { CLIPS, DRONE, FILM_CHAPTERS, FILM_SCREENS, HERO_CLOUDS, HERO_FILM, JOIN, PART, clipTimes, droneAt, filmAt, filmT } from '@/lib/journey/film';
 
 // Opening scroll journey. A tall section with a sticky stage; one scrubbed ScrollTrigger
 // writes the master progress (journey.p) and everything else follows from that number.
@@ -43,12 +43,22 @@ const PUFFS = [
 // busy only queues work); when a seek lands and the target has moved on, it seeks again.
 function scrubber(v: HTMLVideoElement) {
   let target = 0;
+  let raf = 0;
   const go = () => {
-    if (v.readyState >= 1 && !v.seeking && Math.abs(v.currentTime - target) > 1 / 60) v.currentTime = target;
+    if (raf || v.seeking) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      // The source is 30 fps. Seeking between source frames adds decoder work without producing
+      // a different visible frame, so cap assignments to one per paint and one source frame.
+      if (v.readyState >= 1 && !v.seeking && Math.abs(v.currentTime - target) >= 1 / 30) v.currentTime = target;
+    });
   };
   v.addEventListener('seeked', go);
   v.addEventListener('loadedmetadata', go);
-  return { set(t: number) { target = t; go(); }, destroy() { v.removeEventListener('seeked', go); v.removeEventListener('loadedmetadata', go); } };
+  return {
+    set(t: number) { target = t; go(); },
+    destroy() { cancelAnimationFrame(raf); v.removeEventListener('seeked', go); v.removeEventListener('loadedmetadata', go); },
+  };
 }
 
 export default function Journey() {
@@ -88,19 +98,27 @@ export default function Journey() {
       return gsap.to(img, { x: i % 2 ? -26 : 26, y: i % 2 ? 8 : -8, duration: 7 + i * 1.3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     });
     const enter = gsap.timeline({ paused: true });
-    if (film) enter.from($('.film-title-in'), { opacity: 0, y: 34, duration: 1.4, ease: 'expo.out', stagger: .12 }, .5);
-    else enter
+    if (film) {
+      enter.from($('.film-title-in'), { opacity: 0, y: 34, duration: 1.4, ease: 'expo.out', stagger: .12 }, .5);
+      if (SINGLE) enter.from($('.sky-in'), { opacity: 0, scale: 1.12, y: 50, duration: 2, ease: 'power3.out', stagger: { each: .12, from: 'end' } }, 0);
+    } else enter
       .from($('.sky-in'), { opacity: 0, scale: 1.18, y: 70, duration: 2.2, ease: 'power3.out', stagger: { each: .12, from: 'end' } })
       .from(deck, { opacity: 0, duration: 1.4, ease: 'power2.out' }, 0);
+    // Keep the 20 MB film from competing with the poster, fonts and intro. The logo animation gives
+    // us a natural preload window; section/hash arrivals skip the intro and start it immediately.
+    const loadA = () => {
+      const v = clipA.current;
+      if (film && v && v.preload !== 'auto') { v.preload = 'auto'; v.load(); }
+    };
     const html = document.documentElement;
     let mo: MutationObserver | null = null;
     if (html.classList.contains('intro-on')) {
       mo = new MutationObserver(() => {
         if (html.classList.contains('intro-on')) return;
-        mo?.disconnect(); mo = null; enter.play();
+        mo?.disconnect(); mo = null; loadA(); enter.play();
       });
       mo.observe(html, { attributes: true, attributeFilter: ['class'] });
-    } else enter.progress(1);
+    } else { loadA(); enter.progress(1); }
 
     // film: two scrubbed clips. B starts loading once A has its first frames.
     const a = film && clipA.current ? scrubber(clipA.current) : null;
@@ -136,8 +154,18 @@ export default function Journey() {
         gsap.set($('.journey-cue'), { opacity: title });
         gsap.set($('.film-title'), { autoAlpha: title, y: -40 * (1 - title) });
         gsap.set($('.film-scrim'), { autoAlpha: .35 + .65 * title });
+        // the photo clouds over the first frame part as you scroll, while the film dives through its own clouds
+        const open = range(p, HERO_CLOUDS.part[0], HERO_CLOUDS.part[1]);
+        setPuffs(open, 0);
+        gsap.set(deck, { scale: 1 + .12 * smooth(open), opacity: 1 - smooth(range(open, .1, .7)) });
+        gsap.set(sky, { autoAlpha: open >= 1 ? 0 : 1 });
+        // film time: its cloud opening is spread over the first stretch of scroll, the rest plays on evenly
         const d = clipA.current?.duration ?? 0;
-        a?.set(Number.isFinite(d) ? Math.min(p, .998) * d : 0);
+        if (Number.isFinite(d) && d > 0) {
+          const { film: fp, cloudTime: ct } = HERO_CLOUDS;
+          const t = p < fp ? (p / fp) * ct : ct + ((p - fp) / (1 - fp)) * (d - ct);
+          a?.set(Math.min(t, .998 * d));
+        } else a?.set(0);
         return;
       }
       const intro = 1 - range(film ? filmT('hero', p) : stageT('logo', p), 0, .5);
@@ -203,23 +231,23 @@ export default function Journey() {
         {mode === '3d' && quality && <JourneyScene quality={quality} active={visible} />}
         {mode === '2d' && <canvas ref={canvas2d} role="img" aria-label="Clouds parting above an empty plot in a green neighbourhood" />}
         {mode === 'film' && HERO_FILM && SINGLE && (
-          <video className="film-clip" ref={clipA} src={HERO_FILM.src} poster={HERO_FILM.poster} muted playsInline preload="auto" role="img"
-            aria-label="Clouds part over a lake to reveal an empty plot; the blueprint of a building rises, construction follows, and the finished building and its model appear" />
+          <video className="film-clip" ref={clipA} src={HERO_FILM.src} poster={HERO_FILM.poster} muted playsInline preload="none" role="img"
+            aria-label="Clouds part and the camera dives to a plot on a lake shore; construction rises, the finished building appears, and its model sits on a desk" />
         )}
         {mode === 'film' && !SINGLE && <>
-          <video className="film-clip" ref={clipA} src={CLIPS.a.src} muted playsInline preload="auto" aria-hidden="true" />
+          <video className="film-clip" ref={clipA} src={CLIPS.a.src} muted playsInline preload="none" aria-hidden="true" />
           <video className="film-clip" ref={clipB} src={CLIPS.b.src} muted playsInline preload="none" role="img"
             aria-label="An empty plot beside a road; the founder walks onto it and the outline of the building rises" />
         </>}
         {/* eslint-disable @next/next/no-img-element */}
         {mode === 'still' && (HERO_FILM && SINGLE
-          ? <img className="journey-still" src={HERO_FILM.poster} alt="Clouds over a lake and hills at sunrise, with a plot of land on the shore" />
+          ? <img className="journey-still" src={HERO_FILM.poster} alt="Sunlit clouds parting over a lake and hills at dawn" />
           : USE_FILM
           ? <img className="journey-still" src={`${IMG}/plot.webp`} alt="An empty plot beside a road, with houses and trees around it" />
           : <img className="journey-still" src={`${IMG}/site.webp`} alt="A wide, empty plot beside a road in a green neighbourhood, seen from above" />)}
-        {live && mode !== 'film' && (
-          <div className="journey-sky" aria-hidden="true">
-            <img className="sky-land" src={`${IMG}/land.webp`} alt="" />
+        {live && (mode !== 'film' || SINGLE) && (
+          <div className={`journey-sky${mode === 'film' ? ' film-sky' : ''}`} aria-hidden="true">
+            {mode !== 'film' && <img className="sky-land" src={`${IMG}/land.webp`} alt="" />}
             <img className="sky-deck" src={`${IMG}/cloud-deck.webp`} alt="" />
             {PUFFS.map((c, i) => (
               <div className="sky-puff" key={i} style={{ left: `${c.x}%`, top: `${c.y}%`, '--w': c.w } as CSSProperties}>
@@ -234,11 +262,9 @@ export default function Journey() {
           {/* hero title (the page's H1 from the SEO brief): large type on the left, small spaced line under it */}
           <div className="film-title">
             <h1 className="film-title-in">{HOME.h1}</h1>
-            <p className="film-title-in">{BRAND.name} · Architecture · BIM engineering · Interior design</p>
+            <p className="film-title-in">{BRAND.name} · Architecture · BIM engineering · PMC</p>
           </div>
         </>}
-        {/* the bottom of the opening melts into the page canvas */}
-        <div className="journey-fade" aria-hidden="true" />
         <p className="journey-cue" aria-hidden="true">Scroll to begin</p>
         {chapters.map((c) => (
           <div className="journey-caption" key={c.id} data-chapter={c.id}>

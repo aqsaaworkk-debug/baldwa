@@ -1,6 +1,7 @@
 'use client';
 import { useRef } from 'react';
-import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
+import { gsap, ScrollTrigger, useGSAP, relayout } from '@/lib/gsap';
+import { useNearViewport } from '@/lib/dom';
 
 // Five stages along one hand-drawn route. `phase`, `text` and `tags` are the studio's existing process copy.
 const STAGES = [
@@ -40,6 +41,7 @@ const PIN_H = 26;           // height of the marker pins standing on the route (
 
 export default function Process() {
   const root = useRef<HTMLElement>(null);
+  const near = useNearViewport(root);
   const track = useRef<HTMLDivElement>(null);
   const road = useRef<HTMLDivElement>(null);
   const plane = useRef<SVGSVGElement>(null);
@@ -58,6 +60,7 @@ export default function Process() {
   const sheets = useRef<(HTMLDivElement | null)[]>([]);
 
   useGSAP(() => {
+    if (!near) return;
     const mm = gsap.matchMedia();
     mm.add({
       vertical: '(max-width: 760px)',
@@ -234,6 +237,8 @@ export default function Process() {
         tl.to(state, { p: 1, duration: 1, ease: 'none', onUpdate: apply });
         if (pinned) tl.to({}, { duration: 0.12 }); // hold the finished route briefly before the section scrolls on
       }
+      // pr-live / pr-ready change the section's height after the triggers below it were measured: re-measure them.
+      relayout();
 
       // Rebuild when fonts load, labels re-wrap or the page layout shifts.
       let raf = 0, timer = 0, lastW = box.clientWidth, lastH = box.clientHeight;
@@ -257,13 +262,12 @@ export default function Process() {
       };
     });
     return () => mm.revert();
-  }, { scope: root });
+  }, { scope: root, dependencies: [near] });
 
   return (
     <section id="process" className="process gut" ref={root} aria-labelledby="process-title">
       <div className="wrap pr-head rv">
-        <p className="eyebrow">Process</p>
-        <h2 id="process-title">From an empty plot to the <em>keys</em></h2>
+        <h2 className="eyebrow sec-label" id="process-title">Process</h2>
       </div>
 
       <div className="pr-track" ref={track}>
