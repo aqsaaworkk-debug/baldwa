@@ -212,6 +212,21 @@ export default function WalkStory() {
       });
     };
     const stop = () => { drawn.forEach((d) => d.tl.pause()); turn.pause(); films.forEach((v) => v.pause()); };
+    // films keep running (client, 2026-12-07: card 4 "stuck sometimes"): while the board is on screen, a film that is paused,
+    // or whose time hasn't moved for a second and a half though it should be playing, is started again (Chrome can sit in
+    // 'waiting' with the data already buffered after a slow patch; re-setting the time and playing wakes it)
+    const lastT = new Map<HTMLVideoElement, [number, number]>();
+    const keepAlive = window.setInterval(() => {
+      if (!on || document.hidden) return;
+      const now = performance.now();
+      films.forEach((v) => {
+        if (!v.currentSrc) return;
+        if (v.paused) { v.play().catch(() => { }); return; }
+        const [t, since] = lastT.get(v) ?? [-1, now];
+        if (v.currentTime !== t) { lastT.set(v, [v.currentTime, now]); return; }
+        if (now - since > 1500) { v.currentTime = v.currentTime + .001; v.play().catch(() => { }); lastT.set(v, [v.currentTime, now]); }
+      });
+    }, 500);
     const toggle = (now: boolean) => { if (now === on) return; on = now; if (on) go(); else stop(); };
     onIntro.current = go;
     let st: ScrollTrigger | null = null, io: IntersectionObserver | null = null;
@@ -222,7 +237,7 @@ export default function WalkStory() {
     }
     if (location.search.includes('debug')) (window as unknown as { __walk?: unknown }).__walk = { tl: drawn[0]?.tl, redraw: drawn[0]?.redraw, drawn }; // dev: seek the drawings
     return () => {
-      st?.kill(); io?.disconnect(); drawn.forEach((d) => d.tl.kill()); turn.kill(); films.forEach((v) => v.pause()); onIntro.current = null;
+      window.clearInterval(keepAlive); st?.kill(); io?.disconnect(); drawn.forEach((d) => d.tl.kill()); turn.kill(); films.forEach((v) => v.pause()); onIntro.current = null;
     };
   }, { scope: root });
 
@@ -283,7 +298,8 @@ export default function WalkStory() {
                 <Link key={c.key} href="/projects" className={`ws-card ws-${c.kind}`} data-area={c.area} aria-label={`${c.name}: see all projects`}>
                   <img className="ws-poster" src={c.poster} alt={c.alt} loading="lazy" decoding="async" />
                   {c.kind === 'film' && (
-                    <video className="ws-video" src={near ? c.src : undefined} poster={c.poster} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" />
+                    <video className="ws-video" src={near ? c.src : undefined} poster={c.poster} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true"
+                      style={c.hideTop ? { transform: `scale(${1 / (1 - c.hideTop)})`, transformOrigin: '50% 100%' } : undefined} />
                   )}
                   {c.kind === 'drawn' && (
                     // the building drawn from scratch: one 4:3 frame the shape of the photo, the card's height, centred; in it
