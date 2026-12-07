@@ -40,7 +40,7 @@ export default function Footer({ showFilm = true }: { showFilm?: boolean }) {
           </div>}
           <div className="foot-left">
             <NavLink to="home" className="brand" label={`${BRAND.name}, home`}><Logo id="mf" /></NavLink>
-            <p className="foot-line">{BRAND.summary}</p>
+            <p className="foot-line">{BRAND.tagline}</p>
           </div>
           <nav className="foot-nav" aria-label="Footer">
             {links.map((l) => <Link key={`${l.href} ${l.label}`} href={l.href}>{l.label}</Link>)}
@@ -49,7 +49,6 @@ export default function Footer({ showFilm = true }: { showFilm?: boolean }) {
         </div>
         <div className="foot-base">
           <small>© {new Date().getFullYear()} {BRAND.name} · Architecture, BIM engineering &amp; interior design</small>
-          <small>{BRAND.city}, {BRAND.region}, {BRAND.country}</small>
         </div>
       </div>
     </footer>

@@ -2,23 +2,19 @@
 import { gsap, useGSAP } from '@/lib/gsap';
 import { prefersReducedMotion } from '@/lib/dom';
 
-// Inner page motion (About, Projects, Services, Contact), kept quiet: blocks marked .ab-rv rise in as they reach the screen,
-// and the hero image(s) drift a little slower than the page as the hero scrolls away. Nothing is hidden without JS or under
-// reduced motion.
+// Inner page motion (About, Projects, Services, Contact), kept quiet: blocks marked .lx-rv rise in softly as they reach the
+// screen, and a photo settles from a slight zoom as it appears. Nothing is hidden without JS or under reduced motion.
 export default function PageMotion() {
   useGSAP(() => {
     if (prefersReducedMotion()) return;
-    const page = document.querySelector<HTMLElement>('.pg-v2');
+    const page = document.querySelector<HTMLElement>('.lx');
     if (!page) return;
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.ab-rv').forEach((el) => {
-        gsap.from(el, { y: 36, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
-      });
-      gsap.utils.toArray<HTMLElement>('.ab-hero-media img').forEach((img) => {
-        gsap.fromTo(img, { yPercent: -4, scale: 1.08 }, {
-          yPercent: 4, scale: 1.08, ease: 'none',
-          scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
-        });
+      gsap.utils.toArray<HTMLElement>('.lx-rv').forEach((el) => {
+        const st = { trigger: el, start: 'top 90%', once: true };
+        gsap.from(el, { y: 26, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: st });
+        const img = el.matches('.lx-fig') ? el.querySelector('img') : null;
+        if (img) gsap.from(img, { scale: 1.06, duration: 1.8, ease: 'power2.out', scrollTrigger: st });
       });
     }, page);
     return () => ctx.revert();

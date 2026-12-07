@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
-import PageHero from '@/components/PageHero';
-import PageMotion from '@/components/PageMotion';
-import ServiceCards from '@/components/ServiceCards';
-import { BRAND, HOME, SERVICES, SERVICES_PAGE, SERVICE_GROUPS, groupPath } from '@/data/site';
+import MasonryIndex from '@/components/MasonryIndex';
+import { sized } from '@/lib/imageSizes';
+import { BRAND, SERVICES, SERVICES_PAGE, SERVICE_GROUPS, SERVICE_PHOTOS } from '@/data/site';
 
 export const metadata: Metadata = {
   title: SERVICES_PAGE.title,
@@ -19,24 +18,30 @@ const LD = SERVICES.map((s) => ({
   areaServed: BRAND.city,
 }));
 
-// Services, in the About page's layout (client, 2026-11-24): blue hero with three photos in one even row, one per service group
-// (where About has the founder's portrait), each opening its tab below; then the service tabs with each service shown plainly
-// across the full width; then the statement, aligned left (client, 2026-11-26; the Start a project band was removed).
+// Services (client, 2026-11-27, laid out like the Projects page after the "ALL PROJECTS" reference image): the H1 in capitals,
+// the services as a grey line under it, a hairline, the three service groups as centred filters (no "All"; the first group
+// starts selected; they follow the address: #pmc, #design, #bim), then the chosen group's write-up first and its photos under
+// it in the four-column masonry (SERVICE_PHOTOS in site.ts), so the brief's text leads (client, 2026-11-27).
 export default function ServicesPage() {
+  const filters = SERVICE_GROUPS.map((g) => ({ key: g.key, label: g.title }));
+  const items = SERVICE_GROUPS.flatMap((g) => (SERVICE_PHOTOS[g.key] ?? []).map((p) => ({ ...p, tags: [g.key], ...sized(p.src) })));
+  const details = Object.fromEntries(SERVICE_GROUPS.map((g) => [g.key, (
+    <section className="mx-group" aria-labelledby={`mx-g-${g.key}`}>
+      <h2 className="mx-group-title" id={`mx-g-${g.key}`}>{g.title}</h2>
+      {g.slugs.map((slug) => SERVICES.find((s) => s.slug === slug)!).map((s) => (
+        <article key={s.slug} className="mx-service">
+          <h3>{s.h1}</h3>
+          <p>{s.body}</p>
+        </article>
+      ))}
+    </section>
+  )]));
   return (
-    <PageShell crumbs={[{ label: SERVICES_PAGE.nav }]} current={SERVICES_PAGE.path} showCta={false}>
+    <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
-      <PageMotion />
-      <article className="pg-v2 pg-services">
-        <PageHero display={SERVICES_PAGE.nav} h1={SERVICES_PAGE.h1} tone="smoke"
-          media={{ kind: 'trio', items: SERVICE_GROUPS.map((g) => ({ image: g.image, label: g.title, href: groupPath(g) })) }} />
-        <section className="ab-body ab-body--up gut">
-          <ServiceCards />
-        </section>
-        <section className="ab-story ab-story--left gut" aria-labelledby="sv-statement">
-          <p className="ab-kicker ab-rv">{HOME.thoughtful.h2}</p>
-          <h2 className="ab-statement ab-statement--sm ab-rv" id="sv-statement">{HOME.thoughtful.support}</h2>
-        </section>
+      <article className="lx lx--index">
+        <MasonryIndex title={SERVICES_PAGE.h1} sub="PMC / Architecture / Interior design / BIM" h1="title"
+          filters={filters} items={items} details={details} hash all={false} />
       </article>
     </PageShell>
   );

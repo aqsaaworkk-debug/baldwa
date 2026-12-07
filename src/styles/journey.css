@@ -46,6 +46,6 @@ html.js .journey{height:calc((var(--journey-screens,4) + 1)*100vh);height:calc((
 /* single hero film: its first frame backs the stage while the video loads */
 .journey--film .journey-stage{background-image:url(/images/hero-poster.jpg)}
 
-/* One extra screen holds the final video frame. The paper story (paper-story.css) overlaps it and takes over from that
-   frame with an identical still. */
+/* One extra screen holds the final video frame. The hero zoom-out (hero-zoom.css) overlaps it and takes over from that
+   frame with its layers, which stack to the identical picture. */
 html.js .journey--live{height:calc((var(--journey-screens,4) + 2)*100vh);height:calc((var(--journey-screens,4) + 2)*100svh)}

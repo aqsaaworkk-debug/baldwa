@@ -86,3 +86,21 @@ export const projects: Project[] = [
 
 // The hero shows this scene live (slow drift + mouse parallax).
 export const heroScene: { scene: SceneKey; tod: TodKey } = { scene: 'sunfold', tod: 'golden' };
+
+// ---------- Projects page gallery (redesign, 2026-11-27, after the client's "ALL PROJECTS" reference) ----------
+// The photos shown in the masonry on /projects, in this order (the grid fills column by column). Each featured project's photo,
+// then the studio's other renders. `label` shows on hover; `category` drives the filters. Add photos here as the client sends them.
+import { GALLERY_PHOTOS } from './gallery';
+export type GalleryPhoto = { src: string; alt: string; label: string; category: Project['category']; w?: number; h?: number }; // w, h: pixel size, so lazy images keep their place
+
+export const PROJECT_PHOTOS: GalleryPhoto[] = [
+  ...projects.filter((p) => p.image).map((p) => ({ src: p.image!, alt: `${p.name}: ${p.type}`, label: p.name, category: p.category })),
+  { src: '/images/projects/living-room-terracotta.webp', alt: 'Living room with terracotta sofas, a round timber coffee table, a woven rug and a sculpted wall panel', label: 'Living room', category: 'Residential' },
+  { src: '/images/projects/grocery-store.webp', alt: 'Grocery store interior with arched timber shelving bays, glass-front fridges and a timber counter', label: 'Grocery store', category: 'Commercial' },
+  { src: '/images/projects/study-curved-timber.webp', alt: 'Study and lounge with curved timber wall panels, open display shelves, rounded armchairs and a desk by the door', label: 'Study and lounge', category: 'Residential' },
+  { src: '/images/projects/bedroom-mural-wall.webp', alt: 'Bedroom with a botanical mural wall framed in carved white panels, a TV unit, wall lanterns and a patterned rug', label: 'Bedroom', category: 'Residential' },
+  { src: '/images/projects/arched-villa-dusk.webp', alt: 'Cream villa at dusk with arched windows, a carved timber door and a columned rotunda lounge', label: 'Arched villa', category: 'Residential' },
+  { src: '/images/realwork/bedroom-interior-render.webp', alt: 'Bedroom with a palm mural in an arched niche between fluted pilasters, a framed TV wall and a wing chair', label: 'Bedroom interior', category: 'Residential' },
+  // the client's folder "Selected Ones for Web" (2026-12-02): src/data/gallery.ts
+  ...GALLERY_PHOTOS,
+];

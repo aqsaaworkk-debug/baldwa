@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { prefersReducedMotion, scrollToSection } from '@/lib/dom';
+import { isRestoring } from '@/lib/scrollMemory';
 import Logo from './Logo';
 
 // Logo builds itself in the centre, holds, then flies into the header (#brand).
@@ -20,7 +21,8 @@ export default function Intro() {
       html.classList.remove('intro-on', 'brand-wait', 'intro-lock');
       setDone(true);
     };
-    if (prefersReducedMotion()) { finish(); return; }
+    // reduced motion, or back on the homepage by Back / Forward (ScrollMemory puts it where the visitor was): no intro
+    if (prefersReducedMotion() || isRestoring()) { finish(); return; }
     // Arriving at a section from another page (e.g. /#contact from "Start a project"): no intro, go straight there
     // once the scroll-driven sections have laid out.
     if (location.hash.length > 1) {

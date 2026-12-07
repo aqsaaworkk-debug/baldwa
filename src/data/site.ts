@@ -7,7 +7,10 @@ export const BRAND = {
   city: 'Udaipur',
   region: 'Rajasthan',
   country: 'India',
-  summary: 'A cross-functional architecture and design organisation based in Udaipur, Rajasthan.',
+  summary: 'A cross-functional architecture and design organisation based in Udaipur, Rajasthan.', // About page only
+  // Udaipur and Rajasthan are shown only on the About page (client, 2026-12-02); everywhere else visible copy leaves the
+  // place out. The SEO titles, descriptions, keywords and structured data still name it.
+  tagline: 'A cross-functional architecture and design organisation.',
 };
 
 // ---------- Homepage ----------
@@ -59,13 +62,46 @@ export const ABOUT = {
     { text: 'Our aim is to engineer spaces which operate with ' }, { text: 'efficiency', em: true }, { text: ', encourage ' },
     { text: 'comfort', em: true }, { text: ' and articulate a different architectural vision.' },
   ] as { text: string; em?: boolean }[],
-  // Founder portrait supplied by the client (2026-11-24). Name is a placeholder until the client gives it.
+  // Founder portrait supplied by the client (2026-11-24); name from the client (2026-12-02).
   founder: {
-    name: '[Founder name]',
+    name: 'Nishit Baldwa',
     role: 'Founder',
-    image: { src: '/images/about/founder.webp', alt: 'Portrait of the founder of Baldwa and Associates in a checked blazer, arms folded, in front of a timber slat wall', width: 853, height: 1280 },
+    // black and white portrait from the client (2026-12-02), shown as a framed photo on the About slide (founder.webp and the
+    // cut-out made from it, founder-cutout.webp, are no longer used)
+    image: { src: '/images/about/founder-portrait.webp', alt: 'Black and white portrait of Nishit Baldwa, founder of Baldwa and Associates, smiling in a checked blazer with arms folded, in front of a slat wall', width: 853, height: 1280 },
   },
-  whyImage: { src: '/images/projects/arched-villa-dusk.webp', alt: 'Cream villa at dusk with arched windows, a carved timber door and a columned rotunda lounge, designed by Baldwa and Associates' },
+  // About page slides (client, 2026-11-27, after "Recording 2026-11-27 165937.mp4"). Square brackets = placeholders until the
+  // client gives the real figures, awards and publications (never invent them).
+  stats: [
+    { value: '[00]', sup: '+', label: ['Projects', 'delivered'] },
+    { value: '[00]', sup: '+', label: ['Years', 'experience'] },
+    { value: '[00]', sup: 'K+', label: ['Sq ft', 'designed'] },
+    { value: '[00]', sup: '+', label: ['Team', 'members'] },
+  ],
+  // Slide 5, Our Approach (client, 2026-12-02, in place of Awards: no awards to show yet; swapped with The Journey): the second half of the About text (body[1],
+  // body[2]; slide 1 has body[0]) beside two site photos; the founder's name sits under the second.
+  approach: {
+    title: 'Our Approach',
+    photos: [
+      { src: '/images/about/site-inspection.webp', alt: 'Pointing out the formwork props under a slab to a colleague on site', width: 591, height: 1280 },
+      { src: '/images/about/founder-on-site.webp', alt: 'Nishit Baldwa in a hard hat and safety vest, looking up at a building under construction', width: 591, height: 1280, founder: true },
+    ],
+  },
+  // From the brief's FAQ answer ("Our main studio is resided in Udaipur, Rajasthan, India and we implement architectural,
+  // interior and BIM projects across Rajasthan and nationwide"). reachText: that answer as supplied, the Our Reach slide's line
+  // (the FAQ itself leaves the place out since 2026-12-02).
+  reachText: 'Our main studio is resided in Udaipur, Rajasthan, India and we implement architectural, interior and BIM projects across Rajasthan and nationwide.',
+  reach: [
+    { label: 'Studio', place: 'Udaipur' },
+    { label: 'Projects across', place: 'Rajasthan' },
+    { label: 'And', place: 'Nationwide' },
+  ],
+  // The Journey's photos (client, 2026-12-02, replacing three interiors), shown in black and white
+  journey: [
+    { src: '/images/about/team-group-site.webp', alt: 'Five members of the Baldwa team standing together on a construction site among column reinforcement', focus: '50% 60%' },
+    { src: '/images/about/team-on-site.webp', alt: 'Two members of the team in hard hats smiling on a construction site behind column reinforcement', focus: '66% 45%' },
+  ],
+
 };
 
 // ---------- Service pages ----------
@@ -82,8 +118,8 @@ export const SERVICES: Service[] = [
     slug: 'architecture', nav: 'Architecture', keyword: 'Architecture Firm in Udaipur',
     title: 'Premier Architecture Firm in Udaipur | Baldwa & Associates',
     description: 'As a recognised architecture firm in Udaipur, Baldwa and Associates delivers end-to-end architectural planning, theoretical growth and implementation oversight.',
-    h1: 'Premier Architecture Firm in Udaipur',
-    body: 'As a recognised architecture firm in Udaipur, Baldwa and Associates delivers end-to-end architectural planning, theoretical growth and implementation oversight. We design sustainable, structurally complete and visually compelling building personalised to the exclusive eco-friendly and cultural framework of Rajasthan. From early location analysis to final construction documentation, our architects ensure precision at every stage.',
+    h1: 'Premier Architecture Firm',
+    body: 'As a recognised architecture firm, Baldwa and Associates delivers end-to-end architectural planning, theoretical growth and implementation oversight. We design sustainable, structurally complete and visually compelling building personalised to the exclusive eco-friendly and cultural framework of each site. From early location analysis to final construction documentation, our architects ensure precision at every stage.',
     home: { h3: 'Architecture Design and Consultancy', text: 'End-to-end preparation, conceptual design and operational management for residential, financial and institutional projects.' },
     image: { src: '/images/projects/residence-exterior.jpg', alt: 'Three-storey residence designed by Baldwa and Associates, with stepped volumes, a stone-clad entrance and a perforated jaali screen' },
   },
@@ -91,8 +127,8 @@ export const SERVICES: Service[] = [
     slug: 'interior-design', nav: 'Interior Design', keyword: 'Interior designers in Udaipur',
     title: 'Bespoke Interior Designers in Udaipur | Baldwa & Associates',
     description: 'Our team of interior designers in Udaipur crafts advanced, functional interiors for residences, corporate offices and hospitality spaces.',
-    h1: 'Bespoke Interior Designers in Udaipur',
-    body: 'Recognised among the important interior designers in Udaipur, our team crafts advanced, functional interiors for residences, corporate offices and hospitality spaces. We focus on three-dimensional optimisation, material selection, lighting design and custom detailing to generate environments which reflect your effective requirements and aesthetic standards.',
+    h1: 'Bespoke Interior Designers',
+    body: 'Recognised among the important interior designers, our team crafts advanced, functional interiors for residences, corporate offices and hospitality spaces. We focus on three-dimensional optimisation, material selection, lighting design and custom detailing to generate environments which reflect your effective requirements and aesthetic standards.',
     home: { h3: 'Interior Designing Services', text: 'Modified, practical and modern interior solutions constructed to reflect your personal style or brand uniqueness.' },
     image: { src: '/images/projects/living-dining.jpg', alt: 'Interior design by Baldwa and Associates: a living room with curved seating, arched openings and soft wall lighting' },
   },
@@ -109,16 +145,16 @@ export const SERVICES: Service[] = [
     slug: 'architectural-consultancy', nav: 'Architectural Consultancy', keyword: 'Architectural consultancy in Udaipur',
     title: 'Inclusive Architectural Consultancy in Udaipur | Baldwa & Associates',
     description: 'Strategic architectural consultancy in Udaipur for property owners, developers and institutional clients: viability studies, master planning and design audits.',
-    h1: 'Inclusive Architectural Consultancy in Udaipur',
-    body: 'Our firm delivers strategic architectural consultancy in Udaipur for property owners, developers and institutional clients. We provide viability studies, master planning, regulatory policy rule and design audits to ensure your project remains commercially feasible, structurally compliant and combined with long-term goals.',
+    h1: 'Inclusive Architectural Consultancy',
+    body: 'Our firm delivers strategic architectural consultancy for property owners, developers and institutional clients. We provide viability studies, master planning, regulatory policy rule and design audits to ensure your project remains commercially feasible, structurally compliant and combined with long-term goals.',
     image: { src: '/images/projects/poolside-villa.jpg', alt: 'Two-storey villa with a lawn, a shaped pool and a shaded cabana, an architectural consultancy project by Baldwa and Associates' },
   },
   {
     slug: 'project-management-consultancy', nav: 'Project Management (PMC)', keyword: 'Project management consultant in Udaipur',
     title: 'Dedicated Project Management Consultancy (PMC) in Udaipur | Baldwa & Associates',
     description: 'As a trusted project management consultant in Udaipur, Baldwa and Associates oversees every phase of construction for timely, cost-effective, quality-assured delivery.',
-    h1: 'Dedicated Project Management Consultancy (PMC) in Udaipur',
-    body: 'As a trusted project management consultant in Udaipur, Baldwa and Associates oversees every phase of construction to safeguard timely, cost-effective and quality-assured distribution. Our PMC services involve vendor coordination, budget control, schedule tracking, quality declaration audits.',
+    h1: 'Dedicated Project Management Consultancy (PMC)',
+    body: 'As a trusted project management consultant, Baldwa and Associates oversees every phase of construction to safeguard timely, cost-effective and quality-assured distribution. Our PMC services involve vendor coordination, budget control, schedule tracking, quality declaration audits.',
     image: { src: '/images/projects/residence-construction.webp', alt: 'Residence under construction with concrete frames and brick walls, managed through project management consultancy' },
   },
 ];
@@ -152,6 +188,38 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
 export const groupPath = (g: ServiceGroup) => `/services#${g.key}`;
 export const groupLinks = (g: ServiceGroup) => [{ href: groupPath(g), label: 'View details' }];
 
+// Services page gallery (redesign, 2026-11-27, after the client's "ALL PROJECTS" reference): the photos shown for each group in
+// the masonry, in this order. `label` shows on hover. Add photos here as the client sends them.
+type Photo = { src: string; alt: string; label: string };
+export const SERVICE_PHOTOS: Record<string, Photo[]> = {
+  pmc: [
+    { src: '/images/projects/residence-construction.webp', alt: svc('project-management-consultancy').image.alt, label: 'Residence under construction' },
+    { src: '/images/realwork/site-supervision.webp', alt: 'Site supervisor in a hard hat and safety vest in front of a building under construction', label: 'Site supervision' },
+    { src: '/images/realwork/slab-pour-drone.webp', alt: 'Drone view of a crew pouring and spreading concrete over a reinforced slab, with column bars standing up through it', label: 'Slab pour' },
+    { src: '/images/realwork/raft-foundation-top.webp', alt: 'Top-down drone view of a raft foundation: reinforcement mesh laid across the whole excavated plot, edged with shuttering', label: 'Raft foundation' },
+    { src: '/images/realwork/virtual-binz-site-01.webp', alt: 'Construction team working across a reinforced concrete slab at the Virtual Binz site', label: 'Virtual Binz site' },
+    { src: '/images/realwork/basement-raft-aerial.webp', alt: 'Aerial view of an excavated basement with raft reinforcement, red shuttering along the walls and column bars rising from the mesh', label: 'Basement raft' },
+    { src: '/images/realwork/gattani-residence-site.webp', alt: 'Construction crew placing and levelling concrete across the reinforced slab at Gattani Residence', label: 'Gattani Residence' },
+  ],
+  design: [
+    { src: '/images/projects/residence-exterior.jpg', alt: svc('architecture').image.alt, label: 'Three-storey Residence' },
+    { src: '/images/projects/living-dining.jpg', alt: svc('interior-design').image.alt, label: 'Arched Living Room' },
+    { src: '/images/projects/poolside-villa.jpg', alt: svc('architectural-consultancy').image.alt, label: 'Poolside Villa' },
+    { src: '/images/projects/grocery-store.webp', alt: 'Grocery store interior with arched timber shelving bays, glass-front fridges and a timber counter', label: 'Grocery store' },
+    { src: '/images/projects/dining-room.jpg', alt: 'Formal dining room with a long marble table under a brass chandelier and carved relief panels on a sage wall', label: 'Formal Dining Room' },
+    { src: '/images/projects/living-room-terracotta.webp', alt: 'Living room with terracotta sofas, a round timber coffee table, a woven rug and a sculpted wall panel', label: 'Living room' },
+    { src: '/images/projects/arched-villa-dusk.webp', alt: 'Cream villa at dusk with arched windows, a carved timber door and a columned rotunda lounge', label: 'Arched villa' },
+    { src: '/images/projects/study-curved-timber.webp', alt: 'Study and lounge with curved timber wall panels, open display shelves, rounded armchairs and a desk by the door', label: 'Study and lounge' },
+    { src: '/images/projects/classic-bedroom.jpg', alt: 'Classic bedroom with carved timber doors, an ornate mirror and a patterned rug', label: 'Classic Bedroom' },
+    { src: '/images/projects/bedroom-mural-wall.webp', alt: 'Bedroom with a botanical mural wall framed in carved white panels, a TV unit, wall lanterns and a patterned rug', label: 'Bedroom' },
+  ],
+  bim: [
+    { src: '/images/projects/industrial-plant-services.webp', alt: svc('bim-engineering').image.alt, label: 'Plant services yard' },
+    { src: '/images/projects/industrial-plant.webp', alt: 'Steel-clad industrial production hall on a concrete plinth with covered loading bays', label: 'Industrial Plant' },
+    // the bed sections drawing was taken off on request (client, 2026-12-02)
+  ],
+};
+
 // Services page (client, 2026-11-21): the three service groups as tabs, like the project categories; each tab shows its services in full.
 export const SERVICES_PAGE = {
   path: '/services',
@@ -181,9 +249,9 @@ export const CONTACT_PAGE = {
 // ---------- FAQ (on-page, also published as FAQPage structured data) ----------
 export const FAQ = [
   { q: 'What services does Baldwa and Associates offer?', a: 'Baldwa and Associates delivers end-to-end architectural planning, BIM engineering, interior design, Vastu consultation and project management services for residential and financial spaces.' },
-  { q: 'Where is Baldwa and Associates located?', a: 'Our main studio is resided in Udaipur, Rajasthan, India and we implement architectural, interior and BIM projects across Rajasthan and nationwide.' },
+  { q: 'Where is Baldwa and Associates located?', a: 'Our main studio is resided in India and we implement architectural, interior and BIM projects nationwide.' },
   { q: 'What are BIM engineering services?', a: 'Building information modeling (BIM) utilises intelligent 3D digital models to streamline architectural design, clash detection, cost estimation and on-site construction management.' },
-  { q: 'Why should I hire a professional architecture firm in Udaipur?', a: 'A licensed architecture firm safeguards your project meets resident Udaipur building bylaws, enhances space and natural light, stays within budget and balances structural security with aesthetics.' },
+  { q: 'Why should I hire a professional architecture firm?', a: 'A licensed architecture firm safeguards your project meets resident building bylaws, enhances space and natural light, stays within budget and balances structural security with aesthetics.' },
   { q: 'Does Baldwa and Associates handle both architecture and interior design?', a: 'Yes. We provide incorporated architecture and interior design services, handling everything from initial structural plans and 3D advancements to material selection and turnkey interior implementation.' },
 ];
 

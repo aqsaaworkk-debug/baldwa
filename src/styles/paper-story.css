@@ -21,6 +21,18 @@ html.js .paper-story:not(.ps-still) + .work{position:relative;z-index:1;margin-t
 
 html.js .paper-story:not(.ps-still) + .work.pj-pinned .pj-track{height:400vh;height:400svh}
 
+/* The featured project (client, 2026-12-02: it comes in from the right after the paper rolls up) sits behind the stage's last
+   screen the same way: pinned at the top when the hero is released, its label and diagram sliding in from the right
+   (PaperStory.tsx); --fg-lead makes its own scroll start one screen later (FeaturedGrowth.tsx) and its section one screen
+   taller. */
+html.js .paper-story:not(.ps-still) + .fg:not(.fg--still){z-index:1;margin-top:-100vh;margin-top:-100svh;--fg-lead:1}
+
+/* The featured projects grid (client, 2026-12-03, replacing the diagram above on the homepage) comes in the same way: it sits
+   behind the stage's last screen and its stage is pinned at the top for that screen (the spacer after it gives the sticky
+   stage one screen of travel), while its label and grid slide in from the right; then it scrolls on normally. */
+html.js .paper-story:not(.ps-still) + .pg,html.js .paper-story:not(.ps-still) + .ws{z-index:1;margin-top:-100vh;margin-top:-100svh}
+html.js .paper-story:not(.ps-still) + .pg::after,html.js .paper-story:not(.ps-still) + .ws::after{content:"";display:block;height:100vh;height:100svh}
+
 /* The hero photo: the film's last frame, covering the screen exactly like the video (object-fit: cover, centred), plus a
    pre-blurred copy and a dim layer that GSAP fades in while the paper is up, and the cream panel right under it. */
 .ps-hero{position:absolute;inset:0;will-change:transform}

@@ -1,0 +1,85 @@
+/* ---------- Featured projects (WalkStory.tsx, client 2026-12-05) ----------
+   Six 16:9 cards, three across and two down ("c1 c2 c3" / "c4 c5 c6"), on the shared canvas; the board keeps that shape
+   and scales to fit the screen's width and height (sticky stage, one screen). Card 1 draws the house from scratch in a
+   loop, card 2 plays the Poolside Villa film, cards 3-6 are placeholders. Imported by the component. Narrow or short
+   screens: responsive.css. */
+.ws{position:relative}
+.ws-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:calc(var(--head,72px) - 16px);padding-bottom:10px}
+.ws-label{margin:0 0 clamp(12px,2.2vh,26px)}
+
+/* three 16:9 cards across, two down, gaps between: 2.65 wide for 1 high */
+.ws-board{--ws-gap:clamp(8px,.85vw,14px);--ws-ar:2.65;
+  --ws-w:min(100vw - 48px, 1600px, (100vh - 210px) * var(--ws-ar));
+  position:relative;width:var(--ws-w);height:calc(var(--ws-w) / var(--ws-ar))}
+.ws-cards{position:absolute;inset:0;display:grid;gap:var(--ws-gap);grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));grid-template-areas:"c1 c2 c3" "c4 c5 c6"}
+.ws [data-area=c1]{grid-area:c1}.ws [data-area=c2]{grid-area:c2}.ws [data-area=c3]{grid-area:c3}
+.ws [data-area=c4]{grid-area:c4}.ws [data-area=c5]{grid-area:c5}.ws [data-area=c6]{grid-area:c6}
+
+/* a card: its picture (or film), the name on an almond strip */
+.ws-card{position:relative;display:block;overflow:hidden;border-radius:12px;background:var(--surface);isolation:isolate;
+  color:var(--ink);text-decoration:none}
+.ws-poster,.ws-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none}
+.ws-name{position:absolute;top:clamp(4px,.4vw,7px);left:0;z-index:3;padding:clamp(5px,.5vw,8px) clamp(12px,1.1vw,18px);
+  background:var(--paper);font:700 clamp(12px,.95vw,16px)/1.2 var(--f-sans);letter-spacing:.02em;color:var(--ink);pointer-events:none}
+.ws-card:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* card 3, the interiors as strips (after the client's reference recording): a row of panels with almond gaps, one open wide,
+   the others narrow rounded strips (min-width 3.6%; 6.5% until the client asked for a bigger main picture and smaller
+   strips, 2026-12-07); the open one's flex-grow is 1, the others 0, tweened by the component. Each
+   picture fills its panel's height and is centred, so a strip shows its middle and opening reveals the rest without zoom. */
+.ws-strips{display:flex;gap:clamp(3px,.3vw,5px);background:var(--paper)}
+.ws-strip{position:relative;flex:0 1 0;min-width:3.6%;overflow:hidden;border-radius:8px;background:var(--surface)}
+.ws-strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none}
+/* card 5, the story (after the client's reference recording): in the render's own frame (16:9, the card's shape) the street
+   (.st-scene: the empty site, the plain model and the colour building rising from the ground by --rev, the render itself),
+   the blueprint sheet held up over it (navy paper, almond pen lines; it opens to the whole card, its paper goes and its
+   lines glow with the accent as light, --glow); no captions and no close view (client, 2026-12-07) */
+.st-scene,.st-sheet{position:absolute;inset:0}
+.st-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.st-clay,.st-color{
+  -webkit-mask-image:linear-gradient(to top,#000 calc(var(--rev,0) * 118% - 18%),transparent calc(var(--rev,0) * 118%));
+  mask-image:linear-gradient(to top,#000 calc(var(--rev,0) * 118% - 18%),transparent calc(var(--rev,0) * 118%))}
+.st-sheet{transform-origin:50% 52%}
+.st-paper{position:absolute;inset:0;background:var(--ink);border-radius:6px;box-shadow:0 16px 34px -14px rgba(28,40,54,.6)}
+.st-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 0 calc(var(--glow,0) * 5px) rgba(244,178,81,calc(var(--glow,0) * .95)))}
+.st-lines path{fill:none;stroke:var(--paper);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;visibility:hidden}
+.st-veil{z-index:3}
+
+/* placeholders (cards 4-6) until the client's photos or films come: sky grey, the note in the middle */
+.ws-soon{display:flex;align-items:center;justify-content:center}
+.ws-soon-note{font:500 clamp(11px,.8vw,13px)/1.3 var(--f-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+
+/* card 1, the house drawn from scratch: on the plan's paper, one frame the shape of the house photo (4:3) at the card's
+   height, centred. In it the sheet (the plan, drawn in pen, in soft window light), which tilts back about the foot of the
+   house's steps (83.3% down, so the plan's front wall stays under the house); the house standing on it (paper fill, pencil
+   shading and pen lines revealed from the ground up by --rev, then the colour house); then the photo, which grows to fill
+   the card (scale 4/3). The veil is plain paper over it all at the loop's start and end. */
+.ws-intro{position:absolute;inset:0;z-index:1;background:var(--plan);container-type:size;pointer-events:none}
+.wi-frame{position:absolute;top:0;left:50%;height:100%;width:calc(100cqh * 4 / 3);margin-left:calc(100cqh * -2 / 3);
+  perspective:calc(100cqh * 1.7);perspective-origin:50% 26%}
+.wi-sheet{position:absolute;inset:0;background:var(--plan);transform-origin:50% 83.3%;overflow:hidden;
+  box-shadow:0 1px 2px rgba(28,40,54,.08),0 8px 18px -8px rgba(28,40,54,.3)}
+.wi-plan,.wi-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wi-plan path,.wi-lines path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;visibility:hidden}
+.wi-plan text{font:600 30px var(--f-sans);fill:var(--ink);text-anchor:middle;dominant-baseline:central;opacity:0}
+.wi-lines path{stroke-width:4.2;stroke-opacity:.9}
+/* window light falling across the sheet (soft diagonal bands of shade, drifting slowly) */
+.wi-light{position:absolute;inset:-20%;mix-blend-mode:multiply;filter:blur(8px);opacity:.5;
+  background:repeating-linear-gradient(118deg,rgba(47,65,86,0) 0 24px,rgba(47,65,86,.13) 38px 52px,rgba(47,65,86,0) 66px 90px)}
+.wi-house,.wi-house img,.wi-photo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wi-fill,.wi-shade,.wi-cut{
+  -webkit-mask-image:linear-gradient(to top,#000 calc(var(--rev,0) * 118% - 18%),transparent calc(var(--rev,0) * 118%));
+  mask-image:linear-gradient(to top,#000 calc(var(--rev,0) * 118% - 18%),transparent calc(var(--rev,0) * 118%))}
+.wi-fill{filter:brightness(0) invert(.982)} /* the house's shape in the sheet's paper colour, so the plan doesn't show through it */
+.wi-photo{object-fit:cover}
+.wi-veil{position:absolute;inset:0;background:var(--plan)}
+
+.ws-foot{display:flex;gap:28px;align-items:center;justify-content:center;min-height:34px;margin-top:clamp(8px,1.4vh,16px)}
+.ws-more{font:500 14px/1 var(--f-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);
+  border-bottom:1px solid currentColor;padding:6px 0;text-decoration:none}
+.ws-more:hover{color:var(--fog)}
+
+/* reduced motion, or card 1's drawing couldn't load: the pictures, still */
+.ws--still .ws-intro,.ws-card.is-still .ws-intro{display:none}

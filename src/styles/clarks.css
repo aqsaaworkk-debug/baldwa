@@ -1,0 +1,34 @@
+/* Clarks Udaipur pencil film (/clarks): the 16:9 canvas letterboxed on the darkest navy, controls over its foot. */
+.ck{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--deep);overflow:hidden;
+  font-family:var(--f-sans);color:var(--paper)}
+.ck-canvas{display:block;width:min(100vw,calc(100vh * 16 / 9));height:auto;aspect-ratio:16/9;background:var(--paper);cursor:pointer}
+.ck-hide,.ck-hide .ck-canvas{cursor:none}
+.ck-loading{position:absolute;inset:auto 0 50%;text-align:center;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+
+.ck-ui{position:absolute;left:50%;bottom:0;width:min(100vw,calc(100vh * 16 / 9));transform:translateX(-50%);
+  padding:44px 28px 18px;background:linear-gradient(to top,rgba(28,40,54,.82),rgba(28,40,54,0));
+  opacity:1;transition:opacity .35s ease}
+.ck-hide .ck-ui{opacity:0;pointer-events:none}
+
+.ck-track{position:relative;padding-top:26px}
+.ck-track input{width:100%;margin:0;accent-color:var(--gold);cursor:pointer}
+.ck-marks{position:absolute;inset:0 0 auto;height:22px;margin:0;padding:0;list-style:none}
+.ck-marks li{position:absolute;top:0;transform:translateX(-2px)}
+.ck-marks li::before{content:"";position:absolute;left:1px;top:18px;width:1px;height:10px;background:rgba(242,237,231,.45)}
+.ck-marks button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+  color:rgba(242,237,231,.7)}
+.ck-marks button:hover,.ck-marks button:focus-visible{color:var(--paper)}
+
+.ck-bar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.ck-bar button,.ck-export button{font:inherit;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+  padding:9px 16px 7px;border-radius:999px;border:1px solid rgba(242,237,231,.4);background:transparent;color:var(--paper)}
+.ck-bar button:hover,.ck-bar button:focus-visible,.ck-export button:hover{background:var(--paper);color:var(--ink)}
+.ck-bar button:disabled{opacity:.4;cursor:default;background:transparent;color:var(--paper)}
+.ck-clock{font-size:14px;letter-spacing:.08em;font-variant-numeric:tabular-nums;margin-left:6px}
+.ck-note{font-size:13px;color:rgba(242,237,231,.75)}
+.ck-gap{flex:1}
+
+.ck-export{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;
+  padding:12px 14px 12px 22px;border-radius:999px;background:rgba(28,40,54,.88);font-size:14px;letter-spacing:.08em;z-index:2}
+.ck-export-bar{width:220px;height:3px;background:rgba(242,237,231,.25);border-radius:2px;overflow:hidden}
+.ck-export-bar i{display:block;height:100%;background:var(--gold)}
