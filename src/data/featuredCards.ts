@@ -15,7 +15,7 @@ import { PLANT_PLAN } from './plantPlan';
 
 export type FeaturedCard =
   | { key: string; area: string; name: string; kind: 'drawn'; poster: string; alt: string; sketch: string; plan: PlanItem[] }
-  | { key: string; area: string; name: string; kind: 'film'; src: string; poster: string; alt: string }
+  | { key: string; area: string; name: string; kind: 'film'; src: string; poster: string; alt: string; hideTop?: number }
   | { key: string; area: string; name: string; kind: 'strips'; images: { src: string; alt: string }[] }
   | { key: string; area: string; name: string; kind: 'story'; poster: string; alt: string; sketch: string }
   | { key: string; area: string; name: string; kind: 'soon' };
@@ -36,8 +36,11 @@ export const FEATURED_CARDS: FeaturedCard[] = [
     { src: `${G}/dressing-room-03.webp`, alt: 'Dressing table with a round mirror and gold shelving' },
     { src: `${G}/living-room-06.webp`, alt: 'Lounge with a row of gold oval screens over a carved console' },
   ] },
-  { key: 'pmc', area: 'c4', name: 'Corporate Space', kind: 'film', src: '/videos/projects/virtual-binz-pmc.mp4',
-    poster: '/images/projects/virtual-binz-pmc.webp', alt: 'Virtual Binz: from the slab pour on site to the finished building' },
+  { key: 'pmc', area: 'c4', name: 'Corporate Space', kind: 'film', src: '/videos/projects/virtual-binz-pmc.webm',
+    poster: '/images/projects/virtual-binz-pmc.webp', alt: 'Virtual Binz: from the slab pour on site to the finished building',
+    // the client's file as supplied (only its sound dropped, no re-encode: 4.5 Mbit/s, so it streams without stalling); its
+    // VEED watermark (rows 30-101 of 1080) is kept out of the card by enlarging the film from its foot (hideTop)
+    hideTop: 112 / 1080 },
   { key: 'poshtel', area: 'c5', name: 'Thailand Poshtel', kind: 'story', poster: '/images/projects/gallery/thailand-poshtel-01.webp',
     sketch: 'poshtel',
     alt: 'Thailand Poshtel: a corner building with a timber screen facade and a rooftop billboard, from its drawing to the finished building' },
