@@ -17,7 +17,8 @@ export const PAPER = {
   // Then the hero is released (client, 2026-11-23): for one screen it scrolls away naturally with the paper on it, the paper
   // rolling up as it goes (fully rolled after `rollEnd` of that screen), while the Projects section comes up right behind
   // it and its projects slide in from the right. Nothing is moved by script vertically, so nothing can jitter.
-  stages: { fadeIn: .25, lift: 1, settle: .2, write: 3.2, pause: .25 },
+  // Shortened on request (client, 2026-12-03: "too much scroll"): 2.85 screens pinned (was 4.9: .25, 1, .2, 3.2, .25).
+  stages: { fadeIn: .2, lift: .6, settle: .1, write: 1.8, pause: .15 },
   rollEnd: .45,
 
   // How far the hero photo slides up during the lift (fraction of the screen); the cream panel under it fills the rest.
@@ -74,8 +75,9 @@ export const PAPER = {
   // Writing on the paper (drawn on a canvas texture, so it rolls up with it), in this order: the heading, then the points.
   // Heading and services: client, 2026-11-23 (the studio's name, then the services it provides); "Welcome to" added and all
   // the writing made a little smaller on 2026-11-24 (heading .062 → .046, points .034 → .03).
+  // The fourth point was "Interior Consultancy" until 2026-12-07 (client: "Interior Designing and Consultancy").
   title: { text: `Welcome to ${BRAND.name}`, size: .046, y: .21, rule: { to: .88, alpha: .3 } }, // size: fraction of the paper width; y: baseline
-  points: ['PMC & Construction Management', 'BIM Engineering', 'Architecture', 'Interior Consultancy'],
+  points: ['PMC & Construction Management', 'BIM Engineering', 'Architecture', 'Interior Designing and Consultancy'],
   numbered: true,
   text: {
     font: 'Josefin Sans Variable', weight: 400, size: .03, ink: '#2F4156', // points; size: fraction of the paper width (the site font, loaded in layout.tsx)

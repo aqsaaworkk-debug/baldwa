@@ -43,5 +43,5 @@ export function scrollToSection(id: string) {
   if (!el) return;
   const y = id === 'home' ? 0 : el.getBoundingClientRect().top + window.scrollY - (id === 'plan' ? 20 : 0);
   window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  history.replaceState(null, '', id === 'home' ? location.pathname : `#${id}`);
+  history.replaceState(history.state, '', id === 'home' ? location.pathname : `#${id}`);
 }

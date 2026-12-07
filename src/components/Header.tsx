@@ -43,6 +43,19 @@ export default function Header({ inline = false }: { inline?: boolean }) {
     tl.current.timeScale(1.6).reverse();
   });
 
+  // A menu link changes the page before the menu's closing animation ends, so its scroll lock ('menu-open', which also
+  // stops Lenis) would stay on and the new page couldn't scroll until a refresh. Clear it whenever the page changes and
+  // when this header goes away.
+  useEffect(() => {
+    const html = document.documentElement;
+    if (html.classList.contains('menu-open')) {
+      html.classList.remove('menu-open');
+      tl.current?.pause(0);
+      setOpen(false);
+    }
+  }, [path]);
+  useEffect(() => () => document.documentElement.classList.remove('menu-open'), []);
+
   // The header steps aside once the footer fills the lower half of the screen (client, 2026-11-24), and returns above it.
   useEffect(() => {
     const foot = document.querySelector('footer');

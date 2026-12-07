@@ -2,7 +2,7 @@ import Intro from '@/components/Intro';
 import Header from '@/components/Header';
 import Journey from '@/components/Journey';
 import PaperStory from '@/components/PaperStory';
-import Projects from '@/components/Projects';
+import WalkStory from '@/components/WalkStory';
 import VillaPlan from '@/components/VillaPlan';
 import Process from '@/components/Process';
 import Why from '@/components/Why';
@@ -24,7 +24,7 @@ export default function Home() {
       <main>
         <Journey />
         <PaperStory />
-        <Projects />
+        <WalkStory />
         <VillaPlan />
         <Process />
         <RealWork />

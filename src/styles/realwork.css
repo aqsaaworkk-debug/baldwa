@@ -15,8 +15,11 @@
 .rw-film{grid-column:1 / 5;grid-row:span 2}
 .rw-photo{grid-column:span 2}
 .rw-photo-1,.rw-photo-2{grid-column:5 / 7}
-.rw-photo.rw-row-half{grid-column:span 3}
-.rw-photo.rw-row-full{grid-column:1 / -1}
+/* a short last row (RealWork.tsx): its own strip under the grid, each photo whole at its own shape (flex-grow and
+   aspect-ratio set to the photo's width / height, so they share one height and fill the width) */
+.rw-last{display:flex;align-items:flex-start;gap:clamp(10px,1.2vw,16px);margin-top:clamp(10px,1.2vw,16px)}
+.rw-last .rw-photo{flex-basis:0;min-width:0}
+.rw-last .rw-frame img{top:0;height:100%}
 
 .rw-frame{position:relative;height:100%;overflow:hidden;border-radius:18px;background:var(--surface);box-shadow:0 30px 60px -36px rgba(47,65,86,.45)}
 /* the photo / film is a little taller than its frame so it can drift inside it */

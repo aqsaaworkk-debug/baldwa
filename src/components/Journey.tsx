@@ -7,6 +7,7 @@ import { createCloudReveal } from '@/lib/journey/cloudReveal2d';
 import { CHAPTERS, SCREENS, journey, lerp, pickQuality, range, smooth, stageT, type Quality } from '@/lib/journey/stages';
 import { BRAND, HOME } from '@/data/site';
 import { CLIPS, DRONE, FILM_CHAPTERS, FILM_SCREENS, HERO_CLOUDS, HERO_FILM, JOIN, PART, clipTimes, droneAt, filmAt, filmT } from '@/lib/journey/film';
+import { scrubber } from '@/lib/videoScrub';
 
 // Opening scroll journey. A tall section with a sticky stage; one scrubbed ScrollTrigger
 // writes the master progress (journey.p) and everything else follows from that number.
@@ -39,28 +40,6 @@ const PUFFS = [
   { x: 50, y: 88, w: 175, flip: false, to: [0, 50, 2.4],   at: [0, .7] },    // front, right under the camera
 ] as const;
 
-// Seeks a paused video to a target time, one seek at a time (asking again while the decoder is
-// busy only queues work); when a seek lands and the target has moved on, it seeks again.
-function scrubber(v: HTMLVideoElement) {
-  let target = 0;
-  let raf = 0;
-  const go = () => {
-    if (raf || v.seeking) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      // The source is 30 fps. Seeking between source frames adds decoder work without producing
-      // a different visible frame, so cap assignments to one per paint and one source frame.
-      if (v.readyState >= 1 && !v.seeking && Math.abs(v.currentTime - target) >= 1 / 30) v.currentTime = target;
-    });
-  };
-  v.addEventListener('seeked', go);
-  v.addEventListener('loadedmetadata', go);
-  return {
-    set(t: number) { target = t; go(); },
-    destroy() { cancelAnimationFrame(raf); v.removeEventListener('seeked', go); v.removeEventListener('loadedmetadata', go); },
-  };
-}
-
 export default function Journey() {
   const root = useRef<HTMLElement>(null);
   const canvas2d = useRef<HTMLCanvasElement>(null);
@@ -69,11 +48,15 @@ export default function Journey() {
   const [mode, setMode] = useState<'film' | '3d' | '2d' | 'still' | null>(null);
   const [quality, setQuality] = useState<Quality | null>(null);
   const [visible, setVisible] = useState(true);
+  const [filmSrc, setFilmSrc] = useState(HERO_FILM?.src); // the phone film on phones in portrait (film.ts)
   const live = mode === 'film' || mode === '3d' || mode === '2d';
 
   useEffect(() => {
     if (prefersReducedMotion()) { setMode('still'); return; }
-    if (USE_FILM) setMode('film');
+    if (USE_FILM) {
+      if (HERO_FILM?.srcMobile && HERO_FILM.mobileQuery && window.matchMedia(HERO_FILM.mobileQuery).matches) setFilmSrc(HERO_FILM.srcMobile);
+      setMode('film');
+    }
     else {
       const webgl = hasWebGL();
       if (webgl) setQuality(pickQuality());
@@ -106,9 +89,20 @@ export default function Journey() {
       .from(deck, { opacity: 0, duration: 1.4, ease: 'power2.out' }, 0);
     // Keep the 20 MB film from competing with the poster, fonts and intro. The logo animation gives
     // us a natural preload window; section/hash arrivals skip the intro and start it immediately.
-    const loadA = () => {
+    // On slow connections the photo clouds (the first thing on screen) are fetched first and the film after them, at most
+    // 4 s later (performance, 2026-12-03); the film itself is unchanged.
+    const startA = () => {
       const v = clipA.current;
       if (film && v && v.preload !== 'auto') { v.preload = 'auto'; v.load(); }
+    };
+    let waitClouds = 0;
+    const loadA = () => {
+      const imgs = Array.from(root.current?.querySelectorAll<HTMLImageElement>('.sky-deck, .sky-in img') ?? []).filter((im) => !im.complete);
+      if (!imgs.length) { startA(); return; }
+      let left = imgs.length;
+      const one = () => { if (--left <= 0) { clearTimeout(waitClouds); startA(); } };
+      imgs.forEach((im) => { im.addEventListener('load', one, { once: true }); im.addEventListener('error', one, { once: true }); });
+      waitClouds = window.setTimeout(startA, 4000);
     };
     const html = document.documentElement;
     let mo: MutationObserver | null = null;
@@ -211,7 +205,7 @@ export default function Journey() {
     apply();
 
     return () => {
-      ro?.disconnect(); reveal?.destroy(); mo?.disconnect();
+      ro?.disconnect(); reveal?.destroy(); mo?.disconnect(); clearTimeout(waitClouds);
       a?.destroy(); b?.destroy();
       clipA.current?.removeEventListener('canplaythrough', loadB);
       clipA.current?.removeEventListener('loadedmetadata', onMeta);
@@ -231,7 +225,8 @@ export default function Journey() {
         {mode === '3d' && quality && <JourneyScene quality={quality} active={visible} />}
         {mode === '2d' && <canvas ref={canvas2d} role="img" aria-label="Clouds parting above an empty plot in a green neighbourhood" />}
         {mode === 'film' && HERO_FILM && SINGLE && (
-          <video className="film-clip" ref={clipA} src={HERO_FILM.src} poster={HERO_FILM.poster} muted playsInline preload="none" role="img"
+          <video className="film-clip" ref={clipA} src={filmSrc} poster={HERO_FILM.poster} muted playsInline preload="none" role="img"
+            onError={() => { if (filmSrc !== HERO_FILM?.src) setFilmSrc(HERO_FILM?.src); }}
             aria-label="Clouds part and the camera dives to a plot on a lake shore; construction rises, the finished building appears, and its model sits on a desk" />
         )}
         {mode === 'film' && !SINGLE && <>
@@ -248,10 +243,10 @@ export default function Journey() {
         {live && (mode !== 'film' || SINGLE) && (
           <div className={`journey-sky${mode === 'film' ? ' film-sky' : ''}`} aria-hidden="true">
             {mode !== 'film' && <img className="sky-land" src={`${IMG}/land.webp`} alt="" />}
-            <img className="sky-deck" src={`${IMG}/cloud-deck.webp`} alt="" />
+            <img className="sky-deck" src={`${IMG}/cloud-deck.webp`} alt="" fetchPriority="high" />
             {PUFFS.map((c, i) => (
               <div className="sky-puff" key={i} style={{ left: `${c.x}%`, top: `${c.y}%`, '--w': c.w } as CSSProperties}>
-                <div className="sky-in"><img src={`${IMG}/cloud-bank.webp`} alt="" /></div>
+                <div className="sky-in"><img src={`${IMG}/cloud-bank.webp`} alt="" fetchPriority="high" /></div>
               </div>
             ))}
           </div>

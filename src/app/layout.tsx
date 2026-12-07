@@ -6,13 +6,16 @@ import '@fontsource-variable/josefin-sans/wght.css';
 import '@fontsource/archivo/900.css';
 
 import { BRAND, HOME } from '@/data/site';
+import SmoothScroll from '@/components/SmoothScroll';
+import ScrollMemory from '@/components/ScrollMemory';
 import '@/styles/base.css';
 import '@/styles/intro.css';
 import '@/styles/header.css';
 import '@/styles/menu.css';
 import '@/styles/journey.css';
+import 'lenis/dist/lenis.css';
 import '@/styles/paper-story.css';
-import '@/styles/projects.css';
+import '@/styles/hero-zoom.css'; // also holds the site-wide film grain (.grain)
 import '@/styles/villa-plan.css';
 import '@/styles/process.css';
 import '@/styles/realwork.css';
@@ -21,9 +24,12 @@ import '@/styles/philosophy.css';
 import '@/styles/contact.css';
 import '@/styles/footer.css';
 import '@/styles/pages.css';
-import '@/styles/services.css';
-import '@/styles/about.css';
+import '@/styles/inner.css';
+import '@/styles/about-slides.css';
 import '@/styles/responsive.css';
+// projects.css, featured-film.css, project-grid.css, walk-story.css and clarks.css are imported by Projects.tsx,
+// FeaturedFilm.tsx, ProjectGrid.tsx, WalkStory.tsx and the /clarks page
+// (performance, 2026-12-03): those sections aren't on the site's pages now, so their styles only load where they are used.
 
 // Defaults are the homepage's SEO title and description (SEO brief); inner pages set their own.
 export const metadata: Metadata = {
@@ -42,8 +48,9 @@ export const viewport: Viewport = {
 };
 
 // Runs before first paint so the homepage starts hidden behind the logo intro (inner pages only get the js class).
-// Intro.tsx removes these classes; the timeout is a safety net if scripts fail.
-const introGate = `(function(){var D=document.documentElement;D.classList.add('js');if(location.pathname!=='/')return;D.classList.add('intro-on','intro-lock','brand-wait');setTimeout(function(){D.classList.remove('intro-on','intro-lock','brand-wait');var i=document.getElementById('intro');if(i)i.style.display='none';},6000);})();`;
+// Intro.tsx removes these classes; the timeout is a safety net if scripts fail. Not when the page is loaded by Back / Forward
+// with a saved position (ScrollMemory.tsx returns there; same test as isRestoring in src/lib/scrollMemory.ts).
+const introGate = `(function(){var D=document.documentElement;D.classList.add('js');if(location.pathname!=='/')return;try{var N=performance.getEntriesByType('navigation')[0];if(N&&N.type==='back_forward'&&(JSON.parse(sessionStorage.getItem('bw-scroll')||'{}')['/']||0)>0)return;}catch(e){}D.classList.add('intro-on','intro-lock','brand-wait');setTimeout(function(){D.classList.remove('intro-on','intro-lock','brand-wait');var i=document.getElementById('intro');if(i)i.style.display='none';},6000);})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -51,7 +58,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: introGate }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SmoothScroll />
+        <ScrollMemory />
+        <div className="grain" aria-hidden="true" />
+      </body>
     </html>
   );
 }

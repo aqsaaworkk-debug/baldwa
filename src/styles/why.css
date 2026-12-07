@@ -5,14 +5,14 @@
 .why-track{position:relative}
 /* Full width and full height: the film runs edge to edge (the header floats over it) */
 .why-pin{position:relative;overflow:hidden;min-height:100vh;min-height:100svh}
-.why-live .why-track{height:calc(var(--n,6) * 85vh + 200vh)}
+.why-live .why-track{height:calc(var(--n,6) * 50vh + 200vh)} /* 0.5 screens per point (client, 2026-12-03: less scroll; was 85vh) */
 .why-live .why-pin{position:sticky;top:0;height:100vh;height:100svh}
 /* On site reveals the film (client, 2026-11-24, after "Recording 2026-11-24 141513.mp4"): Why Baldwa starts one screen early,
    underneath the last screen of On site, with its film already pinned; On site scrolls up and away to uncover it, so the film
    reads as static. z-index -1 puts it under On site (and under nothing else: the page colour is painted on the canvas).
    The track is one screen longer and Why.tsx starts the points one screen later (--why-lead), so they wait until uncovered. */
 .rw + .why.why-live{--why-lead:1;z-index:-1;margin-top:-100vh;margin-top:-100svh}
-.rw + .why.why-live .why-track{height:calc(var(--n,6) * 85vh + 300vh)}
+.rw + .why.why-live .why-track{height:calc(var(--n,6) * 50vh + 300vh)}
 /* On site covers the film with the page colour over its last screen only (the sketch at its top stays clear) */
 .rw:has(+ .why.why-live){background:linear-gradient(0deg,var(--page-bg) 0,var(--page-bg) 100vh,transparent 100vh)}
 

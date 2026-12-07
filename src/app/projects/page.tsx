@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
-import PageHero from '@/components/PageHero';
-import PageMotion from '@/components/PageMotion';
-import ProjectGallery from '@/components/ProjectGallery';
-import { PROJECTS_PAGE, SERVICES } from '@/data/site';
-import { projects } from '@/data/projects';
+import MasonryIndex from '@/components/MasonryIndex';
+import { PROJECTS_PAGE } from '@/data/site';
+import { PROJECT_PHOTOS } from '@/data/projects';
+import { sized } from '@/lib/imageSizes';
 
 export const metadata: Metadata = {
   title: PROJECTS_PAGE.title,
@@ -13,22 +12,18 @@ export const metadata: Metadata = {
   openGraph: { title: PROJECTS_PAGE.title, description: PROJECTS_PAGE.description, type: 'website' },
 };
 
-// Projects, in the About page's layout (client, 2026-11-24): navy hero with the first featured project as a wide photo, then
-// the gallery on almond, closer under the hero and across the full width (client, 2026-11-26; the Start a project band was
-// removed on request).
-const lead = projects[0];
-const leadAlt = SERVICES.find((s) => s.image.src === lead.image)?.image.alt ?? lead.name;
+// Projects (client, 2026-11-27, after an "ALL PROJECTS" reference image): "All projects" in capitals, the SEO H1 as the grey
+// line under it, a hairline, the categories as centred text filters, and every photo in a four-column masonry
+// (MasonryIndex.tsx). Photos: PROJECT_PHOTOS in src/data/projects.ts. Categories with no photos are left out.
+const CATS = ['Residential', 'Commercial', 'Industrial', 'Hospitality'] as const;
 
 export default function ProjectsPage() {
+  const filters = CATS.filter((c) => PROJECT_PHOTOS.some((p) => p.category === c)).map((c) => ({ key: c.toLowerCase(), label: c }));
+  const items = PROJECT_PHOTOS.map((p) => ({ src: p.src, alt: p.alt, label: p.label, tags: [p.category.toLowerCase()], ...sized(p.src) }));
   return (
-    <PageShell crumbs={[{ label: PROJECTS_PAGE.nav }]} current={PROJECTS_PAGE.path} showCta={false}>
-      <PageMotion />
-      <article className="pg-v2 pg-projects">
-        <PageHero display={PROJECTS_PAGE.nav} h1={PROJECTS_PAGE.h1} tone="deep"
-          media={{ kind: 'wide', image: { src: lead.image!, alt: leadAlt }, caption: [lead.name] }} />
-        <section className="ab-body ab-body--up gut">
-          <div className="ab-rv"><ProjectGallery /></div>
-        </section>
+    <PageShell>
+      <article className="lx lx--index">
+        <MasonryIndex title="All projects" sub={PROJECTS_PAGE.h1} h1="sub" filters={filters} items={items} />
       </article>
     </PageShell>
   );

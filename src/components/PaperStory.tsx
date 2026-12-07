@@ -52,9 +52,10 @@ export default function PaperStory() {
     const stage = $('.ps-stage')[0], hero = $('.ps-hero')[0], blur = $('.ps-bg-blur')[0], dim = $('.ps-dim')[0], panel = $('.ps-panel')[0];
     const released = stageBounds(PAPER).away[0];
     const float = $('.ps-float')[0], sheet = $('.ps-sheet')[0], texts = $('.ps-pt-text'), sticker = $('.ps-sticker')[0];
-    // the Projects section right after this one, and the parts of it that slide in from the right
-    const work = sec.nextElementSibling instanceof HTMLElement && sec.nextElementSibling.matches('.work') ? sec.nextElementSibling : null;
-    const slide = work ? gsap.utils.toArray<HTMLElement>(work.querySelectorAll('.pj-head, .pj-mosaic')) : [];
+    // the section right after this one (Projects, the featured project diagram, or the projects grid since 2026-12-03), and the parts of it that slide
+    // in from the right
+    const work = sec.nextElementSibling instanceof HTMLElement && sec.nextElementSibling.matches('.work, .fg, .pg, .ws') ? sec.nextElementSibling : null;
+    const slide = work ? gsap.utils.toArray<HTMLElement>(work.querySelectorAll('.pj-head, .pj-mosaic, .fg-label, .fg-slide, .pg-label, .pg-grid, .ws-label, .ws-board, .ws-foot')) : [];
     const total = totalScreens(PAPER);
     let scene: PaperScene | null = null, disposed = false, p = 0;
     let trigger: ScrollTrigger | null = null;
@@ -84,7 +85,7 @@ export default function PaperStory() {
       if (work) {
         // Projects' label and block grid slide in from the right (they start fully off screen)
         slide.forEach((el) => {
-          const t = el.matches('.pj-head') ? st.headingIn : st.projectsIn;
+          const t = el.matches('.pj-head, .fg-label, .pg-label, .ws-label') ? st.headingIn : st.projectsIn;
           gsap.set(el, { x: p >= 1 ? 0 : (1 - t) * PAPER.projectsFrom * window.innerWidth });
         });
       }
@@ -99,7 +100,12 @@ export default function PaperStory() {
     paint();
 
     const mobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
-    if (mode === 'gl') {
+    // the paper scene (three.js, the sheet and sticker textures: about half a megabyte) is fetched only once this section is
+    // within two screens, so it doesn't compete with the hero film on slow connections (performance, 2026-12-03)
+    let near: IntersectionObserver | null = null;
+    if (mode === 'gl') near = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      near?.disconnect(); near = null;
       (async () => {
         try {
           const [{ createPaperScene }, paper, sticker] = await Promise.all([
@@ -115,7 +121,8 @@ export default function PaperStory() {
           if (process.env.NODE_ENV !== 'production') (window as unknown as { __paper?: object }).__paper = { cfg: PAPER, scene, paint };
         } catch { sec.classList.add('ps-nogl'); setMode('2d'); }
       })();
-    }
+    }, { rootMargin: '200% 0px' });
+    near?.observe(sec);
     const ro = new ResizeObserver(() => { scene?.resize(); paint(); });
     ro.observe(float);
     relayout(); // this section changes the page height under the hero: re-measure the triggers below
@@ -136,6 +143,7 @@ export default function PaperStory() {
 
     return () => {
       disposed = true;
+      near?.disconnect();
       trigger?.kill();
       ro.disconnect();
       window.removeEventListener('keydown', onKey);
@@ -154,8 +162,8 @@ export default function PaperStory() {
       <div className="ps-stage">
         {/* eslint-disable @next/next/no-img-element */}
         <div className="ps-hero">
-          <img className="ps-bg" src={A.frame} alt="" aria-hidden="true" />
-          <img className="ps-bg ps-bg-blur" src={A.frameBlur} alt="" aria-hidden="true" />
+          <img className="ps-bg" src={A.frame} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <img className="ps-bg ps-bg-blur" src={A.frameBlur} alt="" aria-hidden="true" loading="lazy" decoding="async" />
           <div className="ps-dim" aria-hidden="true" />
           <div className="ps-panel" aria-hidden="true" />
         </div>
@@ -164,7 +172,7 @@ export default function PaperStory() {
       <div className="ps-float">
         {mode === 'gl' && <canvas className="ps-canvas" ref={canvas} aria-hidden="true" />}
         <div className="ps-sheet" style={{ '--ps-ar': `${A.paperSize[0]} / ${A.paperSize[1]}`, '--ps-arn': A.paperSize[0] / A.paperSize[1], '--ps-size': PAPER.text.size, '--ps-ink': PAPER.text.ink } as CSSProperties}>
-          <img className="ps-paper" src={A.paper} alt="" aria-hidden="true" />
+          <img className="ps-paper" src={A.paper} alt="" aria-hidden="true" loading="lazy" decoding="async" />
           {/* heading, then the points: the same lines, in the same order, as on the paper texture */}
           <p className="ps-title" style={{ '--x': PAPER.text.x, '--y': PAPER.title.y, '--rule-to': PAPER.title.rule.to, '--ps-line': PAPER.title.size } as CSSProperties}>
             <span className="ps-pt-text">{paperLines(PAPER)[0].text}</span>
@@ -176,7 +184,7 @@ export default function PaperStory() {
               </li>
             ))}
           </ol>
-          <img className="ps-sticker" src={A.sticker} alt="" aria-hidden="true"
+          <img className="ps-sticker" src={A.sticker} alt="" aria-hidden="true" loading="lazy" decoding="async"
             style={{ '--sx': PAPER.sticker.x, '--sy': PAPER.sticker.y, '--ss': PAPER.sticker.size, '--sr': `${PAPER.sticker.rotate}rad` } as CSSProperties} />
         </div>
         {/* eslint-enable @next/next/no-img-element */}

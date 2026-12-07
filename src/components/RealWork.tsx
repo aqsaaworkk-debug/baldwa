@@ -8,13 +8,14 @@ import { REAL_WORK, REAL_WORK_VIDEO } from '@/data/realwork';
 // The film is the large tile; the photos sit beside and under it. The studio introduction (HomeIntro) that used to sit
 // beside the founder photo was taken out on request; it will be placed elsewhere later.
 
-// Photos after the first two run three to a row; a short last row is widened so the grid ends square
-// (one photo left: full width; two left: half each). On small screens (two columns) an odd last photo goes full width.
-const lastRow = (i: number) => {
-  const n = REAL_WORK.length, rest = n - 2, short = rest % 3, odd = n % 2 === 1 && i === n - 1 ? ' rw-odd-last' : '';
-  if (i < 2 || short === 0 || i < n - short) return odd;
-  return (short === 1 ? ' rw-row-full' : ' rw-row-half') + odd;
-};
+// Photos after the first two run three to a row. A short last row (one or two photos left) goes under the grid as a strip
+// of its own, the full width, each photo whole at its own shape (client, 2026-12-07: the two last photos were cut when
+// widened to fill the row); on small screens they stack, full width. In the grid, on small screens (two columns), an odd
+// last photo goes full width.
+const SHORT = (REAL_WORK.length - 2) % 3;
+const GRID = SHORT ? REAL_WORK.slice(0, -SHORT) : REAL_WORK;
+const LAST = SHORT ? REAL_WORK.slice(-SHORT) : [];
+const oddLast = (i: number) => (GRID.length % 2 === 1 && i === GRID.length - 1 ? ' rw-odd-last' : '');
 
 /* eslint-disable @next/next/no-img-element */
 export default function RealWork() {
@@ -45,7 +46,8 @@ export default function RealWork() {
           scrollTrigger: { trigger: f, start: 'top 90%', once: true },
         });
         const media = f.querySelector('img, video');
-        if (media) gsap.fromTo(media, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
+        // the last row's photos are shown whole: no drift
+        if (media && !f.closest('.rw-last')) gsap.fromTo(media, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
     });
     return () => mm.revert();
@@ -65,8 +67,8 @@ export default function RealWork() {
               aria-label={REAL_WORK_VIDEO.label} />
           </div>
         </figure>
-        {REAL_WORK.map((it, i) => (
-          <figure key={it.src ?? i} className={`rw-item rw-photo rw-photo-${i + 1}${lastRow(i)}`}>
+        {GRID.map((it, i) => (
+          <figure key={it.src ?? i} className={`rw-item rw-photo rw-photo-${i + 1}${oddLast(i)}`}>
             <div className={`rw-frame${it.src ? '' : ' empty'}`}>
               {it.src
                 ? <img src={it.src} alt={it.alt} loading="lazy" decoding="async" style={it.focus ? { objectPosition: it.focus } : undefined} />
@@ -75,6 +77,20 @@ export default function RealWork() {
           </figure>
         ))}
       </div>
+      {LAST.length > 0 && (
+        <div className="rw-last">
+          {LAST.map((it, i) => {
+            const r = it.w && it.h ? it.w / it.h : 16 / 9;
+            return (
+              <figure key={it.src ?? i} className="rw-item rw-photo" style={{ flexGrow: r, aspectRatio: r }}>
+                <div className="rw-frame">
+                  {it.src && <img src={it.src} alt={it.alt} loading="lazy" decoding="async" width={it.w} height={it.h} />}
+                </div>
+              </figure>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }
