@@ -1,7 +1,6 @@
 'use client';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import Logo from './Logo';
 import { villa } from '@/data/villa';
 import { PLAN_FACTS, ROOMS } from '@/data/floorplan';
 import { hasWebGL, prefersReducedMotion } from '@/lib/dom';
@@ -108,7 +107,7 @@ export default function VillaPlan() {
           </div>
 
           <aside className="panel left" aria-label="Model controls">
-            <div className="pl-brand"><span style={{ lineHeight: 0 }}><Logo id="mp" /></span><div><b>{villa.name}</b><span>{PLAN_FACTS.floor} · by Baldwa</span></div></div>
+            <div className="pl-brand"><div><b>{villa.name}</b><span>{PLAN_FACTS.floor} · by Baldwa</span></div></div>
             <div>
               <p className="pl-title">This floor</p>
               <div className="pl-chip"><span>{PLAN_FACTS.bedrooms} bedrooms</span><i /><span>{PLAN_FACTS.baths} baths</span><i /><span>Lounge + terrace</span></div>

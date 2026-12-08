@@ -16,6 +16,15 @@ export const metadata: Metadata = {
 // the H1 beside a short line, the enquiry form as plain underlined fields, and the FAQ as a hairline list (native <details>,
 // so every answer is in the page text; the same questions are published as FAQPage structured data). The form is the call to
 // action, so there is no closing row.
+// Service names on this page get capital initials (client, 2026-12-08; all capitals at first, then "only first letter"): the intro line and the FAQ answer that lists the
+// services. Only the display changes (CSS text-transform), so the page text, meta description and FAQ data stay as written.
+const SERVICE_TERMS = ['architectural planning', 'architecture', 'interior design', 'BIM engineering', 'Vastu consultation', 'project management'];
+const SERVICE_RE = new RegExp(`(${SERVICE_TERMS.join('|')})`, 'g');
+function capsServices(text: string) {
+  return text.split(SERVICE_RE).map((part, i) => (i % 2 ? <span key={i} className="lx-svc">{part}</span> : part));
+}
+const listsServices = (q: string) => q.startsWith('What services');
+
 export default function ContactPage() {
   return (
     <PageShell crumbs={[{ label: CONTACT_PAGE.nav }]} current={CONTACT_PAGE.path} showCta={false}>
@@ -23,7 +32,7 @@ export default function ContactPage() {
       <PageMotion />
       <article className="lx">
         <Row as="h1" id="contact-page" label={CONTACT_PAGE.nav} title={CONTACT_PAGE.h1} className="lx-open">
-          <p className="lx-lead">{CONTACT_PAGE.description}</p>
+          <p className="lx-lead">{capsServices(CONTACT_PAGE.description)}</p>
         </Row>
 
         <Rule />
@@ -39,7 +48,7 @@ export default function ContactPage() {
             {FAQ.map((f) => (
               <details key={f.q}>
                 <summary><h3>{f.q}</h3><span className="lx-plus" aria-hidden="true" /></summary>
-                <p>{f.a}</p>
+                <p>{listsServices(f.q) ? capsServices(f.a) : f.a}</p>
               </details>
             ))}
           </div>

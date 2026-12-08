@@ -3,13 +3,16 @@ import { useRef, useState, type FormEvent } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { prefersReducedMotion, useNearViewport } from '@/lib/dom';
 
-const TYPES = ['Residence', 'Villa', 'Interiors', 'Commercial', 'Other'];
+// Project types (client, 2026-12-08). Choosing Other shows a field to type the project type in.
+const TYPES = ['Residential', 'Industrial', 'Commercial', 'Other'];
 
 type Note = { kind: 'ok' | 'err'; text: string } | null;
 
 // variant 'card' (Contact page hero): only the form card, no heading and no line ribbon behind it.
 export default function Contact({ variant = 'section' }: { variant?: 'section' | 'card' }) {
   const [note, setNote] = useState<Note>(null);
+  const [type, setType] = useState(TYPES[0]);
+  const other = useRef<HTMLInputElement>(null);
   const root = useRef<HTMLElement>(null);
   const near = useNearViewport(root, '600px');
 
@@ -83,6 +86,8 @@ export default function Contact({ variant = 'section' }: { variant?: 'section' |
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (data.type === 'Other' && data.typeOther?.trim()) data.type = `Other: ${data.typeOther.trim()}`;
+    delete data.typeOther;
     if (!data.name?.trim() || !data.phone?.trim()) {
       setNote({ kind: 'err', text: 'Please add your name and phone number so we can reach you.' });
       (form.elements.namedItem(data.name?.trim() ? 'phone' : 'name') as HTMLInputElement).focus();
@@ -112,9 +117,13 @@ export default function Contact({ variant = 'section' }: { variant?: 'section' |
             <span className="fld-l"><i>03</i>Project type</span>
             <div className="chips" role="radiogroup" aria-label="Project type">
               {TYPES.map((t, i) => (
-                <span key={t}><input type="radio" name="type" id={`t${i}`} value={t} defaultChecked={i === 0} /><label htmlFor={`t${i}`}>{t}</label></span>
+                <span key={t}><input type="radio" name="type" id={`t${i}`} value={t} checked={type === t}
+                  onChange={() => { setType(t); if (t === 'Other') requestAnimationFrame(() => other.current?.focus({ preventScroll: true })); }} /><label htmlFor={`t${i}`}>{t}</label></span>
               ))}
             </div>
+            {type === 'Other' && (
+              <input ref={other} className="type-other" name="typeOther" aria-label="Type of project" placeholder="Type of project" maxLength={80} />
+            )}
           </div>
           <div className="fld full enq-pop"><label htmlFor="f-loc"><i>04</i>Plot location</label><input id="f-loc" name="location" /></div>
           <div className="fld full enq-pop"><label htmlFor="f-msg"><i>05</i>About the project</label><textarea id="f-msg" name="message" rows={2} /></div>

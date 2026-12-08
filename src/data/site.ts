@@ -10,7 +10,8 @@ export const BRAND = {
   summary: 'A cross-functional architecture and design organisation based in Udaipur, Rajasthan.', // About page only
   // Udaipur and Rajasthan are shown only on the About page (client, 2026-12-02); everywhere else visible copy leaves the
   // place out. The SEO titles, descriptions, keywords and structured data still name it.
-  tagline: 'A cross-functional architecture and design organisation.',
+  // footer line (client, 2026-12-08: minimal, simple, premium; replaced "A cross-functional architecture and design organisation.")
+  tagline: 'Thoughtful spaces, from first sketch to final handover.',
 };
 
 // ---------- Homepage ----------
@@ -90,11 +91,12 @@ export const ABOUT = {
   // From the brief's FAQ answer ("Our main studio is resided in Udaipur, Rajasthan, India and we implement architectural,
   // interior and BIM projects across Rajasthan and nationwide"). reachText: that answer as supplied, the Our Reach slide's line
   // (the FAQ itself leaves the place out since 2026-12-02).
-  reachText: 'Our main studio is resided in Udaipur, Rajasthan, India and we implement architectural, interior and BIM projects across Rajasthan and nationwide.',
+  // (client, 2026-12-08: on the slide "Rajasthan" became "Nationwide" and "Nationwide" became "International")
+  reachText: 'Our main studio is resided in Udaipur, Rajasthan, India and we implement architectural, interior and BIM projects nationwide and internationally.',
   reach: [
     { label: 'Studio', place: 'Udaipur' },
-    { label: 'Projects across', place: 'Rajasthan' },
-    { label: 'And', place: 'Nationwide' },
+    { label: 'Projects', place: 'Nationwide' },
+    { label: 'And', place: 'International' },
   ],
   // The Journey's photos (client, 2026-12-02, replacing three interiors), shown in black and white
   journey: [

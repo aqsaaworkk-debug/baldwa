@@ -15,3 +15,7 @@ backups/
 
 # the client's source photo and video folder (1.8 GB, files over GitHub's 100 MB limit); the site uses the web copies in public/
 Selected Ones for Web/
+
+# rebuildable script output and Python caches
+scripts/poshtel-reel/output/
+__pycache__/

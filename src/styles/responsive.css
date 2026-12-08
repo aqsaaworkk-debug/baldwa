@@ -49,6 +49,9 @@
   .hero-meta .hide-sm{display:none}
 }
 @media (max-width:760px){
+  .fp{padding-block:56px calc(8.6vw + 56px)}
+  .fp-in{grid-template-columns:minmax(0,1fr);gap:32px}
+  .fp-photo{justify-self:center;width:min(100%,260px)}
   /* Process: the route turns vertical and winds down the left edge; labels stack to its right */
   .process .pr-track{margin-top:20px}
   .process .stack-wrap{height:300px;margin-top:56px;--pr-iso:.6}
@@ -77,8 +80,6 @@
   .ab2-founder{flex-direction:column;align-items:flex-start}
   .ab2-reach{grid-template-columns:minmax(0,1fr);gap:36px}
   .ab2-reach::before{display:none}
-  .ab2-table{overflow-x:auto}
-  .ab2-tr{grid-template-columns:110px repeat(3,minmax(110px,1fr));min-width:480px}
 }
 @media (max-width:1100px){.mx-grid{columns:3}}
 @media (max-width:760px){.mx-grid{columns:2;column-gap:8px}.mx-item{margin-bottom:8px}}
