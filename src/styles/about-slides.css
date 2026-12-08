@@ -1,5 +1,5 @@
 /* ---------- About page slides (client, 2026-11-27, after "Recording 2026-11-27 165937.mp4"; AboutSlides.tsx) ----------
-   Five full-screen slides on the almond page like the other pages (client, 2026-12-02; dark navy --deep before), navy type,
+   Four full-screen slides (the Our Services table taken out, client 2026-12-08) on the almond page like the other pages (client, 2026-12-02; dark navy --deep before), navy type,
    moved sideways by the scroll. Each: a spaced capital title, a grey line, a thin rule with a bright part that grows per
    slide, the content, and the dots / counter at the foot. Without the pinned mode (narrow or short screens, reduced motion,
    no JS) the slides simply stack. Breakpoints in responsive.css. */
@@ -16,13 +16,23 @@ body:has(.ab2){background:var(--paper)}
 .ab2-in{width:100%;max-width:1100px;display:flex;flex-direction:column;padding-block:calc(var(--head) + 24px) 72px}
 .ab2-foot{display:none}
 
-/* Pinned: one screen, the track of five slides moves sideways (GSAP), the foot stays */
-.ab2--live{height:calc(var(--n,5) * 100vh);height:calc(var(--n,5) * 100svh)}
+/* Pinned: one screen, the track of four slides moves sideways (GSAP), the foot stays */
+.ab2--live{height:calc(var(--n,4) * 100vh);height:calc(var(--n,4) * 100svh)}
 .ab2--live .ab2-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.ab2--live .ab2-track{flex-direction:row;width:500%;height:100%;will-change:transform}
-.ab2--live .ab2-slide{flex:none;width:20%;height:100%}
+.ab2--live .ab2-track{flex-direction:row;width:400%;height:100%;will-change:transform}
+.ab2--live .ab2-slide{flex:none;width:25%;height:100%}
 .ab2--live .ab2-in{height:100%;padding-block:clamp(60px,8.4vh,84px) 76px}
-.ab2--live .ab2-body{flex:1;min-height:0}
+.ab2--live .ab2-body{flex:1;min-height:0;padding-bottom:clamp(22px,4vh,40px)}
+/* (client, 2026-12-08: the content ran into the line above the dots) every slide keeps a clear gap above that line; on
+   shorter screens the four figures of slide 1 sit in one row so the first slide fits */
+@media (max-height:920px){
+  .ab2--live .ab2-stats{grid-template-columns:repeat(4,max-content);gap:0 clamp(22px,2.4vw,40px)}
+  .ab2--live .ab2-stat{padding-left:28px}
+  .ab2--live .ab2-stat::before{left:6px}
+  .ab2--live .ab2-num{font-size:clamp(32px,2.9vw,46px)}
+  .ab2--live .ab2-stat dd{margin-top:10px;font-size:10px;letter-spacing:.2em}
+  .ab2--live .ab2-lede{line-height:1.7}
+}
 .ab2--live .ab2-foot{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(1100px,100% - 2 * clamp(20px,5vw,64px));height:76px;
   display:flex;align-items:flex-start;justify-content:space-between;padding-top:14px;border-top:1px solid rgba(47,65,86,.07)}
 
@@ -94,22 +104,6 @@ body:has(.ab2){background:var(--paper)}
 .ab2-pin-ico{width:24px;height:32px;color:rgba(47,65,86,.8);background:var(--paper);padding:0 6px;box-sizing:content-box}
 .ab2-reach-l{font:600 10px/1.3 var(--f-sans);letter-spacing:.24em;text-transform:uppercase;color:var(--a2-mute)}
 .ab2-reach-p{font:300 clamp(28px,2.6vw,40px)/1.1 var(--f-sans);letter-spacing:.04em;color:var(--ink)}
-
-/* 4. Our services: table */
-.ab2-s-services .ab2-body{display:flex;align-items:center}
-.ab2-table{width:100%;border:1px solid var(--a2-line);border-radius:6px;overflow:hidden;font-family:var(--f-sans)}
-.ab2-tr{display:grid;grid-template-columns:minmax(150px,1fr) repeat(3,minmax(0,1.5fr))}
-.ab2-tr + .ab2-tr{border-top:1px solid var(--a2-line)}
-.ab2-tr > span{display:flex;align-items:center;justify-content:center;min-height:clamp(40px,5.4vh,52px);padding:8px 14px;text-align:center}
-.ab2-tr > span + span{border-left:1px solid var(--a2-line)}
-.ab2-tr > span:first-child{background:rgba(47,65,86,.05);font:600 10px/1.3 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--a2-soft)}
-.ab2-th > span{min-height:clamp(64px,9vh,88px);flex-direction:column;gap:6px}
-.ab2-th strong{font:700 11px/1.35 var(--f-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);max-width:24ch}
-.ab2-th small{font:500 10px/1 var(--f-sans);letter-spacing:.2em;color:var(--a2-mute)}
-.ab2-tr > span:nth-child(3){background:rgba(47,65,86,.03)}
-.ab2-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid rgba(47,65,86,.18);color:rgba(47,65,86,.25)}
-.ab2-mark.is-on{border-color:rgba(47,65,86,.6);color:var(--ink)}
-.ab2-mark svg{width:14px;height:14px}
 
 /* 5. The journey */
 .ab2-s-journey .ab2-body{display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,1fr);gap:clamp(20px,2vw,28px);align-items:center}

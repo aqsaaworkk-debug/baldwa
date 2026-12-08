@@ -5,6 +5,7 @@ import PaperStory from '@/components/PaperStory';
 import WalkStory from '@/components/WalkStory';
 import VillaPlan from '@/components/VillaPlan';
 import Process from '@/components/Process';
+import FounderPreview from '@/components/FounderPreview';
 import Why from '@/components/Why';
 import Philosophy from '@/components/Philosophy';
 import RealWork from '@/components/RealWork';
@@ -27,6 +28,7 @@ export default function Home() {
         <WalkStory />
         <VillaPlan />
         <Process />
+        <FounderPreview />
         <RealWork />
         <Why />
         <Philosophy />

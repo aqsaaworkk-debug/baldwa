@@ -9,8 +9,9 @@
 .rw-item{margin:0;min-width:0}
 /* Faded line sketch in the gap above the section (client, 2026-11-24): centred on the section's top edge, reaching up into the
    end of Process; behind all content (z-index -1 on the page canvas), so text and photos may overlap it. Gold lines on a
-   transparent background (process-to-site-sketch.webp, made from the client's drawing). */
-.rw-sketch{position:absolute;left:50%;top:0;z-index:-1;width:min(860px,68vw);height:auto;transform:translate(-50%,-70%);
+   transparent background (process-to-site-sketch.webp, made from the client's drawing). Smaller on request (client, 2026-12-08:
+   min(860px, 68vw) wide before); founder.css spaces the sections around it from this size. */
+.rw-sketch{position:absolute;left:50%;top:0;z-index:-1;width:min(600px,48vw);height:auto;transform:translate(-50%,-70%);
   opacity:.3;pointer-events:none;user-select:none}
 .rw-film{grid-column:1 / 5;grid-row:span 2}
 .rw-photo{grid-column:span 2}

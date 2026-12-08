@@ -6,11 +6,11 @@
 .ws{position:relative}
 .ws-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:calc(var(--head,72px) - 16px);padding-bottom:10px}
-.ws-label{margin:0 0 clamp(12px,2.2vh,26px)}
+.ws-label{margin:0 0 clamp(22px,3.6vh,40px)} /* more room above the cards (client, 2026-12-08: the label touched them) */
 
 /* three 16:9 cards across, two down, gaps between: 2.65 wide for 1 high */
 .ws-board{--ws-gap:clamp(8px,.85vw,14px);--ws-ar:2.65;
-  --ws-w:min(100vw - 48px, 1600px, (100vh - 210px) * var(--ws-ar));
+  --ws-w:min(100vw - 48px, 1600px, (100vh - 224px) * var(--ws-ar));
   position:relative;width:var(--ws-w);height:calc(var(--ws-w) / var(--ws-ar))}
 .ws-cards{position:absolute;inset:0;display:grid;gap:var(--ws-gap);grid-template-columns:repeat(3,minmax(0,1fr));
   grid-template-rows:repeat(2,minmax(0,1fr));grid-template-areas:"c1 c2 c3" "c4 c5 c6"}

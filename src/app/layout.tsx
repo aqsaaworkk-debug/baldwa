@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 // Self-hosted fonts (no request to Google at runtime). One family for the whole site (weight + optical size axes);
 // Archivo is only for the BALDWA wordmark inside the logo.
 import '@fontsource-variable/josefin-sans/wght.css';
+import '@fontsource/archivo/700.css'; // homepage headings (--f-head), stand-in for Vástago Grotesk
 import '@fontsource/archivo/900.css';
 
 import { BRAND, HOME } from '@/data/site';
@@ -18,6 +19,7 @@ import '@/styles/paper-story.css';
 import '@/styles/hero-zoom.css'; // also holds the site-wide film grain (.grain)
 import '@/styles/villa-plan.css';
 import '@/styles/process.css';
+import '@/styles/founder.css';
 import '@/styles/realwork.css';
 import '@/styles/why.css';
 import '@/styles/philosophy.css';

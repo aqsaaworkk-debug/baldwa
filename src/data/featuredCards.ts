@@ -3,7 +3,8 @@
 // ground up, then the colour house; src/data/housePlan.ts, scripts/walk/house-sketch.py). 2 Poolside Villa: the client's
 // film, looping. 3 Interior: six interiors as an expanding-strip gallery (after the client's reference recording: one
 // picture open wide, the others narrow rounded strips; the next one opens in turn, by itself).
-// 4 PMC: the client's Virtual Binz film (site to finished building), looping. 5 Thailand Poshtel (client, 2026-12-07, after
+// 4 PMC: the client's Virtual Binz film (site to finished building), looping. 5 Thailand Poshtel: since 2026-12-08 a film
+// (plan, walls rising, furnished room by room, zoom out to the building; scripts/poshtel-reel/make_reel.py). Before (2026-12-07, after
 // a reference recording; `kind: 'story'`): a blueprint of the building held up against its street, its lines set out on
 // the site, the building rising as a plain model, then in colour (no captions
 // and no close view, client 2026-12-07; the layers from scripts/walk/poshtel-stages.py, prefix `sketch`). 6 Industrial: the plant drawn from scratch like card 1 (client, 2026-12-07), from its
@@ -41,9 +42,11 @@ export const FEATURED_CARDS: FeaturedCard[] = [
     // the client's file as supplied (only its sound dropped, no re-encode: 4.5 Mbit/s, so it streams without stalling); its
     // VEED watermark (rows 30-101 of 1080) is kept out of the card by enlarging the film from its foot (hideTop)
     hideTop: 112 / 1080 },
-  { key: 'poshtel', area: 'c5', name: 'Thailand Poshtel', kind: 'story', poster: '/images/projects/gallery/thailand-poshtel-01.webp',
-    sketch: 'poshtel',
-    alt: 'Thailand Poshtel: a corner building with a timber screen facade and a rooftop billboard, from its drawing to the finished building' },
+  // (client, 2026-12-08: the reel brief) plan -> walls rise -> furnished room by room -> zoom out -> the finished building;
+  // scripts/poshtel-reel/make_reel.py. The blueprint story (kind 'story', 2026-12-07) is no longer used by any card.
+  { key: 'poshtel', area: 'c5', name: 'Thailand Poshtel', kind: 'film', src: '/videos/projects/thailand-poshtel.mp4',
+    poster: '/images/projects/thailand-poshtel-film.webp',
+    alt: 'Thailand Poshtel: white walls rising as the camera settles into a 3D view, then furnished room by room, then the finished corner building' },
   { key: 'industrial', area: 'c6', name: 'Industrial', kind: 'drawn', poster: '/images/projects/industrial-plant.webp',
     alt: 'An industrial plant with its equipment yard and chimney, drawn from its site plan to the finished building', sketch: 'plant', plan: PLANT_PLAN },
 ];

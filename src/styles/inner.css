@@ -26,6 +26,7 @@ h1.lx-title{font-size:clamp(36px,3.9vw,58px);line-height:1.08}
 .lx-main p{margin:0 0 1.3em;max-width:64ch;font:400 16.5px/1.85 var(--f-sans);color:var(--ink-2)}
 .lx-main > p:last-child{margin-bottom:0}
 .lx .lx-lead{font-size:clamp(19px,1.5vw,22px);line-height:1.65;color:var(--ink)}
+.lx-svc{text-transform:capitalize;white-space:nowrap} /* service names with capital initials (Contact page, client 2026-12-08: all capitals at first, then "only first letter") */
 .lx .lx-meta{margin:0;font:600 11px/1.5 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
 
 .lx-rule{margin:0;border:0;border-top:1px solid var(--lx-rule)}

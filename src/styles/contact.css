@@ -38,6 +38,10 @@
 .chips label:hover{background:transparent;border-color:var(--fog);color:var(--fog)}
 .chips input:checked+label{background:transparent;border-color:var(--ink);color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
 .chips input:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
+/* Other: the field to type the project type in (Contact.tsx) */
+.fld .type-other{margin-top:8px}
+.fld .type-other::placeholder{color:var(--fog);opacity:1}
+html.tone-light .fld .type-other::placeholder{color:rgba(242,237,231,.55)}
 
 /* Submit */
 .submit{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding-top:4px}

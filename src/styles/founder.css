@@ -1,0 +1,24 @@
+/* ---------- About us preview (homepage, between Process and On site; FounderPreview.tsx, client 2026-12-08) ----------
+   On the shared almond canvas: the section label, then the founder's black and white portrait beside the statement, the
+   paragraph, his name and a link to the About page. No background, no card. Stacked layout in responsive.css. */
+.fp{position:relative;padding:24px clamp(16px,3.4vw,56px) calc(min(107px,8.53vw) + 64px)}
+/* (client, 2026-12-08: "the sticker is just getting touched with the image", "space between On site and both") The On site
+   sketch (.rw-sketch, realwork.css: min(600px, 48vw) wide, 1737 x 441, moved up by 70% of its height) reaches
+   min(107px, 8.53vw) above On site and min(46px, 3.66vw) into it. This section's bottom padding clears the part above by
+   64 px, and On site's label sits 48 px under the part below, so the sketch has a clean band of its own between the two. */
+.fp + .rw{padding-top:calc(min(46px,3.66vw) + 48px)}
+/* (client, 2026-12-08: "shift it upwards") Process's pinned stage is a full screen tall with its content centred, which left a
+   blank band above this section; on the screens where Process pins, the section starts inside that band */
+@media (min-width:1101px) and (min-height:641px){.process + .fp{margin-top:calc(-1 * clamp(0px,50vh - 345px,430px))}} /* about 55 to 85 px from Process's last line to the label, 768 to 1440 px tall */
+/* photo and text as one block centred under the label (fixed photo column, text up to 52ch) */
+.fp-in{display:grid;grid-template-columns:270px minmax(0,520px);justify-content:center;gap:clamp(36px,5vw,80px);align-items:center;
+  margin:clamp(28px,3.4vw,44px) auto 0}
+.fp-photo{margin:0;width:100%} /* 270 px: smaller on request (client, 2026-12-08; 420, then 300 px before) */
+.fp-photo img{display:block;width:100%;height:auto;aspect-ratio:853 / 1280;object-fit:cover;border-radius:14px}
+.fp-copy{min-width:0}
+.fp-quote{margin:0;font:400 clamp(18px,1.6vw,24px)/1.4 var(--f-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.fp-text{margin:22px 0 0;font:400 clamp(15px,1.1vw,17px)/1.8 var(--f-sans);color:var(--ink-2)}
+.fp-name{display:flex;flex-direction:column;gap:6px;margin:30px 0 18px;padding-top:22px;border-top:1px solid rgba(47,65,86,.16)}
+.fp-name strong{font:700 14px/1.2 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.fp-name span{font:500 10px/1.3 var(--f-sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2)}
+.fp .btn-pop{color:var(--ink);text-decoration:none}

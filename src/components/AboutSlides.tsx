@@ -3,13 +3,14 @@ import { useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { prefersReducedMotion } from '@/lib/dom';
 import { jumpTo } from '@/lib/smooth';
-import { ABOUT, BRAND, HOME, SERVICES, SERVICE_GROUPS } from '@/data/site';
+import { ABOUT, BRAND, HOME } from '@/data/site';
 
 // About page (client, 2026-11-27, after "Recording 2026-11-27 165937.mp4", "exactly like this"): five full-screen slides on the
 // almond page like the other pages (client, 2026-12-02; dark navy before): About Us, The Journey, Our Reach, Our Services,
-// Our Approach (in place of Awards; swapped with The Journey, client 2026-12-02).
+// Our Approach (in place of Awards; swapped with The Journey, client 2026-12-02). The Our Services slide (a table of the
+// services against the three groups) was taken out on request (client, 2026-12-08), so there are four.
 // Each slide: a spaced capital title, a grey line under it, a thin rule whose bright part grows with the slide number, then
-// its content; the dots and the "01 / 05" counter sit at the foot. The brief's About text: body[0] on the first slide,
+// its content; the dots and the "01 / 04" counter sit at the foot. The brief's About text: body[0] on the first slide,
 // body[1] and body[2] on Our Approach.
 // Paging (client, 2026-12-02: "on one scroll the next slide appears", it must stay still between slides): the section is
 // pinned (CSS sticky) and one scroll gesture (a wheel turn or a trackpad swipe with all its inertia, a touch swipe, an arrow
@@ -19,7 +20,7 @@ import { ABOUT, BRAND, HOME, SERVICES, SERVICE_GROUPS } from '@/data/site';
 // motion: the slides stacked one under another. A slide's content rises in when it lands.
 // Styles: about-slides.css. Placeholders in square brackets (figures) wait for the client.
 
-const N = 5;
+const N = 4;
 // Each slide's heading, in slide order. On wide screens one fixed heading shows them (title and line crossfade, the rule
 // under them fills from 0 on the first slide to full on the last, client 2026-12-02); the slides' own headings keep their
 // place (and the H1 for search engines and screen readers) but are invisible.
@@ -27,7 +28,6 @@ const HEADS: { title: string; desc?: string }[] = [
   { title: ABOUT.nav, desc: ABOUT.h1 },
   { title: 'The Journey', desc: BRAND.summary },
   { title: 'Our Reach', desc: ABOUT.reachText },
-  { title: 'Our Services', desc: HOME.thoughtful.support },
   { title: ABOUT.approach.title },
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -43,14 +43,6 @@ function Head({ i, title, desc, h1 = false }: { i: number; title: string; desc?:
   );
 }
 
-const Check = ({ on }: { on: boolean }) => (
-  <span className={`ab2-mark${on ? ' is-on' : ''}`} role="img" aria-label={on ? 'Included' : 'Not included'}>
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
-      {on ? <path d="M4.5 8.3l2.3 2.3 4.7-5" /> : <path d="M5.5 5.5l5 5M10.5 5.5l-5 5" />}
-    </svg>
-  </span>
-);
-
 const Pin = () => (
   <svg className="ab2-pin-ico" viewBox="0 0 24 32" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
     <path d="M12 30s9-10.2 9-17A9 9 0 0 0 3 13c0 6.8 9 17 9 17z" /><circle cx="12" cy="12.5" r="3.2" />
@@ -64,7 +56,6 @@ export default function AboutSlides() {
   const [active, setActive] = useState(0);
   const f = ABOUT.founder;
   const [q1, q2] = (() => { const w = HOME.thoughtful.h2.split(' '); const k = Math.ceil(w.length / 2); return [w.slice(0, k).join(' '), w.slice(k).join(' ')]; })();
-  const services = SERVICES.map((s) => ({ s, groups: SERVICE_GROUPS.map((g) => g.slugs.includes(s.slug)) }));
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -240,32 +231,11 @@ export default function AboutSlides() {
             </div>
           </div>
 
-          {/* 4. Our services: which services each of the three groups covers */}
-          <div className="ab2-slide ab2-s-services" id="ab2-s3">
-            <div className="ab2-in">
-              <Head i={3} {...HEADS[3]} />
-              <div className="ab2-body">
-                <div className="ab2-table ab2-rise" role="table" aria-label="Services by group">
-                  <div className="ab2-tr ab2-th" role="row">
-                    <span role="columnheader">Service</span>
-                    {SERVICE_GROUPS.map((g, k) => <span key={g.key} role="columnheader"><strong>{g.title}</strong><small>{pad(k + 1)}</small></span>)}
-                  </div>
-                  {services.map(({ s, groups }) => (
-                    <div key={s.slug} className="ab2-tr" role="row">
-                      <span role="rowheader">{s.nav}</span>
-                      {groups.map((on, k) => <span key={k} role="cell"><Check on={on} /></span>)}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
           {/* 5. Our approach (client, 2026-12-02, in place of Awards): the second half of the About text and two site photos;
               the founder's name under the second (moved here from the first slide) */}
-          <div className="ab2-slide ab2-s-approach" id="ab2-s4">
+          <div className="ab2-slide ab2-s-approach" id="ab2-s3">
             <div className="ab2-in">
-              <Head i={4} {...HEADS[4]} />
+              <Head i={3} {...HEADS[3]} />
               <div className="ab2-body">
                 <div className="ab2-approach-copy ab2-rise">
                   <p>{ABOUT.body[1]}</p>
