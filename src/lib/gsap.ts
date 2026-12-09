@@ -6,6 +6,9 @@ import { useGSAP } from '@gsap/react';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
+  // Phones: the address bar showing / hiding resizes the window on every change of scroll direction; don't re-measure every
+  // trigger for that (it made scrolling hitch; 2026-12-09). Real resizes (rotation, desktop windows) still refresh.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
 // Call after a section changes the page's height outside a ScrollTrigger refresh (e.g. a lazily set-up section adding its
