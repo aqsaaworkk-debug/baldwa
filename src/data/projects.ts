@@ -91,7 +91,7 @@ export const heroScene: { scene: SceneKey; tod: TodKey } = { scene: 'sunfold', t
 // The photos shown in the masonry on /projects, in this order (the grid fills column by column). Each featured project's photo,
 // then the studio's other renders. `label` shows on hover; `category` drives the filters. Add photos here as the client sends them.
 import { GALLERY_PHOTOS } from './gallery';
-export type GalleryPhoto = { src: string; alt: string; label: string; category: Project['category']; w?: number; h?: number }; // w, h: pixel size, so lazy images keep their place
+export type GalleryPhoto = { src: string; alt: string; label: string; category: Project['category']; w?: number; h?: number; colBreak?: string }; // colBreak: see MasonryItem // w, h: pixel size, so lazy images keep their place
 
 export const PROJECT_PHOTOS: GalleryPhoto[] = [
   ...projects.filter((p) => p.image).map((p) => ({ src: p.image!, alt: `${p.name}: ${p.type}`, label: p.name, category: p.category })),

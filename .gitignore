@@ -19,3 +19,9 @@ Selected Ones for Web/
 # rebuildable script output and Python caches
 scripts/poshtel-reel/output/
 __pycache__/
+
+# the client's webp/ photo folder (178 MB; the site uses the web copies in public/images/projects/gallery/) and the
+# On site film's 471 MB master (over GitHub's limit; the site plays public/videos/real-work-dji-0189.webm)
+webp/
+DJI_0189.webm
+desktop.ini

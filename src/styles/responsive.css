@@ -83,6 +83,17 @@
 }
 @media (max-width:1100px){.mx-grid{columns:3}}
 @media (max-width:760px){.mx-grid{columns:2;column-gap:8px}.mx-item{margin-bottom:8px}}
+/* Services on phones: the tree's groups stacked, joined by the stem through their centres (no bar across); illustration
+   over the write-up; photos two across (prefixed .sd: the component's CSS loads after this file) */
+@media (max-width:760px){
+  .sd .sd-tree ul{grid-template-columns:1fr;gap:var(--tdrop);padding-top:var(--tdrop)}
+  .sd .sd-tree ul::after{display:none}
+  .sd .sd-tree li:first-child::before{display:none}
+  .sd .sd-tree button{padding:10px 12px 0 calc(12px + .2em);font-size:11.5px}
+  .sd .sd-stage{grid-template-columns:1fr;gap:24px}
+  .sd .sd-art{max-width:420px;height:auto;aspect-ratio:1/1;margin:0 auto}
+  .sd .sd-photos{grid-template-columns:repeat(auto-fit,calc((100% - 8px) / 2));gap:8px}
+}
 @media (max-width:620px){
   .ab2-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
   .ab2-stat{padding-left:34px}
@@ -129,4 +140,53 @@
   .ws .ws-cards{position:relative;inset:auto;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-template-areas:none}
   .ws .ws-cards>[data-area]{grid-area:auto;aspect-ratio:16 / 9;border-radius:10px}
   .ws .ws-name{top:4px;padding:4px 10px;font-size:12px}
+}
+
+/* ---------- Phones only (client, 2026-12-09, "mobile optimisation"): nothing here reaches wider screens ----------
+   Prefixed with html so these win over component styles that load after this file. */
+@media (max-width:760px){
+  /* 1. headings, smaller on phones */
+  html .film-title{font-size:28px}                                     /* hero H1 (34) */
+  html .eyebrow.sec-label{font-size:18px}                              /* section labels (22) */
+  html .process .pr-stage h3{font-size:16px}                           /* process steps (19) */
+  html .fp-quote{font-size:15px}                                       /* founder statement (18) */
+  html .why-top h2{font-size:22px}                                     /* Why Baldwa (27) */
+  html .why-points h3{font-size:18px}                                  /* its points (23) */
+  html .philo .ph-top .eyebrow{font-size:18px}                         /* Services label (22) */
+  html .ph-title{font-size:28px}                                       /* Our Professional services (36) */
+  html .ph-card h3{font-size:18px}                                     /* notebook pages (22) */
+  html .contact-head h2{font-size:28px}                                /* contact heading (36) */
+  html .ab2-title{font-size:21px}                                      /* About slide titles (26) */
+  html .mx-title{font-size:21px}                                       /* All projects (26) */
+  html .mx-sub{font-size:12px}                                         /* its H1 line (14) */
+  html .sd-title{font-size:21px}                                       /* Services H1 (26) */
+  html .sd-text h2{font-size:16px}                                     /* group title (18) */
+  html .sd-svc h3{font-size:13.5px}                                    /* service headings (14) */
+  html h1.lx-title{font-size:28px}                                     /* Contact H1 (36) */
+  html .lx-title{font-size:24px}                                       /* Contact section headings (30) */
+  html .lx-faq h3{font-size:16px}                                      /* FAQ questions (18) */
+
+  /* 3. inner pages' footer: smaller and tighter (About Us, Projects, Services, Contact Us) */
+  html .foot--quiet{padding-block:40px calc(22px + env(safe-area-inset-bottom,0px))}
+  html .foot--quiet .foot-main{gap:28px}
+  html .foot--quiet .foot-left{gap:16px}
+  html .foot--quiet .brand svg{height:42px}
+  html .foot--quiet .foot-line{font-size:17px;line-height:1.35}
+  html .foot--quiet .foot-nav{grid-template-columns:repeat(4,auto);justify-content:start;gap:4px 18px;padding-top:0}
+  html .foot--quiet .foot-nav a{font-size:13px;padding:3px 0}
+  html .foot--quiet .foot-nav .foot-cta{margin-top:10px;padding:8px 0;font-size:11px;gap:14px}
+  html .foot--quiet .foot-nav .foot-cta::after{font-size:15px}
+  html .foot--quiet .foot-base{margin-top:28px;padding-top:16px;font-size:11px}
+
+  /* 4. homepage footer: the mark on the left with the line beside it at the top, the sun film clear in the middle, the
+     links lower down */
+  html .foot:not(.foot--quiet) .foot-main{flex-direction:column;align-items:stretch;justify-content:space-between;gap:0;
+    min-height:calc(100svh - 150px);text-align:left}
+  html .foot:not(.foot--quiet) .foot-left{flex-direction:row;align-items:center;gap:14px}
+  html .foot:not(.foot--quiet) .brand svg{height:52px}
+  html .foot:not(.foot--quiet) .foot-line{max-width:none;font-size:16px;line-height:1.3;text-wrap:balance}
+  html .foot:not(.foot--quiet) .foot-nav{gap:2px 18px;justify-content:center}
+  html .foot:not(.foot--quiet) .foot-nav a{font-size:14px;padding:4px 0}
+  html .foot:not(.foot--quiet) .foot-nav .foot-cta{margin-top:12px;padding:10px 18px;font-size:12px}
+  html .foot:not(.foot--quiet) .foot-base{margin-top:22px;font-size:11px}
 }

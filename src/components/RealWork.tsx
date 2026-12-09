@@ -23,7 +23,8 @@ export default function RealWork() {
   const video = useRef<HTMLVideoElement>(null);
   const near = useNearViewport(root);
 
-  // The film loads only once the section is close, and plays only while it is on screen (muted, looping).
+  // The film and its poster load only once the section is close (a poster in the markup was fetched at page open, competing
+  // with the hero; performance, 2026-12-09), and it plays only while on screen (muted, looping).
   useGSAP(() => {
     const v = video.current;
     if (!near || !v) return;
@@ -63,7 +64,7 @@ export default function RealWork() {
       <div className="rw-grid">
         <figure className="rw-item rw-film">
           <div className="rw-frame">
-            <video ref={video} src={REAL_WORK_VIDEO.src} poster={REAL_WORK_VIDEO.poster} muted loop playsInline preload="none"
+            <video ref={video} src={REAL_WORK_VIDEO.src} poster={near ? REAL_WORK_VIDEO.poster : undefined} muted loop playsInline preload="none"
               aria-label={REAL_WORK_VIDEO.label} />
           </div>
         </figure>

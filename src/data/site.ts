@@ -190,15 +190,23 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
 export const groupPath = (g: ServiceGroup) => `/services#${g.key}`;
 export const groupLinks = (g: ServiceGroup) => [{ href: groupPath(g), label: 'View details' }];
 
-// Services page gallery (redesign, 2026-11-27, after the client's "ALL PROJECTS" reference): the photos shown for each group in
-// the masonry, in this order. `label` shows on hover. Add photos here as the client sends them.
-type Photo = { src: string; alt: string; label: string };
+// Services page illustrations (client, 2026-12-09): one isometric picture per group, shown left of its write-up. Cut out of
+// the supplied pictures by scripts/services-dial/cutouts.py (sources in scripts/services-dial/_src/).
+export const SERVICE_ART: Record<string, { src: string; alt: string; w: number; h: number }> = {
+  pmc: { src: '/images/services/pmc.webp', w: 1133, h: 1200, alt: 'Isometric model of a building under construction: a concrete frame on block walls, a tower crane lifting a load, a bulldozer and an excavator on site' },
+  design: { src: '/images/services/design.webp', w: 1200, h: 1098, alt: 'Isometric cutaway of a living and dining room with full-height windows, a corner wood stove, stacked firewood, wing chairs and a dining table on a herringbone floor' },
+  bim: { src: '/images/services/bim.webp', w: 1200, h: 1137, alt: 'Isometric illustration of a tower rising from a tablet: the lower floors built in glass, the upper floors drawn as a wireframe model, with a crane and site vehicles' },
+};
+
+// Services page photos (2026-11-27; client, 2026-12-09: only the first four of each group are shown, in one row under the
+// group's write-up): in this order. `label` shows on hover. Add photos here as the client sends them.
+type Photo = { src: string; alt: string; label: string; focus?: string }; // focus: where the 4:3 tile crops (CSS object-position)
 export const SERVICE_PHOTOS: Record<string, Photo[]> = {
   pmc: [
-    { src: '/images/projects/residence-construction.webp', alt: svc('project-management-consultancy').image.alt, label: 'Residence under construction' },
-    { src: '/images/realwork/site-supervision.webp', alt: 'Site supervisor in a hard hat and safety vest in front of a building under construction', label: 'Site supervision' },
-    { src: '/images/realwork/slab-pour-drone.webp', alt: 'Drone view of a crew pouring and spreading concrete over a reinforced slab, with column bars standing up through it', label: 'Slab pour' },
-    { src: '/images/realwork/raft-foundation-top.webp', alt: 'Top-down drone view of a raft foundation: reinforcement mesh laid across the whole excavated plot, edged with shuttering', label: 'Raft foundation' },
+    { src: '/images/services/pmc-site-drawings.webp', alt: 'Illustration of a house under construction, its concrete frame and brick walls rising behind drawings, a compass, a set square and a hard hat', label: 'From drawing to site' }, // client, 2026-12-09 (replaced the residence under construction; cut-out flattened onto white at 4:3)
+    { src: '/images/services/pmc-site-review.webp', alt: 'Two engineers in hard hats reviewing drawings on a tablet beside column reinforcement on site', label: 'Site review' }, // client, 2026-12-09 (replaced the site supervisor photo; then the same day a 4:3 version of it, 1448 x 1086, replaced the padded portrait; source in scripts/services-dial/_src/)
+    { src: '/images/services/pmc-frame-site.webp', alt: 'Concrete frame of a five-storey building with block walls going up, a ready-mix truck parked at the gate', label: 'Building under construction' }, // client, 2026-12-09 (replaced the slab pour drone photo)
+    { src: '/images/services/pmc-toilet-detail-plan.webp', alt: 'Toilet detail plan, 9 by 7 feet: granite counter with basin, WC, shower and tile layout with dimensions', label: 'Toilet detail plan' }, // client, 2026-12-09 (replaced the raft foundation photo; then the same day a 4:3 crop of the plan alone, 1200 x 900, replaced the square sheet with elevations)
     { src: '/images/realwork/virtual-binz-site-01.webp', alt: 'Construction team working across a reinforced concrete slab at the Virtual Binz site', label: 'Virtual Binz site' },
     { src: '/images/realwork/basement-raft-aerial.webp', alt: 'Aerial view of an excavated basement with raft reinforcement, red shuttering along the walls and column bars rising from the mesh', label: 'Basement raft' },
     { src: '/images/realwork/gattani-residence-site.webp', alt: 'Construction crew placing and levelling concrete across the reinforced slab at Gattani Residence', label: 'Gattani Residence' },
@@ -206,7 +214,7 @@ export const SERVICE_PHOTOS: Record<string, Photo[]> = {
   design: [
     { src: '/images/projects/residence-exterior.jpg', alt: svc('architecture').image.alt, label: 'Three-storey Residence' },
     { src: '/images/projects/living-dining.jpg', alt: svc('interior-design').image.alt, label: 'Arched Living Room' },
-    { src: '/images/projects/poolside-villa.jpg', alt: svc('architectural-consultancy').image.alt, label: 'Poolside Villa' },
+    { src: '/images/services/design-ground-floor-plan.webp', alt: 'Rendered ground floor plan with a kitchen, bedroom, courtyard pool, living and dining areas, stairs and parking', label: 'Ground floor plan' }, // client, 2026-12-09 (replaced the Poolside Villa; padded to 4:3 with the drawing's paper colour so it isn't cropped)
     { src: '/images/projects/grocery-store.webp', alt: 'Grocery store interior with arched timber shelving bays, glass-front fridges and a timber counter', label: 'Grocery store' },
     { src: '/images/projects/dining-room.jpg', alt: 'Formal dining room with a long marble table under a brass chandelier and carved relief panels on a sage wall', label: 'Formal Dining Room' },
     { src: '/images/projects/living-room-terracotta.webp', alt: 'Living room with terracotta sofas, a round timber coffee table, a woven rug and a sculpted wall panel', label: 'Living room' },
@@ -216,8 +224,10 @@ export const SERVICE_PHOTOS: Record<string, Photo[]> = {
     { src: '/images/projects/bedroom-mural-wall.webp', alt: 'Bedroom with a botanical mural wall framed in carved white panels, a TV unit, wall lanterns and a patterned rug', label: 'Bedroom' },
   ],
   bim: [
-    { src: '/images/projects/industrial-plant-services.webp', alt: svc('bim-engineering').image.alt, label: 'Plant services yard' },
-    { src: '/images/projects/industrial-plant.webp', alt: 'Steel-clad industrial production hall on a concrete plinth with covered loading bays', label: 'Industrial Plant' },
+    { src: '/images/services/bim-site-team.webp', alt: 'Drone view of the site team in hard hats and safety vests on a reinforced slab during a concrete pour', label: 'Slab pour' }, // client, 2026-12-09 (replaced the plant services yard, now on the Projects page)
+    { src: '/images/services/bim-concrete-pump.webp', alt: 'Drone view of a transit mixer feeding a concrete pump on site, between flowering bougainvillea', label: 'Concrete pump' }, // client, 2026-12-09
+    { src: '/images/services/bim-apartment-model.webp', alt: '3D model of a white seven-storey apartment building with glass balconies and timber accents', label: '3D model' }, // client, 2026-12-09 (replaced the Residence render)
+    { src: '/images/services/bim-exploded-model.webp', alt: 'Exploded 3D model of a house: roof, floors, facade panels and windows lifted apart above the concrete frame, with colour-coded service pipes', label: 'BIM model' }, // client, 2026-12-09
     // the bed sections drawing was taken off on request (client, 2026-12-02)
   ],
 };

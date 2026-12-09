@@ -18,7 +18,7 @@ export const PAPER = {
   // rolling up as it goes (fully rolled after `rollEnd` of that screen), while the Projects section comes up right behind
   // it and its projects slide in from the right. Nothing is moved by script vertically, so nothing can jitter.
   // Shortened on request (client, 2026-12-03: "too much scroll"): 2.85 screens pinned (was 4.9: .25, 1, .2, 3.2, .25).
-  stages: { fadeIn: .2, lift: .6, settle: .1, write: 1.8, pause: .15 },
+  stages: { fadeIn: .2, lift: .45, settle: .1, write: 1.2, pause: .15 }, // 2.1 screens (client, 2026-12-09: less scroll; lift .6, write 1.8 before)
   rollEnd: .45,
 
   // How far the hero photo slides up during the lift (fraction of the screen); the cream panel under it fills the rest.

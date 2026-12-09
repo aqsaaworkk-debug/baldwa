@@ -116,44 +116,44 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/projects/gallery/agg-ritz-carlton-01.webp": {
+ "/images/projects/gallery/arched-villa-01.webp": {
   "w": 1600,
-  "h": 1200,
+  "h": 774,
   "s": [
    [
-    "/images/w/480/projects/gallery/agg-ritz-carlton-01.webp",
+    "/images/w/480/projects/gallery/arched-villa-01.webp",
     480
    ],
    [
-    "/images/w/800/projects/gallery/agg-ritz-carlton-01.webp",
+    "/images/w/800/projects/gallery/arched-villa-01.webp",
     800
    ]
   ]
  },
- "/images/projects/gallery/agg-ritz-carlton-02.webp": {
-  "w": 1600,
-  "h": 1200,
+ "/images/projects/gallery/arched-villa-02.webp": {
+  "w": 1528,
+  "h": 900,
   "s": [
    [
-    "/images/w/480/projects/gallery/agg-ritz-carlton-02.webp",
+    "/images/w/480/projects/gallery/arched-villa-02.webp",
     480
    ],
    [
-    "/images/w/800/projects/gallery/agg-ritz-carlton-02.webp",
+    "/images/w/800/projects/gallery/arched-villa-02.webp",
     800
    ]
   ]
  },
- "/images/projects/gallery/agg-ritz-carlton-03.webp": {
-  "w": 1600,
-  "h": 1200,
+ "/images/projects/gallery/balcony-01.webp": {
+  "w": 1000,
+  "h": 1600,
   "s": [
    [
-    "/images/w/480/projects/gallery/agg-ritz-carlton-03.webp",
+    "/images/w/480/projects/gallery/balcony-01.webp",
     480
    ],
    [
-    "/images/w/800/projects/gallery/agg-ritz-carlton-03.webp",
+    "/images/w/800/projects/gallery/balcony-01.webp",
     800
    ]
   ]
@@ -564,6 +564,216 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
+ "/images/projects/gallery/bedroom-22.webp": {
+  "w": 1200,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/bedroom-22.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/bedroom-22.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/bedroom-23.webp": {
+  "w": 1400,
+  "h": 932,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/bedroom-23.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/bedroom-23.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/bedroom-24.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/bedroom-24.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/bedroom-24.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/bedroom-25.webp": {
+  "w": 1280,
+  "h": 960,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/bedroom-25.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/bedroom-25.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/bedroom-26.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/bedroom-26.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/bedroom-26.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/bedroom-27.webp": {
+  "w": 1600,
+  "h": 821,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/bedroom-27.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/bedroom-27.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/bedroom-28.webp": {
+  "w": 1196,
+  "h": 1315,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/bedroom-28.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/bedroom-28.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/bedroom-29.webp": {
+  "w": 1600,
+  "h": 1232,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/bedroom-29.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/bedroom-29.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/conference-hall-01.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/conference-hall-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/conference-hall-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/conference-hall-02.webp": {
+  "w": 1600,
+  "h": 859,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/conference-hall-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/conference-hall-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/conference-hall-03.webp": {
+  "w": 1600,
+  "h": 864,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/conference-hall-03.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/conference-hall-03.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/conference-hall-04.webp": {
+  "w": 1600,
+  "h": 855,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/conference-hall-04.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/conference-hall-04.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/conference-hall-05.webp": {
+  "w": 1599,
+  "h": 875,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/conference-hall-05.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/conference-hall-05.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/courtyard-01.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/courtyard-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/courtyard-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/courtyard-02.webp": {
+  "w": 1600,
+  "h": 892,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/courtyard-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/courtyard-02.webp",
+    800
+   ]
+  ]
+ },
  "/images/projects/gallery/dining-room-01.webp": {
   "w": 1600,
   "h": 1000,
@@ -602,6 +812,20 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/projects/gallery/dining-room-03.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/dining-room-04.webp": {
+  "w": 1600,
+  "h": 1232,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/dining-room-04.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/dining-room-04.webp",
     800
    ]
   ]
@@ -788,6 +1012,20 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
+ "/images/projects/gallery/dressing-room-14.webp": {
+  "w": 1600,
+  "h": 1331,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/dressing-room-14.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/dressing-room-14.webp",
+    800
+   ]
+  ]
+ },
  "/images/projects/gallery/entrance-foyer-01.webp": {
   "w": 1600,
   "h": 1000,
@@ -827,6 +1065,16 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    [
     "/images/w/800/projects/gallery/entrance-foyer-03.webp",
     800
+   ]
+  ]
+ },
+ "/images/projects/gallery/entrance-foyer-04.webp": {
+  "w": 719,
+  "h": 961,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/entrance-foyer-04.webp",
+    480
    ]
   ]
  },
@@ -872,6 +1120,48 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
+ "/images/projects/gallery/floor-plan-01.webp": {
+  "w": 1227,
+  "h": 1281,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/floor-plan-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/floor-plan-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/floor-plan-02.webp": {
+  "w": 1191,
+  "h": 1320,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/floor-plan-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/floor-plan-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/floor-plan-03.webp": {
+  "w": 1600,
+  "h": 1227,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/floor-plan-03.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/floor-plan-03.webp",
+    800
+   ]
+  ]
+ },
  "/images/projects/gallery/foyer-01.webp": {
   "w": 1600,
   "h": 1199,
@@ -896,6 +1186,34 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/projects/gallery/foyer-and-puja-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/foyer-and-puja-02.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/foyer-and-puja-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/foyer-and-puja-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/garden-01.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/garden-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/garden-01.webp",
     800
    ]
   ]
@@ -928,6 +1246,74 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
+ "/images/projects/gallery/grocery-store-01.webp": {
+  "w": 723,
+  "h": 958,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/grocery-store-01.webp",
+    480
+   ]
+  ]
+ },
+ "/images/projects/gallery/grocery-store-02.webp": {
+  "w": 724,
+  "h": 964,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/grocery-store-02.webp",
+    480
+   ]
+  ]
+ },
+ "/images/projects/gallery/grocery-store-03.webp": {
+  "w": 726,
+  "h": 967,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/grocery-store-03.webp",
+    480
+   ]
+  ]
+ },
+ "/images/projects/gallery/grocery-store-04.webp": {
+  "w": 961,
+  "h": 967,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/grocery-store-04.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/grocery-store-04.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/grocery-store-05.webp": {
+  "w": 724,
+  "h": 960,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/grocery-store-05.webp",
+    480
+   ]
+  ]
+ },
+ "/images/projects/gallery/grocery-store-06.webp": {
+  "w": 972,
+  "h": 972,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/grocery-store-06.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/grocery-store-06.webp",
+    800
+   ]
+  ]
+ },
  "/images/projects/gallery/guest-room-01.webp": {
   "w": 1600,
   "h": 1232,
@@ -942,58 +1328,338 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/projects/gallery/hotel-shubh-lakshmi-01.webp": {
-  "w": 1280,
-  "h": 959,
+ "/images/projects/gallery/hotel-room-01.webp": {
+  "w": 1600,
+  "h": 1067,
   "s": [
    [
-    "/images/w/480/projects/gallery/hotel-shubh-lakshmi-01.webp",
+    "/images/w/480/projects/gallery/hotel-room-01.webp",
     480
    ],
    [
-    "/images/w/800/projects/gallery/hotel-shubh-lakshmi-01.webp",
+    "/images/w/800/projects/gallery/hotel-room-01.webp",
     800
    ]
   ]
  },
- "/images/projects/gallery/hotel-shubh-lakshmi-02.webp": {
-  "w": 1280,
-  "h": 959,
+ "/images/projects/gallery/hotel-room-02.webp": {
+  "w": 1600,
+  "h": 1200,
   "s": [
    [
-    "/images/w/480/projects/gallery/hotel-shubh-lakshmi-02.webp",
+    "/images/w/480/projects/gallery/hotel-room-02.webp",
     480
    ],
    [
-    "/images/w/800/projects/gallery/hotel-shubh-lakshmi-02.webp",
+    "/images/w/800/projects/gallery/hotel-room-02.webp",
     800
    ]
   ]
  },
- "/images/projects/gallery/hotel-shubh-lakshmi-03.webp": {
-  "w": 1440,
-  "h": 960,
+ "/images/projects/gallery/hotel-room-03.webp": {
+  "w": 1400,
+  "h": 1600,
   "s": [
    [
-    "/images/w/480/projects/gallery/hotel-shubh-lakshmi-03.webp",
+    "/images/w/480/projects/gallery/hotel-room-03.webp",
     480
    ],
    [
-    "/images/w/800/projects/gallery/hotel-shubh-lakshmi-03.webp",
+    "/images/w/800/projects/gallery/hotel-room-03.webp",
     800
    ]
   ]
  },
- "/images/projects/gallery/hotel-shubh-lakshmi-04.webp": {
-  "w": 1280,
-  "h": 959,
+ "/images/projects/gallery/hotel-room-04.webp": {
+  "w": 1600,
+  "h": 1067,
   "s": [
    [
-    "/images/w/480/projects/gallery/hotel-shubh-lakshmi-04.webp",
+    "/images/w/480/projects/gallery/hotel-room-04.webp",
     480
    ],
    [
-    "/images/w/800/projects/gallery/hotel-shubh-lakshmi-04.webp",
+    "/images/w/800/projects/gallery/hotel-room-04.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-room-05.webp": {
+  "w": 1600,
+  "h": 1067,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-room-05.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-room-05.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-room-06.webp": {
+  "w": 1600,
+  "h": 1280,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-room-06.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-room-06.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-room-07.webp": {
+  "w": 1600,
+  "h": 1067,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-room-07.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-room-07.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-room-08.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-room-08.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-room-08.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-room-09.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-room-09.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-room-09.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-room-10.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-room-10.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-room-10.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-site-01.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-site-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-site-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-site-02.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-site-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-site-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-site-03.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-site-03.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-site-03.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-site-04.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-site-04.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-site-04.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-site-06.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-site-06.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-site-06.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-site-08.webp": {
+  "w": 1600,
+  "h": 739,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-site-08.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-site-08.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hotel-site-09.webp": {
+  "w": 1264,
+  "h": 1600,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hotel-site-09.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hotel-site-09.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/industrial-plant-01.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/industrial-plant-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/industrial-plant-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/industrial-plant-02.webp": {
+  "w": 1200,
+  "h": 1600,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/industrial-plant-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/industrial-plant-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/industrial-plant-03.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/industrial-plant-03.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/industrial-plant-03.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/industrial-plant-04.webp": {
+  "w": 1200,
+  "h": 1600,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/industrial-plant-04.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/industrial-plant-04.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/industrial-plant-05.webp": {
+  "w": 1448,
+  "h": 1086,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/industrial-plant-05.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/industrial-plant-05.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/interior-in-progress-01.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/interior-in-progress-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/interior-in-progress-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/interior-in-progress-02.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/interior-in-progress-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/interior-in-progress-02.webp",
     800
    ]
   ]
@@ -1036,6 +1702,62 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/projects/gallery/kids-room-03.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/kids-room-04.webp": {
+  "w": 1200,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/kids-room-04.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/kids-room-04.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/kids-room-05.webp": {
+  "w": 1210,
+  "h": 969,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/kids-room-05.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/kids-room-05.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/kids-room-06.webp": {
+  "w": 1444,
+  "h": 956,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/kids-room-06.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/kids-room-06.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/kids-room-07.webp": {
+  "w": 1444,
+  "h": 958,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/kids-room-07.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/kids-room-07.webp",
     800
    ]
   ]
@@ -1096,6 +1818,76 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
+ "/images/projects/gallery/kitchen-05.webp": {
+  "w": 1200,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/kitchen-05.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/kitchen-05.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/kitchen-06.webp": {
+  "w": 1200,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/kitchen-06.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/kitchen-06.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/kitchen-07.webp": {
+  "w": 1448,
+  "h": 962,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/kitchen-07.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/kitchen-07.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/kitchen-and-dining-01.webp": {
+  "w": 1600,
+  "h": 856,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/kitchen-and-dining-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/kitchen-and-dining-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/kitchen-and-dining-02.webp": {
+  "w": 1339,
+  "h": 1011,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/kitchen-and-dining-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/kitchen-and-dining-02.webp",
+    800
+   ]
+  ]
+ },
  "/images/projects/gallery/lakeside-farm-house-01.webp": {
   "w": 1600,
   "h": 1200,
@@ -1110,16 +1902,44 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/projects/gallery/lakeside-farm-house-02.webp": {
-  "w": 1600,
-  "h": 1200,
+ "/images/projects/gallery/living-and-dining-01.webp": {
+  "w": 1200,
+  "h": 799,
   "s": [
    [
-    "/images/w/480/projects/gallery/lakeside-farm-house-02.webp",
+    "/images/w/480/projects/gallery/living-and-dining-01.webp",
     480
    ],
    [
-    "/images/w/800/projects/gallery/lakeside-farm-house-02.webp",
+    "/images/w/800/projects/gallery/living-and-dining-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-and-dining-02.webp": {
+  "w": 1200,
+  "h": 799,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-and-dining-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-and-dining-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-and-dining-03.webp": {
+  "w": 1600,
+  "h": 1232,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-and-dining-03.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-and-dining-03.webp",
     800
    ]
   ]
@@ -1218,6 +2038,90 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/projects/gallery/living-room-07.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-room-08.webp": {
+  "w": 1400,
+  "h": 932,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-08.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-room-08.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-room-09.webp": {
+  "w": 1200,
+  "h": 799,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-09.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-room-09.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-room-10.webp": {
+  "w": 1200,
+  "h": 799,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-10.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-room-10.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-room-11.webp": {
+  "w": 1202,
+  "h": 952,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-11.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-room-11.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-room-12.webp": {
+  "w": 1599,
+  "h": 929,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-12.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-room-12.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-room-13.webp": {
+  "w": 1600,
+  "h": 1232,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-13.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-room-13.webp",
     800
    ]
   ]
@@ -1348,6 +2252,76 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
+ "/images/projects/gallery/office-01.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/office-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/office-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/office-02.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/office-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/office-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/office-03.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/office-03.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/office-03.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/parents-room-01.webp": {
+  "w": 1600,
+  "h": 1232,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/parents-room-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/parents-room-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/parents-room-02.webp": {
+  "w": 1600,
+  "h": 1232,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/parents-room-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/parents-room-02.webp",
+    800
+   ]
+  ]
+ },
  "/images/projects/gallery/penthouse-01.webp": {
   "w": 1600,
   "h": 1200,
@@ -1400,6 +2374,20 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/projects/gallery/powder-room-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/powder-room-02.webp": {
+  "w": 1280,
+  "h": 720,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/powder-room-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/powder-room-02.webp",
     800
    ]
   ]
@@ -1586,6 +2574,221 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
+ "/images/projects/gallery/residence-04.webp": {
+  "w": 963,
+  "h": 962,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-04.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-04.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residence-05.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-05.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-05.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residence-06.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-06.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-06.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residence-07.webp": {
+  "w": 1600,
+  "h": 1011,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-07.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-07.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residence-08.webp": {
+  "w": 494,
+  "h": 530,
+  "s": []
+ },
+ "/images/projects/gallery/residence-09.webp": {
+  "w": 1320,
+  "h": 1191,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-09.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-09.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residence-10.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-10.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-10.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residence-11.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-11.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-11.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residence-site-01.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-site-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-site-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residence-site-02.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-site-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-site-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residence-site-03.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-site-03.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-site-03.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residence-site-04.webp": {
+  "w": 1600,
+  "h": 1067,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-site-04.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-site-04.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/roadside-restaurant-01.webp": {
+  "w": 1600,
+  "h": 1280,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/roadside-restaurant-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/roadside-restaurant-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/roadside-restaurant-02.webp": {
+  "w": 1600,
+  "h": 960,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/roadside-restaurant-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/roadside-restaurant-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/roadside-restaurant-03.webp": {
+  "w": 1600,
+  "h": 1280,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/roadside-restaurant-03.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/roadside-restaurant-03.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/roadside-restaurant-04.webp": {
+  "w": 1600,
+  "h": 960,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/roadside-restaurant-04.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/roadside-restaurant-04.webp",
+    800
+   ]
+  ]
+ },
  "/images/projects/gallery/study-01.webp": {
   "w": 1600,
   "h": 1000,
@@ -1614,30 +2817,58 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/projects/gallery/thailand-poshtel-01.webp": {
+ "/images/projects/gallery/thailand-poshtel-03.webp": {
   "w": 1600,
-  "h": 900,
+  "h": 899,
   "s": [
    [
-    "/images/w/480/projects/gallery/thailand-poshtel-01.webp",
+    "/images/w/480/projects/gallery/thailand-poshtel-03.webp",
     480
    ],
    [
-    "/images/w/800/projects/gallery/thailand-poshtel-01.webp",
+    "/images/w/800/projects/gallery/thailand-poshtel-03.webp",
     800
    ]
   ]
  },
- "/images/projects/gallery/thailand-poshtel-02.webp": {
+ "/images/projects/gallery/villa-01.webp": {
   "w": 1600,
-  "h": 1561,
+  "h": 900,
   "s": [
    [
-    "/images/w/480/projects/gallery/thailand-poshtel-02.webp",
+    "/images/w/480/projects/gallery/villa-01.webp",
     480
    ],
    [
-    "/images/w/800/projects/gallery/thailand-poshtel-02.webp",
+    "/images/w/800/projects/gallery/villa-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/villa-02.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/villa-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/villa-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/villa-03.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/villa-03.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/villa-03.webp",
     800
    ]
   ]
@@ -1779,8 +3010,8 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
   ]
  },
  "/images/realwork/bedroom-interior-render.webp": {
-  "w": 1200,
-  "h": 750,
+  "w": 1600,
+  "h": 1000,
   "s": [
    [
     "/images/w/480/realwork/bedroom-interior-render.webp",
@@ -1806,44 +3037,6 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/realwork/raft-foundation-top.webp": {
-  "w": 1200,
-  "h": 675,
-  "s": [
-   [
-    "/images/w/480/realwork/raft-foundation-top.webp",
-    480
-   ],
-   [
-    "/images/w/800/realwork/raft-foundation-top.webp",
-    800
-   ]
-  ]
- },
- "/images/realwork/site-supervision.webp": {
-  "w": 591,
-  "h": 1280,
-  "s": [
-   [
-    "/images/w/480/realwork/site-supervision.webp",
-    480
-   ]
-  ]
- },
- "/images/realwork/slab-pour-drone.webp": {
-  "w": 1200,
-  "h": 675,
-  "s": [
-   [
-    "/images/w/480/realwork/slab-pour-drone.webp",
-    480
-   ],
-   [
-    "/images/w/800/realwork/slab-pour-drone.webp",
-    800
-   ]
-  ]
- },
  "/images/realwork/virtual-binz-site-01.webp": {
   "w": 960,
   "h": 540,
@@ -1854,6 +3047,174 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/realwork/virtual-binz-site-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/bim-apartment-model.webp": {
+  "w": 1198,
+  "h": 1313,
+  "s": [
+   [
+    "/images/w/480/services/bim-apartment-model.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/bim-apartment-model.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/bim-concrete-pump.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/services/bim-concrete-pump.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/bim-concrete-pump.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/bim-exploded-model.webp": {
+  "w": 1448,
+  "h": 1086,
+  "s": [
+   [
+    "/images/w/480/services/bim-exploded-model.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/bim-exploded-model.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/bim-site-team.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/services/bim-site-team.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/bim-site-team.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/bim.webp": {
+  "w": 1200,
+  "h": 1136,
+  "s": [
+   [
+    "/images/w/480/services/bim.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/bim.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/design-ground-floor-plan.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/services/design-ground-floor-plan.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/design-ground-floor-plan.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/design.webp": {
+  "w": 1200,
+  "h": 1098,
+  "s": [
+   [
+    "/images/w/480/services/design.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/design.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/pmc-frame-site.webp": {
+  "w": 1600,
+  "h": 901,
+  "s": [
+   [
+    "/images/w/480/services/pmc-frame-site.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/pmc-frame-site.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/pmc-site-drawings.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/services/pmc-site-drawings.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/pmc-site-drawings.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/pmc-site-review.webp": {
+  "w": 1448,
+  "h": 1086,
+  "s": [
+   [
+    "/images/w/480/services/pmc-site-review.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/pmc-site-review.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/pmc-toilet-detail-plan.webp": {
+  "w": 1200,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/services/pmc-toilet-detail-plan.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/pmc-toilet-detail-plan.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/pmc.webp": {
+  "w": 1133,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/services/pmc.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/pmc.webp",
     800
    ]
   ]

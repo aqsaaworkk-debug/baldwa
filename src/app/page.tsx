@@ -15,8 +15,16 @@ import Footer from '@/components/Footer';
 import ScrollReveal from '@/components/ScrollReveal';
 import PageTone from '@/components/PageTone';
 import ProjectImagesProvider from '@/components/ProjectImages';
+import { preload } from 'react-dom';
+import { HERO_FILM } from '@/lib/journey/film';
 
 export default function Home() {
+  // The hero's photo clouds (the page's largest paint) and the film's poster are only put on the page once its script runs,
+  // so on a slow phone the browser found them about 4 s late. Preloading them from the head starts them with the page
+  // (performance, 2026-12-09). The pictures are unchanged.
+  preload('/images/journey/cloud-bank.webp', { as: 'image', fetchPriority: 'high' });
+  preload('/images/journey/cloud-deck.webp', { as: 'image', fetchPriority: 'high' });
+  if (HERO_FILM) preload(HERO_FILM.poster, { as: 'image' });
   return (
     <ProjectImagesProvider>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />

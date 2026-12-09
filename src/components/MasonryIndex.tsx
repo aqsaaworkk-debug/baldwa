@@ -10,7 +10,8 @@ import { prefersReducedMotion } from '@/lib/dom';
 // address (#pmc, #design, #bim), so links from elsewhere open the right one. Styles: inner.css (.mx-*).
 
 // w, h: pixel size (keeps lazy images in place); srcSet: smaller copies (scripts/thumbs.py), so a tile loads a file its size
-export type MasonryItem = { src: string; alt: string; label: string; tags: string[]; w?: number; h?: number; srcSet?: string };
+// colBreak: a filter key; with that filter chosen, this photo starts a new column (four-column layout only, inner.css .mx-break)
+export type MasonryItem = { src: string; alt: string; label: string; tags: string[]; w?: number; h?: number; srcSet?: string; colBreak?: string };
 // the tile's width: 2 columns on phones, 3 under 1100 px, 4 up to the 1180 px page column
 const SIZES = '(max-width: 760px) 50vw, (max-width: 1100px) 34vw, 300px';
 
@@ -79,7 +80,7 @@ export default function MasonryIndex({ title, sub, h1, filters, items, details, 
 
       <div className="mx-grid" key={active}>
         {visible.map((it, i) => (
-          <figure key={`${it.src}-${i}`} className="mx-item">
+          <figure key={`${it.src}-${i}`} className={it.colBreak === active ? 'mx-item mx-break' : 'mx-item'}>
             <img src={it.src} srcSet={it.srcSet} sizes={it.srcSet ? SIZES : undefined} alt={it.alt} width={it.w} height={it.h} loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />
             <figcaption>{it.label}</figcaption>
           </figure>

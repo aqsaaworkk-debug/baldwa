@@ -2,11 +2,17 @@ import type { Metadata, Viewport } from 'next';
 
 // Self-hosted fonts (no request to Google at runtime). One family for the whole site (weight + optical size axes);
 // Archivo is only for the BALDWA wordmark inside the logo.
-import '@fontsource-variable/josefin-sans/wght.css';
+import '@fontsource-variable/josefin-sans/wght.css'; // its latin-ext and vietnamese faces, for any rarer letters
+import localFont from 'next/font/local';
 import '@fontsource/archivo/700.css'; // homepage headings (--f-head), stand-in for Vástago Grotesk
 import '@fontsource/archivo/900.css';
 
 import { BRAND, HOME } from '@/data/site';
+
+// The same Josefin Sans file (its latin part, copied from @fontsource-variable) through next/font (performance, 2026-12-09):
+// it is preloaded in the head and gets a fallback sized to match it, so text no longer jumps when the font arrives (on the
+// Services page the whole page moved on a phone). It comes first in --f-sans (base.css); the look is unchanged.
+const josefin = localFont({ src: './fonts/josefin-sans-latin-wght-normal.woff2', weight: '100 700', display: 'swap', variable: '--font-josefin', adjustFontFallback: 'Arial' });
 import SmoothScroll from '@/components/SmoothScroll';
 import ScrollMemory from '@/components/ScrollMemory';
 import '@/styles/base.css';
@@ -56,7 +62,7 @@ const introGate = `(function(){var D=document.documentElement;D.classList.add('j
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={josefin.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introGate }} />
       </head>
