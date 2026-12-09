@@ -57,6 +57,12 @@
 .sd-dial{display:none}
 @media (max-width:760px){
   .sd .sd-tree{display:none}
+  /* the chosen group's heading sits right under the numbers, above its illustration (client, 2026-12-09); the write-up's
+     box is dissolved so its heading and services become rows of the stage, the heading first */
+  .sd .sd-stage{padding-top:14px}
+  .sd .sd-text{display:contents}
+  .sd .sd-text h2{order:-1;margin:0;text-align:center}
+  .sd .sd-svc{order:1}
   /* the arc's sag: 18% of the dial's width (the screen less its 20 px gutters), 64 to 140 px; the script reads it back */
   .sd-dial{--sd-sag:clamp(64px,calc((100vw - 40px) * .18),140px);display:block;position:relative;height:calc(var(--sd-sag) + 58px);margin-top:18px;border-top:1px solid var(--line);overflow:hidden}
   .sd-ring{position:absolute;left:50%;top:calc(var(--sd-sag) - 2 * var(--sd-R,1000px));width:calc(2 * var(--sd-R,1000px));

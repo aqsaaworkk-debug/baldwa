@@ -204,9 +204,9 @@ type Photo = { src: string; alt: string; label: string; focus?: string }; // foc
 export const SERVICE_PHOTOS: Record<string, Photo[]> = {
   pmc: [
     { src: '/images/services/pmc-site-drawings.webp', alt: 'Illustration of a house under construction, its concrete frame and brick walls rising behind drawings, a compass, a set square and a hard hat', label: 'From drawing to site' }, // client, 2026-12-09 (replaced the residence under construction; cut-out flattened onto white at 4:3)
-    { src: '/images/services/pmc-site-review.webp', alt: 'Two engineers in hard hats reviewing drawings on a tablet beside column reinforcement on site', label: 'Site review' }, // client, 2026-12-09 (replaced the site supervisor photo; then the same day a 4:3 version of it, 1448 x 1086, replaced the padded portrait; source in scripts/services-dial/_src/)
+    { src: '/images/services/pmc-site-review-2.webp', alt: 'Two engineers in hard hats reviewing drawings on a tablet beside column reinforcement on site', label: 'Site review' }, // client, 2026-12-09 (replaced the site supervisor photo; then the same day a 4:3 version of it, 1448 x 1086, replaced the padded portrait; source in scripts/services-dial/_src/)
     { src: '/images/services/pmc-frame-site.webp', alt: 'Concrete frame of a five-storey building with block walls going up, a ready-mix truck parked at the gate', label: 'Building under construction' }, // client, 2026-12-09 (replaced the slab pour drone photo)
-    { src: '/images/services/pmc-toilet-detail-plan.webp', alt: 'Toilet detail plan, 9 by 7 feet: granite counter with basin, WC, shower and tile layout with dimensions', label: 'Toilet detail plan' }, // client, 2026-12-09 (replaced the raft foundation photo; then the same day a 4:3 crop of the plan alone, 1200 x 900, replaced the square sheet with elevations)
+    { src: '/images/services/pmc-toilet-detail-plan-2.webp', alt: 'Toilet detail plan, 9 by 7 feet: granite counter with basin, WC, shower and tile layout with dimensions', label: 'Toilet detail plan' }, // client, 2026-12-09 (replaced the raft foundation photo; then the same day a 4:3 crop of the plan alone, 1200 x 900, replaced the square sheet with elevations)
     { src: '/images/realwork/virtual-binz-site-01.webp', alt: 'Construction team working across a reinforced concrete slab at the Virtual Binz site', label: 'Virtual Binz site' },
     { src: '/images/realwork/basement-raft-aerial.webp', alt: 'Aerial view of an excavated basement with raft reinforcement, red shuttering along the walls and column bars rising from the mesh', label: 'Basement raft' },
     { src: '/images/realwork/gattani-residence-site.webp', alt: 'Construction crew placing and levelling concrete across the reinforced slab at Gattani Residence', label: 'Gattani Residence' },
@@ -265,6 +265,10 @@ export const FAQ = [
   { q: 'What are BIM engineering services?', a: 'Building information modeling (BIM) utilises intelligent 3D digital models to streamline architectural design, clash detection, cost estimation and on-site construction management.' },
   { q: 'Why should I hire a professional architecture firm?', a: 'A licensed architecture firm safeguards your project meets resident building bylaws, enhances space and natural light, stays within budget and balances structural security with aesthetics.' },
   { q: 'Does Baldwa and Associates handle both architecture and interior design?', a: 'Yes. We provide incorporated architecture and interior design services, handling everything from initial structural plans and 3D advancements to material selection and turnkey interior implementation.' },
+  // PMC questions (client, 2026-12-09, wording as supplied; the second names Udaipur, as the client wrote it)
+  { q: 'What does a project management consultant do?', a: 'Coordinates vendors, budgets, schedules and quality checks throughout construction.' },
+  { q: 'Why hire a PMC in Udaipur?', a: 'To help control costs, reduce delays and keep construction on track.' },
+  { q: 'What PMC services does Baldwa and Associates offer?', a: 'Vendor coordination, budget control, schedule tracking and quality audits.' },
 ];
 
 // ---------- Navigation ----------

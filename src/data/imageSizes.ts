@@ -3177,30 +3177,30 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/services/pmc-site-review.webp": {
+ "/images/services/pmc-site-review-2.webp": {
   "w": 1448,
   "h": 1086,
   "s": [
    [
-    "/images/w/480/services/pmc-site-review.webp",
+    "/images/w/480/services/pmc-site-review-2.webp",
     480
    ],
    [
-    "/images/w/800/services/pmc-site-review.webp",
+    "/images/w/800/services/pmc-site-review-2.webp",
     800
    ]
   ]
  },
- "/images/services/pmc-toilet-detail-plan.webp": {
+ "/images/services/pmc-toilet-detail-plan-2.webp": {
   "w": 1200,
   "h": 900,
   "s": [
    [
-    "/images/w/480/services/pmc-toilet-detail-plan.webp",
+    "/images/w/480/services/pmc-toilet-detail-plan-2.webp",
     480
    ],
    [
-    "/images/w/800/services/pmc-toilet-detail-plan.webp",
+    "/images/w/800/services/pmc-toilet-detail-plan-2.webp",
     800
    ]
   ]
