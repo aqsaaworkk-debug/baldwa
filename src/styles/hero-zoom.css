@@ -48,3 +48,6 @@ html.js .hz:not(.hz--still) .hz-stage{position:sticky;top:0;visibility:hidden} /
 /* ---------- Film grain: one fixed, very faint noise layer over the whole page, so the paper and the background share it ---------- */
 .grain{position:fixed;inset:-50%;z-index:80;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* touch screens (quick mobile speed pass, 2026-12-09): the same faint grain, the screen's size and without the multiply
+   blend, which made the phone re-blend the whole page on every scrolled frame; at 5% over the light page it looks the same */
+@media (hover:none) and (pointer:coarse){.grain{inset:0;mix-blend-mode:normal}}

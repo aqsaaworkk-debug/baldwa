@@ -1,5 +1,5 @@
 'use client';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { prefersReducedMotion, useNearViewport } from '@/lib/dom';
 import { REAL_WORK, REAL_WORK_VIDEO } from '@/data/realwork';
@@ -22,6 +22,9 @@ export default function RealWork() {
   const root = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const near = useNearViewport(root);
+  // phones get the lighter copy of the film (picked before it loads: the video only loads once the section is near)
+  const [src, setSrc] = useState(REAL_WORK_VIDEO.src);
+  useEffect(() => { if (matchMedia(REAL_WORK_VIDEO.mobileQuery).matches) setSrc(REAL_WORK_VIDEO.srcMobile); }, []);
 
   // The film and its poster load only once the section is close (a poster in the markup was fetched at page open, competing
   // with the hero; performance, 2026-12-09), and it plays only while on screen (muted, looping).
@@ -64,7 +67,8 @@ export default function RealWork() {
       <div className="rw-grid">
         <figure className="rw-item rw-film">
           <div className="rw-frame">
-            <video ref={video} src={REAL_WORK_VIDEO.src} poster={near ? REAL_WORK_VIDEO.poster : undefined} muted loop playsInline preload="none"
+            <video ref={video} src={src} poster={near ? REAL_WORK_VIDEO.poster : undefined} muted loop playsInline preload="none"
+              onError={() => { if (src !== REAL_WORK_VIDEO.src) setSrc(REAL_WORK_VIDEO.src); }}
               aria-label={REAL_WORK_VIDEO.label} />
           </div>
         </figure>

@@ -273,9 +273,11 @@ export const FAQ = [
 
 // ---------- Navigation ----------
 // Menu (client, 2026-11-21): four pages only. The services are reached from the Services page.
+// Homepage footer: About, then the three service groups as the Services page names them (client, 2026-12-09: the footer still
+// listed the five old service pages).
 export const HOME_FOOTER_LINKS = [
   { href: ABOUT.path, label: ABOUT.nav },
-  ...SERVICES.map((s) => ({ href: servicePath(s), label: s.nav })),
+  ...SERVICE_GROUPS.map((g) => ({ href: groupPath(g), label: g.title })),
 ];
 
 export const PAGE_LINKS = [

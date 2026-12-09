@@ -18,6 +18,9 @@ export type RealWorkItem = {
 // town to the building frames among trees, VP9 3840 x 2160, 59.94 fps, 17 s, no audio, 53 MB. Poster: its first frame, 1280 px.
 export const REAL_WORK_VIDEO = {
   src: '/videos/real-work-dji-0189.webm',
+  // phones (2026-12-09, quick mobile speed pass): a 1280 x 720, 30 fps H.264 copy of the same film (12 MB instead of 53; the
+  // 4K VP9 original made phones stutter while it played). Chosen before anything loads; the original is the fallback.
+  srcMobile: '/videos/real-work-dji-0189-mobile.mp4', mobileQuery: '(max-width: 900px)',
   poster: '/images/realwork/real-work-dji-0189-poster.webp',
   label: 'Drone film over the project team on a slab pour, pulling back to the building frames and the town around them',
 };

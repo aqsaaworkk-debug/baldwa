@@ -185,8 +185,28 @@
   html .foot:not(.foot--quiet) .foot-left{flex-direction:row;align-items:center;gap:14px}
   html .foot:not(.foot--quiet) .brand svg{height:52px}
   html .foot:not(.foot--quiet) .foot-line{max-width:none;font-size:16px;line-height:1.3;text-wrap:balance}
-  html .foot:not(.foot--quiet) .foot-nav{gap:2px 18px;justify-content:center}
+  html .foot:not(.foot--quiet) .foot-nav{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:2px;justify-content:center} /* one link a line: the three service group names are long (2026-12-09) */
   html .foot:not(.foot--quiet) .foot-nav a{font-size:14px;padding:4px 0}
   html .foot:not(.foot--quiet) .foot-nav .foot-cta{margin-top:12px;padding:10px 18px;font-size:12px}
   html .foot:not(.foot--quiet) .foot-base{margin-top:22px;font-size:11px}
+}
+
+/* About on phones (client, 2026-12-09: "content goes into the line below about us ... the illusion its going under the
+   line"): in the stacked layout each slide's title stays at the top of the screen, under the header, on an almond band with
+   its rule (the bright part growing per slide) along the band's foot; the slide's text and photos scroll up under the rule
+   and disappear there, and the next slide's title pushes the band away. The slides' own rule is hidden; the grey line
+   under the title (slide 1: the H1) scrolls with the content. Desktop (the pinned slides) is untouched. */
+@media (max-width:760px){
+  html .ab2:not(.ab2--live) .ab2-in{padding-top:0}
+  html .ab2:not(.ab2--live) .ab2-head{display:contents}
+  html .ab2:not(.ab2--live) .ab2-bar{display:none}
+  html .ab2:not(.ab2--live) .ab2-title{--g:clamp(20px,5vw,64px);position:sticky;top:0;z-index:3;
+    margin:0 calc(-1 * var(--g));padding:calc(var(--head) + 14px) var(--g) 18px;background:var(--paper)}
+  html .ab2:not(.ab2--live) .ab2-title::after{content:"";position:absolute;left:var(--g);right:var(--g);bottom:0;height:1px;background:var(--a2-line)}
+  html .ab2:not(.ab2--live) .ab2-title::before{content:"";position:absolute;left:var(--g);bottom:0;height:2px;
+    width:calc((100% - 2 * var(--g)) * var(--p,1));background:rgba(47,65,86,.85);z-index:1}
+  html .ab2:not(.ab2--live) .ab2-slide:nth-child(1) .ab2-title{--p:.25}
+  html .ab2:not(.ab2--live) .ab2-slide:nth-child(2) .ab2-title{--p:.5}
+  html .ab2:not(.ab2--live) .ab2-slide:nth-child(3) .ab2-title{--p:.75}
+  html .ab2:not(.ab2--live) .ab2-slide:nth-child(4) .ab2-title{--p:1}
 }

@@ -75,7 +75,10 @@ export default function Contact({ variant = 'section' }: { variant?: 'section' |
 
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     io.observe(canvas);
-    const tick = (time: number) => { if (visible) draw(time); };
+    // touch screens draw every other frame (quick mobile speed pass, 2026-12-09): the ribbon drifts slowly, so 30 fps looks the same
+    const half = matchMedia('(hover: none) and (pointer: coarse)').matches;
+    let odd = false;
+    const tick = (time: number) => { if (!visible) return; odd = !odd; if (half && odd) return; draw(time); };
     gsap.ticker.add(tick);
     return () => { gsap.ticker.remove(tick); io.disconnect(); ro.disconnect(); };
   }, { scope: root, dependencies: [near] });

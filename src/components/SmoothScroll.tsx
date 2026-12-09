@@ -8,13 +8,15 @@ import { setLenis } from '@/lib/smooth';
 
 // Lenis smooth scrolling for the whole site (client, 2026-11-27, with the hero zoom-out scene), driven by GSAP's ticker so
 // ScrollTrigger and Lenis share one clock. The pinned sections stay CSS sticky, so they work with it unchanged. Lenis pauses
-// while the page is locked (logo intro, menu, project and 3D dialogs), and is off under reduced motion.
+// while the page is locked (logo intro, menu, project and 3D dialogs), and is off under reduced motion and on touch screens.
 const LOCKS = ['intro-lock', 'menu-open', 'pj-lock'];
 
 export default function SmoothScroll() {
   const path = usePathname();
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    // Touch screens keep the browser's own scrolling (quick mobile speed pass, 2026-12-09): Lenis only smooths the mouse wheel
+    // and trackpad anyway, so on phones it was only extra work every frame.
+    if (prefersReducedMotion() || matchMedia('(hover: none) and (pointer: coarse)').matches) return;
     const lenis = new Lenis({ lerp: .11, wheelMultiplier: 1, anchors: true });
     lenis.on('scroll', ScrollTrigger.update);
     setLenis(lenis);
