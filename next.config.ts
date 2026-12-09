@@ -35,7 +35,7 @@ const FILM_CACHE = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  allowedDevOrigins: ['192.168.1.12'],
+  allowedDevOrigins: ['192.168.1.3'],
   async headers() {
     return ['/images/:path*', '/videos/:path*', '/video/:path*', '/brand/:path*'].map((source) => ({ source, headers: FILM_CACHE }));
   },

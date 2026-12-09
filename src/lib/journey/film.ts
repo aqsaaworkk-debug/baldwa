@@ -27,7 +27,7 @@ import { clamp, lerp, range } from './stages';
 // downloads (mobileQuery), so a phone fetches only that file; the desktop film is the fallback if it fails. Same scroll
 // length and cloud timing; the paper scene after it (HeroZoom) is the desktop one, unchanged.
 export const HERO_FILM = {
-  src: '/videos/hero.mp4', poster: '/images/hero-poster.jpg', screens: 8,
+  src: '/videos/hero.mp4', poster: '/images/hero-poster.jpg', screens: 5.5, // 8 until 2026-12-09 (client: "reduce scroll time")
   srcMobile: '/videos/hero-mobile.mp4', mobileQuery: '(max-width: 900px) and (orientation: portrait)',
 } as { src: string; poster: string; screens: number; srcMobile?: string; mobileQuery?: string } | null;
 

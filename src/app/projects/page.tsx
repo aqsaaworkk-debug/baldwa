@@ -19,7 +19,7 @@ const CATS = ['Residential', 'Commercial', 'Industrial', 'Hospitality'] as const
 
 export default function ProjectsPage() {
   const filters = CATS.filter((c) => PROJECT_PHOTOS.some((p) => p.category === c)).map((c) => ({ key: c.toLowerCase(), label: c }));
-  const items = PROJECT_PHOTOS.map((p) => ({ src: p.src, alt: p.alt, label: p.label, tags: [p.category.toLowerCase()], ...sized(p.src) }));
+  const items = PROJECT_PHOTOS.map((p) => ({ src: p.src, alt: p.alt, label: p.label, tags: [p.category.toLowerCase()], colBreak: p.colBreak, ...sized(p.src) }));
   return (
     <PageShell>
       <article className="lx lx--index">

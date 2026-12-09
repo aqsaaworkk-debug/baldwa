@@ -13,13 +13,13 @@ export type RealWorkItem = {
   h?: number;
 };
 
-// Site film (client, 2026-12-07, replacing the Virtual Binz film real-work.mp4, whose file stays in the folder): the client's
-// DJI_0608.webm as supplied, not re-encoded: a drone pulling back from a multi-storey concrete frame under construction,
-// VP9 3840 x 2160, 59.94 fps, 7.6 s, no audio, 47 MB. Poster: its first frame, 1280 px.
+// Site film (client, 2026-12-09, replacing DJI_0608 / real-work-dji.webm, whose file stays in the folder): the client's
+// DJI_0189.webm as supplied, not re-encoded: a drone starting over the team on a slab pour and pulling back over the
+// town to the building frames among trees, VP9 3840 x 2160, 59.94 fps, 17 s, no audio, 53 MB. Poster: its first frame, 1280 px.
 export const REAL_WORK_VIDEO = {
-  src: '/videos/real-work-dji.webm',
-  poster: '/images/realwork/real-work-dji-poster.webp',
-  label: 'Drone film of a multi-storey concrete building under construction, with the crew working on the top floor',
+  src: '/videos/real-work-dji-0189.webm',
+  poster: '/images/realwork/real-work-dji-0189-poster.webp',
+  label: 'Drone film over the project team on a slab pour, pulling back to the building frames and the town around them',
 };
 
 export const REAL_WORK: RealWorkItem[] = [

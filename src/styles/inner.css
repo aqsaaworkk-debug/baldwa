@@ -44,6 +44,7 @@ h1.lx-title{font-size:clamp(36px,3.9vw,58px);line-height:1.08}
 .mx-filters button:hover{color:var(--fog)}
 .mx-filters button.is-active{font-weight:700;color:var(--ink)}
 .mx-grid{columns:4;column-gap:12px}
+@media (min-width:1101px){.mx-item.mx-break{break-before:column}} /* a photo that starts a column in one filter (MasonryItem.colBreak) */
 .mx-item{position:relative;margin:0 0 12px;break-inside:avoid;overflow:hidden;background:color-mix(in srgb,var(--surface) 40%,var(--paper))}
 .mx-item img{display:block;width:100%;height:auto;transition:transform .9s var(--ease-out)}
 .mx-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;pointer-events:none;

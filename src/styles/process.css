@@ -79,5 +79,5 @@
 @media (min-width:1101px) and (min-height:641px) and (prefers-reduced-motion:no-preference){
   /* centred but lifted: the extra room below pushes the pictures, the route and the pencil up a little */
   .process .pr-pin{position:sticky;top:var(--head);height:calc(100vh - var(--head));height:calc(100svh - var(--head));padding-bottom:clamp(40px,9vh,110px)}
-  .process .pr-track{height:300vh;margin-top:-24px}
+  .process .pr-track{height:220vh;margin-top:-24px} /* 300vh until 2026-12-09 (client: less scroll) */
 }

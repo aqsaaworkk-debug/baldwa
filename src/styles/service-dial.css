@@ -1,0 +1,74 @@
+/* Services page (client, 2026-12-09; ServiceDial.tsx): the H1 with the groups hanging under it as a tree, then the chosen
+   group's illustration beside its write-up, and four photos under them. Imported by the component; phones in responsive.css. */
+.sd{text-align:left}
+.sd-title{margin:0 0 10px;text-align:center;font:500 clamp(26px,2.4vw,34px)/1.2 var(--f-sans);
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+
+/* the groups hanging under the title as a tree (client, 2026-12-09, after a hand sketch): a stem down from the title, a bar
+   across, a drop to each group; names in medium weight (smaller and lighter on request, same day), no boxes, underlined on hover, the chosen one stays underlined;
+   a hairline under it. Stacked under one another on phones (responsive.css). */
+.sd-tree{--tg:clamp(16px,2.4vw,36px);--tdrop:clamp(22px,2.2vw,34px);max-width:1180px;margin:0 auto;
+  padding:0 0 clamp(26px,2.6vw,40px);border-bottom:1px solid var(--line)}
+.sd-tree ul{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--tg);margin:0;padding:calc(var(--tdrop) * 2) 0 0;list-style:none}
+.sd-tree ul::before{content:"";position:absolute;top:0;left:50%;width:1px;height:var(--tdrop);background:var(--ink)} /* stem */
+.sd-tree ul::after{content:"";position:absolute;top:var(--tdrop);height:1px;background:var(--ink); /* bar, column centre to column centre */
+  left:calc((100% - 2 * var(--tg)) / 6);right:calc((100% - 2 * var(--tg)) / 6)}
+.sd-tree li{position:relative;display:flex;justify-content:center;align-items:stretch}
+.sd-tree li::before{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:var(--tdrop);background:var(--ink)} /* drop */
+/* the names (client, 2026-12-09): small spaced capitals, no frame (boxes tried twice and removed on request); on hover an
+   underline draws out from the centre to the text's full width, line by line (a background line on the inline label,
+   cloned per line); the chosen group stays underlined. All three take the tallest one's height. */
+.sd-tree button{position:relative;display:block;max-width:100%;margin:0; /* block, so the label stays inline and wraps line by line */
+  padding:14px 12px 0 calc(12px + .2em);border:0;background:none;cursor:pointer;
+  font:600 clamp(11.5px,.85vw,12.5px)/2 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--ink)}
+.sd-tree button span{padding-bottom:3px;background:linear-gradient(var(--ink),var(--ink)) 50% 100% / 0 1px no-repeat;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .6s cubic-bezier(.65,0,.35,1)}
+.sd-tree button:is(:hover,:focus-visible,.is-active) span{background-size:100% 1px}
+.sd-tree button:focus-visible{outline:none}
+
+/* illustration left, write-up right, both inside the first screen on wide screens (client, 2026-12-09): the illustration's
+   height follows the screen's, the write-up is compact and wider than the illustration. The write-up starts at the top
+   (a little below it), so every group's starts at the same height; the illustration is centred in its column (client, same
+   day; the long write-up, Architecture, may run past the first screen). */
+.sd-stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,72px);align-items:start;
+  padding:clamp(28px,3vw,48px) 0 clamp(40px,4.4vw,64px)}
+.sd-art{position:relative;width:100%;height:clamp(200px,calc(100svh - 520px),380px)}
+.sd-art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0} /* centred in its column */
+.sd-art-img.is-on{opacity:1}
+.sd-text{padding-top:clamp(12px,1.4vw,24px)} /* a little below the stage's top (client, 2026-12-09) */
+.sd-text h2{margin:0 0 24px;font:500 clamp(18px,1.5vw,24px)/1.25 var(--f-sans);letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.sd-svc + .sd-svc{margin-top:22px}
+.sd-svc h3{margin:0 0 8px;font:600 clamp(14px,1vw,15.5px)/1.4 var(--f-sans);letter-spacing:.02em;color:var(--ink)}
+.sd-svc p{margin:0;font:400 clamp(14px,1vw,15.5px)/1.7 var(--f-sans);color:var(--ink-2)}
+
+/* four photos (fewer if the group has fewer: they stay centred) */
+.sd-photos{display:grid;grid-template-columns:repeat(auto-fit,calc((100% - 3 * 12px) / 4));justify-content:center;gap:12px}
+.sd-ph{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;background:color-mix(in srgb,var(--surface) 40%,var(--paper))}
+.sd-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-out)}
+.sd-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;pointer-events:none;
+  font:600 11px/1.3 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(0deg,rgba(28,40,54,.6),rgba(28,40,54,0));opacity:0;transition:opacity .45s}
+.sd-ph:hover figcaption{opacity:1}
+.sd-ph:hover img{transform:scale(1.03)}
+
+
+/* Phones only (client, 2026-12-09): the dial in the tree's place (ServiceDial.tsx). The line is the dial's top edge; the
+   circle is clipped to the space under it; dots and numbers are placed by script. Hidden over 760 px. */
+.sd-dial{display:none}
+@media (max-width:760px){
+  .sd .sd-tree{display:none}
+  /* the arc's sag: 18% of the dial's width (the screen less its 20 px gutters), 64 to 140 px; the script reads it back */
+  .sd-dial{--sd-sag:clamp(64px,calc((100vw - 40px) * .18),140px);display:block;position:relative;height:calc(var(--sd-sag) + 58px);margin-top:18px;border-top:1px solid var(--line);overflow:hidden}
+  .sd-ring{position:absolute;left:50%;top:calc(var(--sd-sag) - 2 * var(--sd-R,1000px));width:calc(2 * var(--sd-R,1000px));
+    height:calc(2 * var(--sd-R,1000px));margin-left:calc(-1 * var(--sd-R,1000px));border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);
+    border-radius:50%;pointer-events:none}
+  .sd-dial:not(.is-ready) .sd-ring{visibility:hidden}
+  .sd-marks{margin:0;padding:0;list-style:none}
+  .sd-mark button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .sd-dot,.sd-num{position:absolute;left:0;top:0;will-change:transform}
+  .sd-dot{width:5px;height:5px;border-radius:50%;background:var(--fog);transition:width .4s,height .4s,background-color .4s}
+  .sd-num{padding:8px 12px;font:400 22px/1 var(--f-sans);letter-spacing:.04em;color:var(--fog);white-space:nowrap;transition:color .4s}
+  .sd-mark button:focus-visible .sd-num{outline:1px solid var(--ink);outline-offset:2px}
+  .sd-mark.is-active .sd-num{font-weight:700;color:var(--ink)}
+  .sd-mark.is-active .sd-dot{width:8px;height:8px;background:var(--ink)}
+}

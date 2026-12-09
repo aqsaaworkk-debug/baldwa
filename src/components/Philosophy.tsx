@@ -60,7 +60,7 @@ export default function Philosophy() {
       const tl = gsap.timeline({
         defaults: { ease: 'power1.inOut' },
         scrollTrigger: wide
-          ? { trigger: block, start: 'center 52%', end: () => `+=${Math.round(window.innerHeight * 1.3)}`, scrub: 0.5, pin: block, anticipatePin: 1, invalidateOnRefresh: true }
+          ? { trigger: block, start: 'center 52%', end: () => `+=${Math.round(window.innerHeight * 0.95)}`, scrub: 0.5, pin: block, anticipatePin: 1, invalidateOnRefresh: true }
           : { trigger: box, start: 'top 80%', end: 'center 45%', scrub: 0.5 },
       });
       tl.to(q('.side-l'), { [prop]: 0, duration: 1 }, 0)

@@ -298,7 +298,7 @@ export default function WalkStory() {
                 <Link key={c.key} href="/projects" className={`ws-card ws-${c.kind}`} data-area={c.area} aria-label={`${c.name}: see all projects`}>
                   <img className="ws-poster" src={c.poster} alt={c.alt} loading="lazy" decoding="async" />
                   {c.kind === 'film' && (
-                    <video className="ws-video" src={near ? c.src : undefined} poster={c.poster} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true"
+                    <video className="ws-video" src={near ? c.src : undefined} poster={near ? c.poster : undefined} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true"
                       style={c.hideTop ? { transform: `scale(${1 / (1 - c.hideTop)})`, transformOrigin: '50% 100%' } : undefined} />
                   )}
                   {c.kind === 'drawn' && (

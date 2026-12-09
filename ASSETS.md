@@ -25,6 +25,7 @@ Nothing in the 3D scene is downloaded from a third party. Clouds, sky, ground, s
 | `public/images/realwork/gattani-residence-site.webp` | Gattani Residence construction photo | Supplied by the client on 2026-11-17 as `Gattani - Residence (1).webp` | Supplied by the client; usage rights to be confirmed before launch. |
 | `public/images/realwork/project-team-site.webp` | Project team site photo | Supplied by the client on 2026-11-17 as `DSCN1639.JPG`, resized to 2000 px and converted to WebP for the site | Supplied by the client; usage rights to be confirmed before launch. |
 | `public/images/realwork/site-supervision.webp` | Site supervision photo | Supplied by the client on 2026-11-17 as `IMG-20261117-WA0032.webp` | Supplied by the client; usage rights to be confirmed before launch. |
+| `public/images/services/pmc.webp`, `design.webp`, `bim.webp` | Services page illustrations: building under construction with a tower crane; living room cutaway; tower on a tablet | Supplied by the client on 2026-12-09 as three pictures (the BIM one sent twice); cut out of their backgrounds by `scripts/services-dial/cutouts.py`, sources in `scripts/services-dial/_src/` | Supplied by the client; usage rights to be confirmed before launch (they look like stock illustrations: check the licence covers web use). |
 
 ## Fonts (npm packages, self-hosted)
 

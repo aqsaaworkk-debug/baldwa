@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Logo from './Logo';
 import NavLink from './NavLink';
-import { prefersReducedMotion } from '@/lib/dom';
+import { prefersReducedMotion, useNearViewport } from '@/lib/dom';
 import { BRAND, HOME_FOOTER_LINKS, PAGE_LINKS } from '@/data/site';
 
 // The client's sun film (buildings orbiting the sun). Its black backdrop is screen-blended into the navy page, so only the
@@ -16,6 +16,7 @@ export default function Footer({ showFilm = true }: { showFilm?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const film = useRef<HTMLVideoElement>(null);
   const links = showFilm ? HOME_FOOTER_LINKS : PAGE_LINKS;
+  const near = useNearViewport(root, '1200px'); // the poster is fetched only near the footer, not at page open (2026-12-09)
 
   // The film loads and plays only while the footer is near the screen.
   useEffect(() => {
@@ -36,7 +37,7 @@ export default function Footer({ showFilm = true }: { showFilm?: boolean }) {
         <div className="foot-main">
           {/* the film sits behind the footer, large and faded, like a backdrop in depth */}
           {showFilm && <div className="foot-film" aria-hidden="true">
-            <video ref={film} src={FILM.src} poster={FILM.poster} width={1280} height={720} muted loop playsInline preload="none" tabIndex={-1} />
+            <video ref={film} src={FILM.src} poster={near ? FILM.poster : undefined} width={1280} height={720} muted loop playsInline preload="none" tabIndex={-1} />
           </div>}
           <div className="foot-left">
             <NavLink to="home" className="brand" label={`${BRAND.name}, home`}><Logo id="mf" /></NavLink>
