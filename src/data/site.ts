@@ -26,7 +26,7 @@ export const CONTACT = {
     map: 'https://maps.apple.com/place?address=Hari%20Vihar%20Colony,%20Udaipur%20313001,%20RJ,%20India&coordinate=24.601040,73.730580&name=2nd%20floor,%20Shyam%20plaza,%2015%20hazareshwar%20colony,%20near%20district%20court&map=h' },
 };
 // footer credit (client, 2026-12-10)
-export const CREDIT = 'Designed by Brandskey Design Studio';
+export const CREDIT = 'Designed by Brandskey Creative Studio';
 
 // ---------- Homepage ----------
 export const HOME = {
