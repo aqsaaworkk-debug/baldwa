@@ -17,7 +17,7 @@ export default function FounderPreview() {
           <img src={f.image.src} alt={f.image.alt} width={f.image.width} height={f.image.height} loading="lazy" decoding="async" />
         </figure>
         <div className="fp-copy rv">
-          <p className="fp-quote">{HOME.thoughtful.h2}</p>
+          <p className="fp-quote">{HOME.thoughtful.founder}</p>
           <p className="fp-text">{HOME.thoughtful.text}</p>
           <p className="fp-name"><strong>{f.name}</strong><span>{f.role}, {BRAND.name}</span></p>
           <Link href={ABOUT.path} className="btn-pop">More about us <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" /></svg></Link>

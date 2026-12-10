@@ -4,7 +4,7 @@
 // height, so it always landed at the top.
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { isRestoring, readPositions, restoreTo, savePosition, setRestoring } from '@/lib/scrollMemory';
+import { hidePage, isRestoring, readPositions, restoreTo, savePosition, setRestoring } from '@/lib/scrollMemory';
 import { jumpTo } from '@/lib/smooth';
 
 export default function ScrollMemory() {
@@ -39,7 +39,11 @@ export default function ScrollMemory() {
       if (location.pathname === cur.current) return; // only the #section changed
       frozen.current = true;
       pending.current = true;
-      if ((readPositions()[location.pathname] ?? 0) > 0) setRestoring(true); // before the page renders: no logo intro
+      // before the page renders: no logo intro, and the page hidden until it is back in place (restoreTo shows it)
+      if ((readPositions()[location.pathname] ?? 0) > 0) {
+        setRestoring(true); hidePage(true);
+        setTimeout(() => hidePage(false), 7000); // safety net: restoreTo gives up after 6 s
+      }
     };
     window.addEventListener('scroll', record, { passive: true });
     document.addEventListener('click', onClick, true);
@@ -64,7 +68,7 @@ export default function ScrollMemory() {
       pending.current = false;
       const y = readPositions()[path] ?? 0;
       if (y > 0) { restoreTo(y); return armRecording(); }
-      setRestoring(false); // left at the top (nothing saved): back to the top, as below
+      setRestoring(false); hidePage(false); // left at the top (nothing saved): back to the top, as below
     }
     // A new visit (or a page left at its top) opens at the top: Next's own scroll to the top didn't always happen (Projects
     // -> About opened the About slides as far down as Projects had been scrolled). #section links are left to the page

@@ -49,7 +49,7 @@ export default function Footer({ showFilm = true }: { showFilm?: boolean }) {
           </nav>
         </div>
         <div className="foot-base">
-          <small>© {new Date().getFullYear()} {BRAND.name} · Architecture, BIM engineering &amp; interior design</small>
+          <small>© {new Date().getFullYear()} {BRAND.name} · PMC, Architecture, BIM engineering &amp; Interior design</small>
         </div>
       </div>
     </footer>

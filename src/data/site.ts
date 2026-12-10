@@ -39,7 +39,8 @@ export const HOME = {
     ],
   },
   thoughtful: {
-    h2: 'Creating Thoughtful Spaces Through Design',
+    h2: 'Creating Thoughtful Spaces Through Design', // About slide 1's quote
+    founder: 'Good design. Great execution. Serious commitment.', // homepage "Meet the founder" statement (client, 2026-12-10)
     text: 'At Baldwa & Associates, we continue that model design extends beyond surface aesthetics. Our aim is to engineer spaces which operate with efficiency, encourage comfort and articulate a different architectural vision.',
     support: 'By incorporating architecture planning, interior design and building information modelling (BIM) engineering, we distribute inclusive support across every phase of your project development.',
   },
