@@ -21,7 +21,7 @@
 .sd-tree button{position:relative;display:block;max-width:100%;margin:0; /* block, so the label stays inline and wraps line by line */
   padding:14px 12px 0 calc(12px + .2em);border:0;background:none;cursor:pointer;
   font:600 clamp(11.5px,.85vw,12.5px)/2 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--ink)}
-.sd-tree button span{padding-bottom:3px;background:linear-gradient(var(--gold-deep),var(--gold-deep)) 50% 100% / 0 1px no-repeat; /* the underline in gold (client, 2026-12-10: gold accents) */
+.sd-tree button span{padding-bottom:3px;background:linear-gradient(var(--ink),var(--ink)) 50% 100% / 0 1px no-repeat;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .6s cubic-bezier(.65,0,.35,1)}
 .sd-tree button:is(:hover,:focus-visible,.is-active) span{background-size:100% 1px}
 .sd-tree button:focus-visible{outline:none}
