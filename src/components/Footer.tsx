@@ -4,7 +4,8 @@ import Link from 'next/link';
 import Logo from './Logo';
 import NavLink from './NavLink';
 import { prefersReducedMotion, useNearViewport } from '@/lib/dom';
-import { BRAND, HOME_FOOTER_LINKS, PAGE_LINKS } from '@/data/site';
+import InstagramIcon from './InstagramIcon';
+import { BRAND, CONTACT, CREDIT, HOME_FOOTER_LINKS, PAGE_LINKS } from '@/data/site';
 
 // The client's sun film (buildings orbiting the sun). Its black backdrop is screen-blended into the navy page, so only the
 // sun and the houses show. The poster is its first frame, shown until it plays and under reduced motion.
@@ -48,8 +49,16 @@ export default function Footer({ showFilm = true }: { showFilm?: boolean }) {
             <NavLink to="contact" className="foot-cta">Start a project</NavLink>
           </nav>
         </div>
+        {/* base row: copyright, the studio's Instagram and the site credit (client, 2026-12-10; no phone number here, on
+            request: it is on the Contact page) */}
         <div className="foot-base">
-          <small>© {new Date().getFullYear()} {BRAND.name} · PMC, Architecture, BIM engineering &amp; Interior design</small>
+          <small>© {new Date().getFullYear()} {BRAND.name}<span className="foot-sep"> · </span><span className="foot-svc">PMC, Architecture, BIM engineering &amp; Interior design</span></small>
+          <div className="foot-reach">
+            <a href={CONTACT.instagram.href} target="_blank" rel="noopener noreferrer" aria-label={`Instagram, ${CONTACT.instagram.handle}`}>
+              <InstagramIcon />{CONTACT.instagram.handle}
+            </a>
+          </div>
+          <small className="foot-credit">{CREDIT}</small>
         </div>
       </div>
     </footer>

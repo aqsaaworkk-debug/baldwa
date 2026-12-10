@@ -20,7 +20,7 @@ html.tone-run .foot{background:transparent}
 /* Sections: plain text links, right-aligned */
 .foot-nav{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .foot-nav a{font:500 clamp(16px,1.3vw,19px)/1.2 var(--f-sans);letter-spacing:-.01em;text-decoration:none;color:#eef3f7;padding:6px 0;transition:color .3s}
-.foot-nav a:hover{color:var(--fog)}
+.foot-nav a:hover{color:var(--gold)} /* gold accent on hover (client, 2026-12-10) */
 .foot-nav .foot-cta{margin-top:10px;padding:12px 20px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .foot-nav .foot-cta:hover{background:var(--fog);color:#fff}
 /* Homepage, wide screens (client, 2026-12-10: the links sat higher than the logo): the four links, not links + button, are
@@ -32,6 +32,12 @@ html.tone-run .foot{background:transparent}
 
 .foot-base{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 28px;font-size:13px;color:var(--night-mute)}
 .foot-base small{font-size:inherit}
+/* phone and Instagram (client, 2026-12-10), then the site credit */
+.foot-reach{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
+.foot-reach a{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;transition:color .3s}
+.foot-reach a:hover{color:var(--gold)}
+.ig-ico{flex:none;width:15px;height:15px}
+.foot-credit{opacity:.8}
 
 /* Inner pages: softly rounded shoulders, balanced link columns and a compact sign-off. */
 .foot--quiet{min-height:auto;padding-block:clamp(48px,6vw,88px) calc(28px + env(safe-area-inset-bottom,0px));border-radius:clamp(28px,4vw,64px) clamp(28px,4vw,64px) 0 0;color:var(--paper)}
@@ -42,7 +48,7 @@ html.tone-run .foot{background:transparent}
 .foot--quiet .foot-line{max-width:25ch;font-size:clamp(22px,2.4vw,34px);line-height:1.35;color:var(--paper);text-wrap:pretty}
 .foot--quiet .foot-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px 32px;padding-top:4px}
 .foot--quiet .foot-nav a{font-size:15px;line-height:1.5;color:var(--surface);padding:5px 0}
-.foot--quiet .foot-nav a:hover{color:var(--paper)}
+.foot--quiet .foot-nav a:hover{color:var(--gold)}
 .foot--quiet .foot-nav .foot-cta{grid-column:1 / -1;justify-self:start;display:inline-flex;align-items:center;gap:24px;margin-top:20px;padding:12px 0;border-radius:0;border-bottom:1px solid var(--fog);background:transparent;color:var(--paper);font-size:12px;letter-spacing:.12em}
 .foot--quiet .foot-nav .foot-cta::after{content:'↗';font-size:20px;line-height:1}
 .foot--quiet .foot-nav .foot-cta:hover{background:transparent;color:var(--fog)}
@@ -54,4 +60,6 @@ html.tone-run .foot{background:transparent}
   .foot-film{--fw:115%}
   .foot-nav{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 22px}
   .foot-base{justify-content:center}
+  .foot:not(.foot--quiet) .foot-base{text-align:center}
+  .foot:not(.foot--quiet) .foot-reach{justify-content:center}
 }

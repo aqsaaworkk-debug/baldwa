@@ -77,7 +77,7 @@
 .wi-veil{position:absolute;inset:0;background:var(--plan)}
 
 .ws-foot{display:flex;gap:28px;align-items:center;justify-content:center;min-height:34px;margin-top:clamp(8px,1.4vh,16px)}
-.ws-more{font:500 14px/1 var(--f-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);
+.ws-more{font:500 14px/1 var(--f-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep); /* gold accent, like the notebook's View details (client, 2026-12-10) */
   border-bottom:1px solid currentColor;padding:6px 0;text-decoration:none}
 .ws-more:hover{color:var(--fog)}
 

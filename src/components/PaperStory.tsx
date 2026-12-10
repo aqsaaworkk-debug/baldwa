@@ -180,7 +180,7 @@ export default function PaperStory() {
           <ol className="ps-points">
             {paperLines(PAPER).slice(1).map((l, i) => (
               <li key={l.text} style={{ '--x': PAPER.text.x, '--y': PAPER.text.rows[i], '--rule-to': PAPER.text.rule.to } as CSSProperties}>
-                <span className="ps-pt-text">{l.text}</span>
+                <span className="ps-pt-text">{(() => { const m = /^\d+\.\s/.exec(l.text); return m ? <><span className="g-word">{m[0]}</span>{l.text.slice(m[0].length)}</> : l.text; })()}</span>
               </li>
             ))}
           </ol>

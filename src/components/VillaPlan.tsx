@@ -92,7 +92,7 @@ export default function VillaPlan() {
     // Evening light turns the whole section dark (villa-plan.css, .plan-night); Day keeps it on the page canvas.
     <section id="plan" className={`plan${light === 'evening' ? ' plan-night' : ''}`}>
       <div className="gut"><div className="wrap plan-head rv">
-        <h2 className="eyebrow sec-label">Interactive layout</h2>
+        <h2 className="eyebrow sec-label">Interactive <span className="g-word">layout</span></h2>
       </div></div>
       <div>
         <div className="plan-app">
