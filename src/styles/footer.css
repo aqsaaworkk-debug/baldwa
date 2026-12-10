@@ -23,6 +23,12 @@ html.tone-run .foot{background:transparent}
 .foot-nav a:hover{color:var(--fog)}
 .foot-nav .foot-cta{margin-top:10px;padding:12px 20px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .foot-nav .foot-cta:hover{background:var(--fog);color:#fff}
+/* Homepage, wide screens (client, 2026-12-10: the links sat higher than the logo): the four links, not links + button, are
+   centred against the logo and tagline, so they run from the logo's top to the tagline's foot and the button hangs below.
+   The negative margin is the button's share of the column: the gap, its margin-top and its height (14px x 1.2 + 2 x 12px). */
+@media (min-width:901px){
+  .foot:not(.foot--quiet) .foot-nav{margin-bottom:calc(-1 * (6px + 10px + 14px * 1.2 + 24px))}
+}
 
 .foot-base{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 28px;font-size:13px;color:var(--night-mute)}
 .foot-base small{font-size:inherit}

@@ -57,8 +57,9 @@ export const viewport: Viewport = {
 
 // Runs before first paint so the homepage starts hidden behind the logo intro (inner pages only get the js class).
 // Intro.tsx removes these classes; the timeout is a safety net if scripts fail. Not when the page is loaded by Back / Forward
-// with a saved position (ScrollMemory.tsx returns there; same test as isRestoring in src/lib/scrollMemory.ts).
-const introGate = `(function(){var D=document.documentElement;D.classList.add('js');if(location.pathname!=='/')return;try{var N=performance.getEntriesByType('navigation')[0];if(N&&N.type==='back_forward'&&(JSON.parse(sessionStorage.getItem('bw-scroll')||'{}')['/']||0)>0)return;}catch(e){}D.classList.add('intro-on','intro-lock','brand-wait');setTimeout(function(){D.classList.remove('intro-on','intro-lock','brand-wait');var i=document.getElementById('intro');if(i)i.style.display='none';},6000);})();`;
+// with a saved position (ScrollMemory.tsx returns there; same test as isRestoring in src/lib/scrollMemory.ts): then any page
+// starts hidden (bw-restore) until it is back in place, so its top doesn't flash first (client, 2026-12-10).
+const introGate = `(function(){var D=document.documentElement;D.classList.add('js');try{var N=performance.getEntriesByType('navigation')[0];if(N&&N.type==='back_forward'&&(JSON.parse(sessionStorage.getItem('bw-scroll')||'{}')[location.pathname]||0)>0){D.classList.add('bw-restore');setTimeout(function(){D.classList.remove('bw-restore');},7000);return;}}catch(e){}if(location.pathname!=='/')return;D.classList.add('intro-on','intro-lock','brand-wait');setTimeout(function(){D.classList.remove('intro-on','intro-lock','brand-wait');var i=document.getElementById('intro');if(i)i.style.display='none';},6000);})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

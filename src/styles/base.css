@@ -56,6 +56,8 @@ img{max-width:100%}
 html{scroll-behavior:smooth}
 body{background:var(--page-bg);color:var(--ink);font-family:var(--f-sans);font-optical-sizing:auto;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 html.intro-lock,html.intro-lock body,html.menu-open body{overflow:hidden}
+/* Back / Forward: the page stays hidden (plain page colour) until it is back where the visitor was (src/lib/scrollMemory.ts) */
+html.bw-restore body>*{visibility:hidden}
 ::selection{background:var(--gold);color:var(--ink)}
 a{color:inherit}
 button{font-family:inherit}
