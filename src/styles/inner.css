@@ -1,12 +1,12 @@
 /* ---------- Inner pages: About, Projects, Services, Contact (redesigned from scratch, 2026-11-27) ----------
    After the client's reference (essajeesatelier.com/about-essajees-atelier): minimal and editorial. One centred column on the
    almond page; each section a row with its heading on the left (light weight, deep gold) and its text or photos on the right;
-   thin gold hairlines between sections; large photos with softly rounded corners; small spaced capitals for labels; a quiet
+   thin navy hairlines between sections; large photos with softly rounded corners; small spaced capitals for labels; a quiet
    closing row with a thin outlined link. No cards, no blocks, no coloured bands, no shadows. Components: Editorial.tsx.
    Breakpoints in responsive.css. */
 
 .pg:has(.lx){padding-top:0}
-.lx{--lx-rule:color-mix(in srgb,var(--gold-deep) 30%,transparent);
+.lx{--lx-rule:color-mix(in srgb,var(--ink) 22%,transparent); /* navy hairlines (client, 2026-12-10: "no golden lines"; a gold tint before) */
   max-width:1180px;margin-inline:auto;
   padding:calc(var(--head) + clamp(56px,8vw,120px)) clamp(20px,5vw,64px) clamp(80px,10vw,140px)}
 .lx [id]{scroll-margin-top:calc(var(--head) + 24px)}
@@ -37,7 +37,7 @@ h1.lx-title{font-size:clamp(36px,3.9vw,58px);line-height:1.08}
 .lx--index{max-width:1420px;padding-top:calc(var(--head) + clamp(24px,3vw,48px))}
 .mx-head{padding-bottom:clamp(28px,3vw,40px);border-bottom:1px solid var(--line);text-align:center}
 .mx-title{margin:0;font:500 clamp(26px,2.4vw,34px)/1.2 var(--f-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.mx-sub{margin:14px 0 0;font:600 clamp(14px,1.2vw,18px)/1.4 var(--f-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--gold-deep)} /* gold accent (client, 2026-12-10) */
+.mx-sub{margin:14px 0 0;font:600 clamp(14px,1.2vw,18px)/1.4 var(--f-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--fog)}
 .mx-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;padding:clamp(32px,3.4vw,48px) 0}
 .mx-filters button{padding:6px 0;border:0;background:none;cursor:pointer;font:400 13px/1.2 var(--f-sans);letter-spacing:.12em;text-transform:uppercase;
   color:var(--ink-2);transition:color .3s}

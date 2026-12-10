@@ -5,7 +5,7 @@ import Logo from './Logo';
 import NavLink from './NavLink';
 import { prefersReducedMotion, useNearViewport } from '@/lib/dom';
 import InstagramIcon from './InstagramIcon';
-import { BRAND, CONTACT, CREDIT, HOME_FOOTER_LINKS, PAGE_LINKS } from '@/data/site';
+import { BRAND, CONTACT, CONTACT_PAGE, CREDIT, HOME_FOOTER_LINKS, PAGE_LINKS } from '@/data/site';
 
 // The client's sun film (buildings orbiting the sun). Its black backdrop is screen-blended into the navy page, so only the
 // sun and the houses show. The poster is its first frame, shown until it plays and under reduced motion.
@@ -13,7 +13,7 @@ const FILM = { src: '/videos/philosophy-sun.mp4', poster: '/images/philosophy-su
 
 // Sign-off on the dark navy end of the page (PageTone.tsx): the sun film large and faded in the background, the mark and one
 // line on the left, the sections on the right, and a quiet base row.
-export default function Footer({ showFilm = true }: { showFilm?: boolean }) {
+export default function Footer({ showFilm = true, showCta = true }: { showFilm?: boolean; showCta?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const film = useRef<HTMLVideoElement>(null);
   const links = showFilm ? HOME_FOOTER_LINKS : PAGE_LINKS;
@@ -46,7 +46,10 @@ export default function Footer({ showFilm = true }: { showFilm?: boolean }) {
           </div>
           <nav className="foot-nav" aria-label="Footer">
             {links.map((l) => <Link key={`${l.href} ${l.label}`} href={l.href}>{l.label}</Link>)}
-            <NavLink to="contact" className="foot-cta">Start a project</NavLink>
+            {/* homepage: its own contact section; inner pages: the Contact page (client, 2026-12-10) */}
+            {showCta && (showFilm
+              ? <NavLink to="contact" className="foot-cta">Start a project</NavLink>
+              : <Link href={CONTACT_PAGE.path} className="foot-cta">Start a project</Link>)}
           </nav>
         </div>
         {/* base row: copyright, the studio's Instagram and the site credit (client, 2026-12-10; no phone number here, on
