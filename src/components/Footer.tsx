@@ -5,7 +5,7 @@ import Logo from './Logo';
 import NavLink from './NavLink';
 import { prefersReducedMotion, useNearViewport } from '@/lib/dom';
 import InstagramIcon from './InstagramIcon';
-import { BRAND, CONTACT, CONTACT_PAGE, CREDIT, HOME_FOOTER_LINKS, PAGE_LINKS } from '@/data/site';
+import { BRAND, CONTACT, CONTACT_PAGE, CREDIT, CREDIT_URL, HOME_FOOTER_LINKS, PAGE_LINKS } from '@/data/site';
 
 // The client's sun film (buildings orbiting the sun). Its black backdrop is screen-blended into the navy page, so only the
 // sun and the houses show. The poster is its first frame, shown until it plays and under reduced motion.
@@ -61,7 +61,7 @@ export default function Footer({ showFilm = true, showCta = true }: { showFilm?:
               <InstagramIcon />{CONTACT.instagram.handle}
             </a>
           </div>
-          <small className="foot-credit">{CREDIT}</small>
+          <small className="foot-credit"><a href={CREDIT_URL} target="_blank" rel="noopener noreferrer">{CREDIT}</a></small>
         </div>
       </div>
     </footer>

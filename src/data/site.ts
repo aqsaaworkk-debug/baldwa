@@ -27,6 +27,7 @@ export const CONTACT = {
 };
 // footer credit (client, 2026-12-10)
 export const CREDIT = 'Designed by Brandskey Creative Studio';
+export const CREDIT_URL = 'https://brandskey.in/'; // the credit links to the studio's site (client, 2026-12-10)
 
 // ---------- Homepage ----------
 export const HOME = {
