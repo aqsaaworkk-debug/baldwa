@@ -210,3 +210,15 @@
   html .ab2:not(.ab2--live) .ab2-slide:nth-child(3) .ab2-title{--p:.75}
   html .ab2:not(.ab2--live) .ab2-slide:nth-child(4) .ab2-title{--p:1}
 }
+
+/* Phones: the parts added on 2026-12-10 (client: "optimise the new added changes for mobile"). Footer base row: the services line on
+   its own line under the copyright (no "·"), so it doesn't break mid-phrase. Contact page studio details: label above its value,
+   tighter rows, so the address reads in two lines; the map a little taller. Desktop untouched. */
+@media (max-width:760px){
+  html .foot-sep{display:none}
+  html .foot-svc{display:block}
+  html .lx-reach > div{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}
+  html .lx-reach dd{font-size:17px;line-height:1.5}
+  html .lx-map-row{margin-top:24px}
+  html .lx-map{height:250px}
+}

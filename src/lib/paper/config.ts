@@ -81,6 +81,7 @@ export const PAPER = {
   numbered: true,
   text: {
     font: 'Josefin Sans Variable', weight: 400, size: .03, ink: '#2F4156', // points; size: fraction of the paper width (the site font, loaded in layout.tsx)
+    accent: '#96620C', // the points' numbers, --gold-deep (client, 2026-12-10: gold accents)
     x: .13, rows: [.39, .52, .65, .78], // left edge, and baseline of each point, fractions of the paper (landscape sheet)
     feather: .06, // soft edge of the left-to-right reveal, fraction of the line width
     rule: { to: .7, below: .028, alpha: .2 }, // faint pencil rule under each point: right end and offset below the baseline (fractions of the paper), opacity

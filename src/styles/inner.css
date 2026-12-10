@@ -37,11 +37,11 @@ h1.lx-title{font-size:clamp(36px,3.9vw,58px);line-height:1.08}
 .lx--index{max-width:1420px;padding-top:calc(var(--head) + clamp(24px,3vw,48px))}
 .mx-head{padding-bottom:clamp(28px,3vw,40px);border-bottom:1px solid var(--line);text-align:center}
 .mx-title{margin:0;font:500 clamp(26px,2.4vw,34px)/1.2 var(--f-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.mx-sub{margin:14px 0 0;font:600 clamp(14px,1.2vw,18px)/1.4 var(--f-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--fog)}
+.mx-sub{margin:14px 0 0;font:600 clamp(14px,1.2vw,18px)/1.4 var(--f-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--gold-deep)} /* gold accent (client, 2026-12-10) */
 .mx-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;padding:clamp(32px,3.4vw,48px) 0}
 .mx-filters button{padding:6px 0;border:0;background:none;cursor:pointer;font:400 13px/1.2 var(--f-sans);letter-spacing:.12em;text-transform:uppercase;
   color:var(--ink-2);transition:color .3s}
-.mx-filters button:hover{color:var(--fog)}
+.mx-filters button:hover{color:var(--gold-deep)}
 .mx-filters button.is-active{font-weight:700;color:var(--ink)}
 .mx-grid{columns:4;column-gap:12px}
 @media (min-width:1101px){.mx-item.mx-break{break-before:column}} /* a photo that starts a column in one filter (MasonryItem.colBreak) */
@@ -58,6 +58,32 @@ h1.lx-title{font-size:clamp(36px,3.9vw,58px);line-height:1.08}
 .mx-service + .mx-service{margin-top:32px}
 .mx-service h3{margin:0 0 10px;font:600 16px/1.4 var(--f-sans);letter-spacing:.02em;color:var(--ink)}
 .mx-service p{margin:0;font:400 16.5px/1.85 var(--f-sans);color:var(--ink-2)}
+
+/* Contact: the studio's address, phone and Instagram (client, 2026-12-10), as label / value pairs between hairlines */
+.lx-reach{margin:0;border-top:1px solid var(--lx-rule)}
+.lx-reach > div{display:grid;grid-template-columns:minmax(110px,.32fr) minmax(0,1fr);gap:8px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--lx-rule)}
+.lx-reach dt{font:600 11px/1.5 var(--f-sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep)}
+.lx-reach dd{margin:0;font:400 clamp(17px,1.35vw,20px)/1.55 var(--f-sans);color:var(--ink)}
+.lx-reach a{display:inline-flex;flex-direction:column;align-items:flex-start;color:inherit;text-decoration:none;transition:color .3s}
+.lx-reach a:has(.ig-ico){flex-direction:row;align-items:center;gap:10px}
+.lx-reach a:hover{color:var(--gold-deep)}
+.lx-reach .ig-ico{width:18px;height:18px}
+
+/* Contact: the map under the details, in their column (client, 2026-12-10, after a reference: a single-tone map, the studio's
+   mark framed at its centre; StudioMap.tsx; then the same day: no band behind it, the page's own almond, smaller). Google's
+   map toned by an SVG filter (StudioMap.tsx) so its ground is exactly the page's almond and its roads a shade below. The whole map
+   is a link; it doesn't pan, so the mark stays on the studio. */
+.lx-map-row{margin-top:clamp(28px,3vw,40px)}
+/* --crop: the map runs this far above the frame, so Google's "Open in Maps" button (top left) is out of view (the whole map is
+   the link already); its logo and terms at the foot stay. The mark sits at the map's centre, half of --crop above the frame's. */
+.lx-map{--crop:60px;position:relative;display:block;height:clamp(220px,22vw,300px);overflow:hidden;border-radius:10px;background:var(--paper);isolation:isolate}
+.lx-map iframe{position:absolute;left:0;top:calc(-1 * var(--crop));width:100%;height:calc(100% + var(--crop));border:0;pointer-events:none;
+  filter:grayscale(1) brightness(.99)}
+.lx-map-tint{position:absolute;inset:0;background:var(--paper);mix-blend-mode:color;pointer-events:none}
+.lx-map-pin{position:absolute;left:50%;top:calc(50% - var(--crop) / 2);z-index:1;display:block;width:22px;translate:-50% -100%;color:var(--ink);
+  filter:drop-shadow(0 3px 4px rgba(28,40,54,.28));transition:translate .5s var(--ease-out)}
+.lx-map-pin svg{display:block;width:100%;height:auto}
+.lx-map:hover .lx-map-pin{translate:-50% calc(-100% - 3px)}
 
 /* Contact: the enquiry form as plain underlined fields on the page (no panel) */
 .lx .contact--card .enq{max-width:none;padding:0;gap:30px 32px;border:0;border-radius:0;background:none;box-shadow:none;

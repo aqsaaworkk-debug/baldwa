@@ -73,6 +73,11 @@ button{font-family:inherit}
 /* ... set in the heading face, bold, sentence case, tight (client, 2026-12-08, after a Vástago Grotesk specimen; spaced
    capitals in Josefin Sans before) */
 .eyebrow.sec-label{font:700 clamp(22px,1.8vw,28px)/1.15 var(--f-head);letter-spacing:-.025em;text-transform:none;color:var(--ink)}
+/* Gold accents (client, 2026-12-10: "everything is looking monochromatic ... a little life"): one word of a heading, or a
+   number, in gold, like "Our Professional services" and "a conversation". Deep gold on the almond page (the accent itself
+   is too light for text there); the accent on the darker tones and dark panels. */
+.g-word{color:var(--gold-deep)}
+html.tone-light .g-word{color:var(--gold)}
 h1,h2,h3{font-family:var(--f-sans);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.025em}
 h2{font-size:clamp(42px,5.6vw,88px);line-height:1}
 h2 em{font-style:normal;font-weight:300;color:inherit}

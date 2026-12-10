@@ -30,6 +30,14 @@ export function createPaperWriter(cfg: PaperConfig, art: PaperArt, width: number
 
   const font = (size: number) => `${cfg.text.weight} ${Math.round(size)}px "${cfg.text.font}", sans-serif`;
 
+  // A point's number ("1. ") in the accent, the rest in ink (client, 2026-12-10: gold accents)
+  function fillWriting(c: CanvasRenderingContext2D, text: string, x: number, y: number) {
+    const m = /^\d+\.\s/.exec(text);
+    if (!m) { c.fillStyle = cfg.text.ink; c.fillText(text, x, y); return; }
+    c.fillStyle = cfg.text.accent; c.fillText(m[0], x, y);
+    c.fillStyle = cfg.text.ink; c.fillText(text.slice(m[0].length), x + c.measureText(m[0]).width, y);
+  }
+
   function drawLine(text: string, sizeFrac: number, yFrac: number, reveal: number, ruleTo: number, ruleAlpha: number) {
     if (reveal <= 0) return;
     const size = sizeFrac * W, x = cfg.text.x * W, y = yFrac * H;
@@ -49,14 +57,14 @@ export function createPaperWriter(cfg: PaperConfig, art: PaperArt, width: number
       ctx.stroke();
       ctx.restore();
     }
-    if (reveal >= 1) { ctx.fillStyle = cfg.text.ink; ctx.fillText(text, x, y); return; }
+    if (reveal >= 1) { fillWriting(ctx, text, x, y); return; }
     // write the line on the scratch canvas, then keep only what the pen has reached (soft right edge)
     const lw = Math.ceil(tw + size), lh = Math.ceil(size * 1.6);
     if (line.width !== lw || line.height !== lh) { line.width = lw; line.height = lh; }
     lctx.clearRect(0, 0, lw, lh);
     lctx.globalCompositeOperation = 'source-over';
-    lctx.font = font(size); lctx.textBaseline = 'alphabetic'; lctx.fillStyle = cfg.text.ink;
-    lctx.fillText(text, 0, size * 1.15);
+    lctx.font = font(size); lctx.textBaseline = 'alphabetic';
+    fillWriting(lctx, text, 0, size * 1.15);
     const f = Math.max(1, cfg.text.feather * tw), edge = reveal * (tw + f);
     const g = lctx.createLinearGradient(edge - f, 0, edge, 0);
     g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');

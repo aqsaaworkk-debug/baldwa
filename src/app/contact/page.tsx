@@ -3,7 +3,9 @@ import Contact from '@/components/Contact';
 import PageShell from '@/components/PageShell';
 import PageMotion from '@/components/PageMotion';
 import { Row, Rule } from '@/components/Editorial';
-import { CONTACT_PAGE, FAQ, FAQ_LD } from '@/data/site';
+import InstagramIcon from '@/components/InstagramIcon';
+import StudioMap from '@/components/StudioMap';
+import { CONTACT, CONTACT_PAGE, FAQ, FAQ_LD } from '@/data/site';
 
 export const metadata: Metadata = {
   title: CONTACT_PAGE.title,
@@ -35,10 +37,33 @@ export default function ContactPage() {
           <p className="lx-lead">{capsServices(CONTACT_PAGE.description)}</p>
         </Row>
 
+        {/* order (client, 2026-12-10): the form, the studio's details, the map, then the FAQ */}
         <Rule />
 
         <Row id="enquiry" label="Enquiry" title="Tell us about your project">
           <Contact variant="card" />
+        </Row>
+
+        <Rule />
+
+        {/* the studio's phone, Instagram and address, in that order (client, 2026-12-10) */}
+        <Row id="studio" label="Studio" title="Call, follow or visit">
+          <dl className="lx-reach">
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd><a href={CONTACT.instagram.href} target="_blank" rel="noopener noreferrer"><InstagramIcon />{CONTACT.instagram.handle}</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd><a href={CONTACT.address.map} target="_blank" rel="noopener noreferrer">{CONTACT.address.lines.map((l) => <span key={l}>{l}</span>)}</a></dd>
+            </div>
+          </dl>
+          {/* the map, small, under the details in the same column (client, 2026-12-10) */}
+          <div className="lx-map-row"><StudioMap /></div>
         </Row>
 
         <Rule />

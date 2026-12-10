@@ -84,6 +84,8 @@
 .plan-night{color:#eef3f7}
 .plan-night .plan-app{background:transparent}
 .plan-night .plan-head .eyebrow{color:color-mix(in srgb,var(--night-mute) 60%,var(--paper))}
+.plan-head .g-word{transition:color .8s}
+.plan-night .plan-head .g-word{color:var(--gold)} /* the gold word as light on the dark section (client, 2026-12-10) */
 .panel,.plan-hint,.zoom button,.sp-open{transition:background-color .6s,color .6s}
 .plan-night .panel{background:rgba(38,54,74,.84);color:#eef3f7;box-shadow:0 24px 50px -28px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06) inset}
 .plan-night :is(.pl-title,.pl-brand span,.sp-sub,.sp-foot,.plan-hint){color:var(--night-mute)}

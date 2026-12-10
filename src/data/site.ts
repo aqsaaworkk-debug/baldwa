@@ -14,6 +14,20 @@ export const BRAND = {
   tagline: 'Thoughtful spaces, from first sketch to final handover.',
 };
 
+// Contact details (client, 2026-12-10, as supplied; the address is shown without the city, as the client wrote it, in line
+// with the place-names rule above; the map link opens the studio in Apple Maps).
+export const CONTACT = {
+  phone: '090011 11009',
+  tel: '+919001111009',
+  instagram: { href: 'https://www.instagram.com/baldwa_associates/', handle: '@baldwa_associates' },
+  address: { lines: ['2nd Floor, Shyam Plaza,', '15 Hazareshwar Colony, near District Court'], street: '2nd Floor, Shyam Plaza, 15 Hazareshwar Colony, near District Court',
+    coords: [24.60104, 73.73058] as [number, number], // from the client's map link; the Contact page map centres here
+
+    map: 'https://maps.apple.com/place?address=Hari%20Vihar%20Colony,%20Udaipur%20313001,%20RJ,%20India&coordinate=24.601040,73.730580&name=2nd%20floor,%20Shyam%20plaza,%2015%20hazareshwar%20colony,%20near%20district%20court&map=h' },
+};
+// footer credit (client, 2026-12-10)
+export const CREDIT = 'Designed by Brandskey Design Studio';
+
 // ---------- Homepage ----------
 export const HOME = {
   title: 'Architecture & Interior Design Company in Udaipur | Baldwa & Associates',
@@ -74,11 +88,10 @@ export const ABOUT = {
   },
   // About page slides (client, 2026-11-27, after "Recording 2026-11-27 165937.mp4"). Square brackets = placeholders until the
   // client gives the real figures, awards and publications (never invent them).
+  // figures from the client (2026-12-10: only the first two kept; Sq ft designed and Team members taken off)
   stats: [
-    { value: '[00]', sup: '+', label: ['Projects', 'delivered'] },
-    { value: '[00]', sup: '+', label: ['Years', 'experience'] },
-    { value: '[00]', sup: 'K+', label: ['Sq ft', 'designed'] },
-    { value: '[00]', sup: '+', label: ['Team', 'members'] },
+    { value: '150', sup: '+', label: ['Projects', 'delivered'] },
+    { value: '10', sup: '+', label: ['Years', 'experience'] },
   ],
   // Slide 5, Our Approach (client, 2026-12-02, in place of Awards: no awards to show yet; swapped with The Journey): the second half of the About text (body[1],
   // body[2]; slide 1 has body[0]) beside two site photos; the founder's name sits under the second.
@@ -295,7 +308,9 @@ export const ORG_LD = {
   name: BRAND.long,
   alternateName: BRAND.name,
   description: BRAND.summary,
-  address: { '@type': 'PostalAddress', addressLocality: BRAND.city, addressRegion: BRAND.region, addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', streetAddress: CONTACT.address.street, addressLocality: BRAND.city, addressRegion: BRAND.region, addressCountry: 'IN' },
+  telephone: CONTACT.tel,
+  sameAs: [CONTACT.instagram.href],
   areaServed: [BRAND.region, BRAND.country],
   knowsAbout: ['Architecture', 'BIM Engineering', 'Interior Designing', 'Architecture Consulting', 'Project Management Consultancy'],
 };

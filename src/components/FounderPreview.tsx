@@ -9,6 +9,9 @@ import { ABOUT, BRAND, HOME } from '@/data/site';
 /* eslint-disable @next/next/no-img-element */
 export default function FounderPreview() {
   const f = ABOUT.founder;
+  const sentences = HOME.thoughtful.founder.split(/(?<=\.)\s+/);
+  const last = sentences.length > 1 ? sentences.pop() : '';
+  const lead = sentences.join(' ');
   return (
     <section id="about" className="fp gut" aria-labelledby="fp-title">
       <h2 className="eyebrow sec-label rv" id="fp-title">Meet the founder</h2>
@@ -17,7 +20,8 @@ export default function FounderPreview() {
           <img src={f.image.src} alt={f.image.alt} width={f.image.width} height={f.image.height} loading="lazy" decoding="async" />
         </figure>
         <div className="fp-copy rv">
-          <p className="fp-quote">{HOME.thoughtful.founder}</p>
+          {/* the statement's last sentence in gold (client, 2026-12-10: gold accents) */}
+          <p className="fp-quote">{lead}{last && <> <span className="g-word">{last}</span></>}</p>
           <p className="fp-text">{HOME.thoughtful.text}</p>
           <p className="fp-name"><strong>{f.name}</strong><span>{f.role}, {BRAND.name}</span></p>
           <Link href={ABOUT.path} className="btn-pop">More about us <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" /></svg></Link>
