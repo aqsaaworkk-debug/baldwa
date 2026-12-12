@@ -5,20 +5,16 @@
 html.tone-run .foot{background:transparent}
 /* full width: the mark sits on the left edge, the links on the right edge */
 .foot .foot-in{width:100%;max-width:none;padding-inline:clamp(16px,5vw,96px)}
-.foot-main{position:relative;display:flex;justify-content:space-between;align-items:center;gap:32px;min-height:clamp(380px,34vw,500px)}
-.foot-left{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.foot-main{position:relative;display:flex;justify-content:space-between;align-items:center;gap:32px}
+/* homepage (full screen, client 2026-12-12: no sun film): the mark and links centred in the screen, the base row at its foot */
+.foot:not(.foot--quiet) .foot-in{flex:1;display:flex;flex-direction:column}
+.foot:not(.foot--quiet) .foot-main{flex:1}
+.foot-left{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
 .foot .brand svg{height:76px}
 .foot-line{margin:0;max-width:22ch;font-size:clamp(22px,2vw,30px);line-height:1.2;font-weight:400;letter-spacing:-.02em;color:#fff;text-wrap:balance}
 
-/* Sun film, in depth: large, centred behind the text, faded. Its black backdrop is screen-blended into the navy and
-   its edges are faded so no frame shows. */
-/* centred with margins (percentages of the width), not a transform or z-index: either would isolate the screen blend */
-.foot-film{--fw:min(720px,56%);position:absolute;left:50%;top:50%;width:var(--fw);aspect-ratio:16/10;margin:calc(var(--fw) * -.3125) 0 0 calc(var(--fw) / -2);pointer-events:none}
-.foot-film video{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;opacity:.5;
-  -webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent 100%);mask-image:radial-gradient(closest-side,#000 45%,transparent 100%)}
-
 /* Sections: plain text links, right-aligned */
-.foot-nav{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.foot-nav{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .foot-nav a{font:500 clamp(16px,1.3vw,19px)/1.2 var(--f-sans);letter-spacing:-.01em;text-decoration:none;color:#eef3f7;padding:6px 0;transition:color .3s}
 .foot-nav a:hover{color:var(--gold)} /* gold accent on hover (client, 2026-12-10) */
 .foot-nav .foot-cta{margin-top:10px;padding:12px 20px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
@@ -57,9 +53,8 @@ html.tone-run .foot{background:transparent}
 .foot--quiet .foot-base{margin-top:clamp(40px,5vw,72px);padding-top:24px;border-top:1px solid var(--night-line);align-items:start;justify-content:space-between;gap:12px 32px;color:var(--surface);font-size:12px;line-height:1.6}
 
 @media (max-width:900px){
-  .foot-main{flex-direction:column;justify-content:center;text-align:center;gap:28px;min-height:520px}
+  .foot-main{flex-direction:column;justify-content:center;text-align:center;gap:28px}
   .foot-left{align-items:center}
-  .foot-film{--fw:115%}
   .foot-nav{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 22px}
   .foot-base{justify-content:center}
   .foot:not(.foot--quiet) .foot-base{text-align:center}

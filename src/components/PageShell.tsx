@@ -15,7 +15,7 @@ export default function PageShell({ children, showCta = true }: {
     <>
       <Header inline />
       <main className="pg">{children}</main>
-      <Footer showFilm={false} showCta={showCta} />
+      <Footer home={false} showCta={showCta} />
     </>
   );
 }
