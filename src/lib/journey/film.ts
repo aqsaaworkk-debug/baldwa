@@ -25,10 +25,13 @@ import { clamp, lerp, range } from './stages';
 // ("Drone_shot_of_hotel_construction_c60e3202_1080p", 1080 x 1920, 24 fps, 7.9 s) with the generator's diamond mark (bottom
 // right) blurred out, re-encoded for scrubbing (keyframe every 8 frames, no audio, faststart). Chosen once before anything
 // downloads (mobileQuery), so a phone fetches only that file; the desktop film is the fallback if it fails. Same scroll
-// length and cloud timing; the paper scene after it (HeroZoom) is the desktop one, unchanged.
+// length and cloud timing; the paper scene after it (HeroZoom) is the desktop one, unchanged. "NISHIT" on the back of the hard
+// hat, like the desktop film (client, 2026-12-12): hero-mobile-3.mp4, made by scripts/hero-mobile-nishit/, encoded at a
+// higher quality the same day (client: "too degraded" on phones; 15.8 MB). New names, so phones that kept an older file for
+// a day get this one.
 export const HERO_FILM = {
   src: '/videos/hero.mp4', poster: '/images/hero-poster.jpg', screens: 5.5, // 8 until 2026-12-09 (client: "reduce scroll time")
-  srcMobile: '/videos/hero-mobile.mp4', mobileQuery: '(max-width: 900px) and (orientation: portrait)',
+  srcMobile: '/videos/hero-mobile-3.mp4', mobileQuery: '(max-width: 900px) and (orientation: portrait)',
 } as { src: string; poster: string; screens: number; srcMobile?: string; mobileQuery?: string } | null;
 
 // Cloud opening of the hero film (client, 2026-11-23: "cloud dispersal on scroll like before", i.e. like the earlier film,

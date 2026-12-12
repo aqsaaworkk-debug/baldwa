@@ -178,11 +178,10 @@
   html .foot--quiet .foot-nav .foot-cta::after{font-size:15px}
   html .foot--quiet .foot-base{margin-top:28px;padding-top:16px;font-size:11px}
 
-  /* 4. homepage footer: the mark on the left with the line beside it at the top, the sun film clear in the middle, the
-     links lower down */
-  html .foot:not(.foot--quiet) .foot-main{flex-direction:column;align-items:stretch;justify-content:space-between;gap:0;
-    min-height:calc(100svh - 150px);text-align:left}
-  html .foot:not(.foot--quiet) .foot-left{flex-direction:row;align-items:center;gap:14px}
+  /* 4. homepage footer (client, 2026-12-12: the sun film taken out): the mark with the line beside it, then the links, centred
+     together in the screen, the base row at its foot */
+  html .foot:not(.foot--quiet) .foot-main{flex-direction:column;align-items:stretch;justify-content:center;gap:40px;text-align:left}
+  html .foot:not(.foot--quiet) .foot-left{flex-direction:row;align-items:center;justify-content:center;gap:14px}
   html .foot:not(.foot--quiet) .brand svg{height:52px}
   html .foot:not(.foot--quiet) .foot-line{max-width:none;font-size:16px;line-height:1.3;text-wrap:balance}
   html .foot:not(.foot--quiet) .foot-nav{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:2px;justify-content:center} /* one link a line: the three service group names are long (2026-12-09) */
