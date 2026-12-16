@@ -60,3 +60,30 @@ html.tone-run .foot{background:transparent}
   .foot:not(.foot--quiet) .foot-base{text-align:center}
   .foot:not(.foot--quiet) .foot-reach{justify-content:center}
 }
+
+/* The logo in depth in the homepage footer's middle (client, 2026-12-16, like the faded sun film that sat there before;
+   FooterMark.tsx, GSAP owns its motion). Drawn in light: soft almond tones, a faint warm core, a low glowing sun with a halo.
+   Wide screens only, centred in the screen between the mark and tagline on the left and the links on the right; its width
+   leaves --fm-side (the page padding plus the wider of the two columns, ~340-410 px, and a gap) clear on each side.
+   Narrower screens and phones: not shown for now. */
+.foot-mark{display:none}
+@media (min-width:1200px){
+  .foot:not(.foot--quiet) .foot-main{--fm-side:calc(clamp(16px,5vw,96px) + 400px)}
+  /* the small logo above the tagline is taken out where the animated one shows (client, 2026-12-16) */
+  .foot:not(.foot--quiet) .foot-left .brand{display:none}
+  .foot:not(.foot--quiet) .foot-mark{display:block;position:absolute;left:50%;top:50%;translate:-50% -50%;pointer-events:none;
+    width:min(320px,calc(40vh * 862 / 980),calc(100vw - 2 * var(--fm-side)));aspect-ratio:862/980}
+}
+/* the halo: a warm glow round the sun in a wider, cooler haze, both fading out with no edge */
+.fm-glow{position:absolute;left:50%;top:66%;width:200%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(244,178,81,.15),rgba(244,178,81,.11) 12%,rgba(244,178,81,.065) 26%,rgba(244,178,81,.032) 42%,
+    rgba(244,178,81,.012) 60%,rgba(244,178,81,.003) 80%,rgba(244,178,81,0))}
+.fm-cam{position:absolute;inset:0;perspective:1600px} /* P in FooterMark.tsx */
+.fm-turn,.fm-rig{position:absolute;inset:0;transform-style:preserve-3d}
+.fm-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fm-dust{position:absolute;border-radius:50%;background:var(--paper);opacity:var(--o);box-shadow:0 0 6px rgba(242,237,231,.5)}
+.fm-piece{fill:url(#fm-tone)}
+.fm-ray{fill:rgba(244,178,81,.38)}
+.fm-sun-disc{opacity:.82}
+.fm-bar{fill:rgba(242,237,231,.18)}
+.fm-word{fill:rgba(242,237,231,.34)}

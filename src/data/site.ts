@@ -19,6 +19,9 @@ export const BRAND = {
 export const CONTACT = {
   phone: '090011 11009',
   tel: '+919001111009',
+  // chat number and e-mail (client, 2026-12-16, as supplied: "In chatbot contact no. 9875873737"); the chat opens WhatsApp
+  chat: { label: '98758 73737', href: 'https://wa.me/919875873737' },
+  email: 'info@baldwa.co.in',
   instagram: { href: 'https://www.instagram.com/baldwa_associates/', handle: '@baldwa_associates' },
   address: { lines: ['2nd Floor, Shyam Plaza,', '15 Hazareshwar Colony, near District Court'], street: '2nd Floor, Shyam Plaza, 15 Hazareshwar Colony, near District Court',
     coords: [24.60104, 73.73058] as [number, number], // from the client's map link; the Contact page map centres here
@@ -311,6 +314,7 @@ export const ORG_LD = {
   description: BRAND.summary,
   address: { '@type': 'PostalAddress', streetAddress: CONTACT.address.street, addressLocality: BRAND.city, addressRegion: BRAND.region, addressCountry: 'IN' },
   telephone: CONTACT.tel,
+  email: CONTACT.email,
   sameAs: [CONTACT.instagram.href],
   areaServed: [BRAND.region, BRAND.country],
   knowsAbout: ['Architecture', 'BIM Engineering', 'Interior Designing', 'Architecture Consulting', 'Project Management Consultancy'],

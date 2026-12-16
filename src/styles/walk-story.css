@@ -83,3 +83,6 @@
 
 /* reduced motion, or card 1's drawing couldn't load: the pictures, still */
 .ws--still .ws-intro,.ws-card.is-still .ws-intro{display:none}
+
+/* a very little gap before the Interactive layout (client, 2026-12-16): pulled up by the stage's empty foot (WalkStory.tsx) */
+.ws + .plan{margin-top:calc(-1 * var(--ws-pull,0px))}

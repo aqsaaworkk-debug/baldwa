@@ -241,6 +241,27 @@ export default function WalkStory() {
     };
   }, { scope: root });
 
+  // A very little gap before the Interactive layout (client, 2026-12-16): the board is centred in a one-screen stage, which
+  // left 80-100 px of empty page under "View all projects" before the next section. The section after it is pulled up by
+  // that space less TAIL (--ws-pull on the parent, .ws + .plan in walk-story.css), measured before every refresh so the triggers below
+  // see the new layout.
+  useEffect(() => {
+    const sec = root.current;
+    const next = sec?.nextElementSibling as HTMLElement | null;
+    if (!sec || !next?.matches('.plan')) return;
+    const TAIL = 24; // px left between the link and the next section
+    const measure = () => {
+      const stage = sec.querySelector<HTMLElement>('.ws-stage'), foot = sec.querySelector<HTMLElement>('.ws-foot');
+      if (!stage || !foot) return;
+      const used = foot.getBoundingClientRect().bottom - stage.getBoundingClientRect().top;
+      sec.parentElement?.style.setProperty('--ws-pull', `${Math.max(0, Math.round(stage.offsetHeight - used - TAIL))}px`);
+    };
+    measure();
+    ScrollTrigger.addEventListener('refreshInit', measure);
+    ScrollTrigger.refresh();
+    return () => { ScrollTrigger.removeEventListener('refreshInit', measure); sec.parentElement?.style.removeProperty('--ws-pull'); };
+  }, []);
+
   // Coming in from the right (client, 2026-12-15): after the services notebook on the hero's paper, the label, the board and
   // its link slide in from the right while the section rises, scrubbed by the scroll (the label a little ahead of the board).
   // The stage clips them (overflow hidden), so nothing widens the page.

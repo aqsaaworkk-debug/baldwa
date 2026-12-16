@@ -74,7 +74,7 @@ html.tone-light .ph-lede{color:rgba(242,237,231,.88)}
 /* The notebook on the hero's sheet (Philosophy variant="paper", client 2026-12-15, after an image): right after the hero, on
    the paper the pencil lies on (it rises over TableDrop's stage, table-drop.css). Its heading is written on the sheet in
    TableDrop.tsx (here only for screen readers, .ph-sr); pages a light beige so they read on the almond paper. */
-.philo--paper{padding-block:clamp(16px,3vh,36px) clamp(110px,16vh,180px)} /* the foot: a gap before Featured projects (client, 2026-12-16; was 40-72px) */
+.philo--paper{padding-block:clamp(16px,3vh,36px) calc(clamp(110px,16vh,180px) - 3vh)} /* the foot: a gap before Featured projects (client, 2026-12-16; was 40-72px); less 3vh since the pages sit 3vh lower (GAP in TableDrop.tsx), so the sections after it stay put */
 .philo--paper .ph-top{text-align:left}
 .philo--paper .philo-in{display:flow-root} /* keeps the pages' top margin inside, so they don't jump 76px when pinned */
 .ph-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}

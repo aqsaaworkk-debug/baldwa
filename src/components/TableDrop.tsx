@@ -29,7 +29,7 @@ const STILLS = {
     // with it, and "Professional Services" right under its tip (380, 718 in the frame), across the paper. Sizes (client,
     // 2026-12-16): "Our" larger (was 52), "Professional Services" smaller (was 110, stretched to 1036); then both smaller and a
     // little higher, kept clear of the pencil's tip (same day; were 70 at 692 and 82 at 800)
-    words: { x: 269, our: { y: 682, size: 60 }, lines: [{ text: 'Professional Services', y: 790 }], size: 70, width: 659 } },
+    words: { x: 269, our: { y: 712, size: 60 }, lines: [{ text: 'Professional Services', y: 790 }], size: 70, width: 659 } },
   // phones: the sheet ends inside the frame, so a second still (page) with the paper carried on over the table below it
   // cross-fades in as the camera moves in: the sheet's edge dissolves and the paper goes on
   mobile: { src: '/images/page/into-page-mobile.webp', page: '/images/page/into-page-mobile-page.webp', w: 1320, h: 4920, frameX: 120, frameW: 1080, frameH: 1920,
@@ -38,7 +38,8 @@ const STILLS = {
     words: { x: 180, our: { y: 1640, size: 84 }, lines: [{ text: 'Professional', y: 1808 }, { text: 'Services', y: 1936 }], size: 98, width: 0 } },
 } as const;
 const FADE = .05; // screens: crossfade from the film's last frame (hides the film's scrub lag)
-const GAP = .06; // screens: between the heading's last line and the notebook pages under it (client, 2026-12-16: was .04)
+const GAP = .09; // screens: between the heading's last line and the notebook pages under it (client, 2026-12-16: was .04, then .06;
+// the notebook's foot padding, philosophy.css, is .03 screens less to match, so the sections after it don't move)
 
 const smooth = (t: number) => { const x = Math.min(1, Math.max(0, t)); return x * x * (3 - 2 * x); };
 
@@ -87,7 +88,19 @@ export default function TableDrop() {
         const last = S.words.lines[S.words.lines.length - 1];
         const headFoot = (last.y + S.words.size * .25 - S.sheet.y) * k;
         const cards = philo.querySelector<HTMLElement>('.ph-cards');
-        const into = cards ? cards.getBoundingClientRect().top - philo.getBoundingClientRect().top : 0;
+        // the pages' place in the notebook section, as laid out without its pin: this runs at the start of every refresh,
+        // before GSAP reverts the pins, and once the notebook's pin is over GSAP holds the pinned block a screen lower inside
+        // its pin-spacer. Measuring the pages against the block, and the block's place by the spacer (which stays in the
+        // flow), keeps it right; measured directly, a refresh while scrolled past the notebook (a resize, an image loading)
+        // pulled the notebook and everything after it up by that screen, so this stage covered the Interactive layout.
+        let into = 0;
+        if (cards) {
+          const block = philo.querySelector<HTMLElement>('.philo-in');
+          const spacer = block?.parentElement?.classList.contains('pin-spacer') ? block.parentElement : block;
+          into = block && spacer
+            ? cards.getBoundingClientRect().top - block.getBoundingClientRect().top + spacer.getBoundingClientRect().top - philo.getBoundingClientRect().top
+            : cards.getBoundingClientRect().top - philo.getBoundingClientRect().top;
+        }
         if (open && cards) {
           const ourTop = (S.words.our.y - S.words.our.size * .8 - S.sheet.y) * k;
           const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head')) || 72;

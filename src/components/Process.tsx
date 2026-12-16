@@ -73,6 +73,9 @@ export default function Process() {
       const tilt = (vertical ? 16 : 34) * DEG;
       const sin = Math.sin(tilt), cos = Math.cos(tilt);
       const state = { p: reduce ? 1 : 0 };
+      // the furthest the route has been drawn: scrolling back up leaves it as it is, no reverse (client, 2026-12-16); it
+      // starts again from the beginning only once the section is wholly below the screen
+      let shown = state.p;
 
       // Geometry from the last build: screen-space samples of the route, their plane-space arc lengths, marker thresholds.
       let S: Pt[] = [];
@@ -190,9 +193,10 @@ export default function Process() {
         apply();
       };
 
-      // Everything is a pure function of progress, so scrolling back up reverses it exactly.
+      // Everything is a function of the furthest progress reached, so scrolling back up leaves it as it is.
       const apply = () => {
-        const p = state.p, N = S.length - 1;
+        shown = Math.max(shown, state.p);
+        const p = shown, N = S.length - 1;
         if (N < 1) return;
         const f = p * N, i = Math.min(N - 1, Math.floor(f)), fr = f - i;
         const lenNow = PL[i] + (PL[i + 1] - PL[i]) * fr;
@@ -236,6 +240,8 @@ export default function Process() {
         });
         tl.to(state, { p: 1, duration: 1, ease: 'none', onUpdate: apply });
         if (pinned) tl.to({}, { duration: 0.12 }); // hold the finished route briefly before the section scrolls on
+        // once the section is wholly below the screen again, the route is cleared so it draws afresh next time
+        ScrollTrigger.create({ trigger: sec, start: 'top bottom', onLeaveBack: () => { shown = 0; state.p = 0; apply(); } });
       }
       // pr-live / pr-ready change the section's height after the triggers below it were measured: re-measure them.
       relayout();

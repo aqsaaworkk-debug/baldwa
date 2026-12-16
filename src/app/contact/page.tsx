@@ -46,12 +46,21 @@ export default function ContactPage() {
 
         <Rule />
 
-        {/* the studio's phone, Instagram and address, in that order (client, 2026-12-10) */}
+        {/* the studio's phone, chat, e-mail, Instagram and address, in that order (client, 2026-12-10; chat and e-mail 2026-12-16) */}
         <Row id="studio" label="Studio" title="Call, follow or visit">
           <dl className="lx-reach">
             <div>
               <dt>Phone</dt>
               <dd><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></dd>
+            </div>
+            {/* chat number and e-mail (client, 2026-12-16) */}
+            <div>
+              <dt>Chat</dt>
+              <dd><a href={CONTACT.chat.href} target="_blank" rel="noopener noreferrer">{CONTACT.chat.label}</a></dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd>
             </div>
             <div>
               <dt>Instagram</dt>

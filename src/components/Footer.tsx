@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import Logo from './Logo';
+import FooterMark from './FooterMark';
 import NavLink from './NavLink';
 import InstagramIcon from './InstagramIcon';
 import { BRAND, CONTACT, CONTACT_PAGE, CREDIT, CREDIT_URL, HOME_FOOTER_LINKS, PAGE_LINKS } from '@/data/site';
@@ -19,6 +20,8 @@ export default function Footer({ home = true, showCta = true }: { home?: boolean
             <NavLink to="home" className="brand" label={`${BRAND.name}, home`}><Logo id="mf" /></NavLink>
             <p className="foot-line">{BRAND.tagline}</p>
           </div>
+          {/* homepage, wide screens: the logo drawn as a blueprint in the middle (client, 2026-12-16; FooterMark.tsx) */}
+          {home && <FooterMark />}
           <nav className="foot-nav" aria-label="Footer">
             {links.map((l) => <Link key={`${l.href} ${l.label}`} href={l.href}>{l.label}</Link>)}
             {/* homepage: its own contact section; inner pages: the Contact page (client, 2026-12-10) */}
