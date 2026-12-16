@@ -1,0 +1,24 @@
+/* ---------- Into the page: after the hero film, the camera moves in on the sheet, then down it as it turns into the page (TableDrop.tsx) ----------
+   One sticky stage (one screen, z 2) holds the still (the film's last frame with the sheet continued below it, fading into
+   the almond page colour), moved by script. The section starts two screens early, under the end of the hero film (Journey
+   holds its last frame for one extra screen), and is invisible until the film has finished. The sheet fills the screen at
+   --td-sheet screens; the stage stays pinned for --td-screens of scroll, then scrolls up with the page like ordinary content
+   (client, 2026-12-16); TableDrop.tsx makes it as tall as the paper below the view, ending on the plain page colour, and sets
+   the section's height to match (these heights are only the fallback before it does). Without JS or with reduced motion there is nothing here: the projects follow the hero. */
+.td{display:none;position:relative;pointer-events:none;--td-screens:.55;--td-sheet:.4;--td-open:.95} /* --td-open: wide screens, the sheet and the notebook hold while the pages open */
+html.js .journey--live + .td:not(.td-still){display:block;margin-top:-200vh;margin-top:-200svh;
+  height:calc((var(--td-screens) + 1)*100vh);height:calc((var(--td-screens) + 1)*100svh)}
+.td-stage{position:sticky;top:0;z-index:2;height:100vh;height:100svh;overflow:hidden;visibility:hidden;background:var(--page-bg)} /* GSAP fades it in at the handoff */
+.td-cam{position:absolute;left:0;top:0;will-change:transform}
+.td-img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+/* The services notebook on the paper (Philosophy variant="paper") comes up over the stage (z 3 above it; its background is
+   clear), so its pages rise onto the sheet under the heading written there (client, 2026-12-15, after an image: the heading under
+   the pencil), then Featured projects comes in from the right after it (WalkStory.tsx). Its overlap (--td-philo-mt, set by
+   TableDrop.tsx) puts the pages just under the written heading once the stage scrolls, so they move up together (client,
+   2026-12-16: no blank paper between, and the heading no longer leaves the pages behind). */
+html.js .journey--live + .td:not(.td-still) + .philo--paper{z-index:3;margin-top:var(--td-philo-mt,-100vh)}
+/* Featured projects after it comes over the stage's foot too (the stage runs on under the notebook; it hid the board's top row) */
+html.js .journey--live + .td:not(.td-still) + .philo--paper + .ws{z-index:3}
+.td-page{opacity:0}
+/* "Our Professional Services" on the sheet, in the site's font and navy, moved with the paper (TableDrop.tsx) */
+.td-words{position:absolute;left:0;top:0;z-index:1;overflow:visible;opacity:0;fill:var(--ink);font-family:var(--f-sans);font-weight:500;letter-spacing:-.02em}

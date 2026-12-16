@@ -1,5 +1,5 @@
 'use client';
-// Featured projects (client, 2026-12-05; after the paper story, slid in from the right by PaperStory.tsx): a grid of six
+// Featured projects (client, 2026-12-05; after the hero, coming up on the page the sheet turns into in TableDrop.tsx): a grid of six
 // 16:9 cards (src/data/featuredCards.ts). Card 1, the Three-storey Residence, draws the house from scratch in a loop: its
 // floor plan in pen on a sheet in soft window light, the sheet tilting back like a drawing on a desk, the house sketched
 // standing on it from the ground up, the colour house, the photo with its sky and garden, which grows to fill the card;
@@ -197,8 +197,8 @@ export default function WalkStory() {
     const stripsOn = () => { if (strips.length && turn.paused()) turn.restart(true); };
 
     // everything (films, strips, drawings) starts together, at once, as soon as half the board is on screen (client,
-    // 2026-12-07: "when the half is visible ... all start, no time delay"; the paper story slides the board in from the
-    // right with the scroll, and an IntersectionObserver sees that transform), and pauses when less than half is.
+    // 2026-12-07: "when the half is visible ... all start, no time delay"; it scrolls up
+    // after TableDrop.tsx), and pauses when less than half is.
     // Stacked layout: the board can be taller than the screen, so there it runs while the section is on screen.
     let on = false;
     const go = () => {
@@ -239,6 +239,18 @@ export default function WalkStory() {
     return () => {
       window.clearInterval(keepAlive); st?.kill(); io?.disconnect(); drawn.forEach((d) => d.tl.kill()); turn.kill(); films.forEach((v) => v.pause()); onIntro.current = null;
     };
+  }, { scope: root });
+
+  // Coming in from the right (client, 2026-12-15): after the services notebook on the hero's paper, the label, the board and
+  // its link slide in from the right while the section rises, scrubbed by the scroll (the label a little ahead of the board).
+  // The stage clips them (overflow hidden), so nothing widens the page.
+  useGSAP(() => {
+    const sec = root.current;
+    if (!sec || prefersReducedMotion() || !sec.previousElementSibling?.matches('.philo--paper')) return;
+    const q = gsap.utils.selector(sec);
+    const st = { trigger: sec, start: 'top bottom', end: 'top 15%', scrub: .4, invalidateOnRefresh: true };
+    gsap.fromTo(q('.ws-label'), { x: () => window.innerWidth }, { x: 0, ease: 'power2.out', scrollTrigger: { ...st, end: 'top 35%' } });
+    gsap.fromTo(q('.ws-board, .ws-foot'), { x: () => window.innerWidth }, { x: 0, ease: 'power2.out', scrollTrigger: st });
   }, { scope: root });
 
   return (

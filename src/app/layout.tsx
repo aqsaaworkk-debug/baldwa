@@ -21,7 +21,7 @@ import '@/styles/header.css';
 import '@/styles/menu.css';
 import '@/styles/journey.css';
 import 'lenis/dist/lenis.css';
-import '@/styles/paper-story.css';
+import '@/styles/table-drop.css';
 import '@/styles/hero-zoom.css'; // also holds the site-wide film grain (.grain)
 import '@/styles/villa-plan.css';
 import '@/styles/process.css';

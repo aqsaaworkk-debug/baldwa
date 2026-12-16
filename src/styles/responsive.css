@@ -221,3 +221,10 @@
   html .lx-map-row{margin-top:24px}
   html .lx-map{height:250px}
 }
+
+/* Into the page (TableDrop.tsx), phones in portrait (the phone still; the same query as Journey's mobile film): the pencil is
+   near the top as soon as the sheet fills the screen, so the services notebook on the paper comes up sooner than on desktop
+   (table-drop.css) */
+@media (max-width:900px) and (orientation:portrait){
+  html.js .journey--live + .td:not(.td-still) + .philo--paper{margin-top:var(--td-philo-mt,-130vh)} /* TableDrop.tsx sets it */
+}

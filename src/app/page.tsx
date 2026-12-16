@@ -1,7 +1,7 @@
 import Intro from '@/components/Intro';
 import Header from '@/components/Header';
 import Journey from '@/components/Journey';
-import PaperStory from '@/components/PaperStory';
+import TableDrop from '@/components/TableDrop';
 import WalkStory from '@/components/WalkStory';
 import VillaPlan from '@/components/VillaPlan';
 import Process from '@/components/Process';
@@ -32,7 +32,8 @@ export default function Home() {
       <Header />
       <main>
         <Journey />
-        <PaperStory />
+        <TableDrop />
+        <Philosophy variant="paper" />
         <WalkStory />
         <VillaPlan />
         <Process />

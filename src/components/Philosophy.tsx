@@ -16,12 +16,19 @@ const WORDS = HEADLINE.split(/\s+/).map((w) => ({ text: w.replace(/\*/g, ''), go
 const SIDES = ['side-l', 'mid', 'side-r'];
 const PAGES = SERVICE_GROUPS.map((g, i) => ({ side: SIDES[i], no: String(i + 1).padStart(2, '0'), title: g.title, text: g.text, links: groupLinks(g) }));
 
-export default function Philosophy() {
+// variant 'paper' (client, 2026-12-15, after an image: the heading "Our / Professional Services" on the sheet under the hero's
+// pencil): the same notebook and its opening, right after the hero, on the sheet the hero's pencil lies on (TableDrop.tsx),
+// pages in the sheet's colour. Its heading is written on the sheet itself, placed round the pencil as in the image
+// (TableDrop.tsx); here it is kept for screen readers. Existing colours and font only (client's choice, same day). The section at the foot of the homepage
+// (id "services", PageTone's anchor) is unchanged.
+export default function Philosophy({ variant }: { variant?: 'paper' }) {
   const root = useRef<HTMLElement>(null);
+  const paper = variant === 'paper';
 
   useGSAP(() => {
     const sec = root.current!;
     const words = Array.from(sec.querySelectorAll<HTMLElement>('.ph-title .w'));
+    if (!words.length) return; // the paper heading has no word-by-word lighting
 
     if (prefersReducedMotion()) {
       words.forEach((w) => w.classList.add('lit'));
@@ -57,10 +64,19 @@ export default function Philosophy() {
       // Wide screens: the heading and notebook pin in the middle of the screen while the pages open and the last text fills in, then
       // holds for one more scroll before the page moves on. Narrow screens (pages stacked) play it in place, unpinned.
       const block = root.current!.querySelector<HTMLElement>('.philo-in')!; // heading + notebook, pinned together
+      // On the hero's paper (client, 2026-12-16: the heading went up while the pinned pages stayed) the pin starts the moment
+      // the pages reach their place under the heading written on the sheet, and lasts --td-open screens, while TableDrop holds
+      // the sheet for the same scroll (TableDrop.tsx sizes both), so the heading and the pages stay together.
+      const td = paper ? root.current!.previousElementSibling as HTMLElement | null : null;
+      const onSheet = () => !!td && td.matches('.td') && getComputedStyle(td).display !== 'none';
+      const tdVar = (n: string, d: number) => (td && parseFloat(getComputedStyle(td).getPropertyValue(n))) || d;
+      const pinned = wide;
       const tl = gsap.timeline({
         defaults: { ease: 'power1.inOut' },
-        scrollTrigger: wide
-          ? { trigger: block, start: 'center 52%', end: () => `+=${Math.round(window.innerHeight * 0.95)}`, scrub: 0.5, pin: block, anticipatePin: 1, invalidateOnRefresh: true }
+        scrollTrigger: pinned
+          ? { trigger: block, scrub: 0.5, pin: block, anticipatePin: 1, invalidateOnRefresh: true,
+              start: () => (onSheet() ? Math.round(td!.getBoundingClientRect().top + window.scrollY + tdVar('--td-screens', .55) * window.innerHeight + tdVar('--td-lift', 0)) : 'center 52%'),
+              end: () => `+=${Math.round(window.innerHeight * (onSheet() ? tdVar('--td-open', .95) : 0.95))}` }
           : { trigger: box, start: 'top 80%', end: 'center 45%', scrub: 0.5 },
       });
       tl.to(q('.side-l'), { [prop]: 0, duration: 1 }, 0)
@@ -69,14 +85,21 @@ export default function Philosophy() {
         .to(q('.side-r'), { [prop]: 0, duration: 1 }, 1)
         .set(q('.side-r .ph-card-in > *'), { autoAlpha: 1 }, 1.5)
         .fromTo(q('.mid .ph-card-in > *'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.14, ease: 'power2.out' }, 2)
-        .to({}, { duration: wide ? 0.9 : 0 }); // the extra scroll: all three pages read, the notebook holds
+        .to({}, { duration: pinned ? 0.9 : 0 }); // the extra scroll: all three pages read, the notebook holds
     });
   }, { scope: root });
 
   return (
-    <section id="services" className="philo gut" ref={root} aria-labelledby="services-title">
+    <section id={paper ? 'services-intro' : 'services'} className={`philo gut${paper ? ' philo--paper' : ''}`} ref={root}
+      aria-labelledby={paper ? 'services-intro-title' : 'services-title'}>
       <div className="wrap philo-in">
-        {/* Eyebrow in the middle; the headline and lede run almost the full width below it */}
+        {paper ? (
+          <div className="ph-top">
+            {/* the heading is written on the hero's sheet above (TableDrop.tsx); here it is for screen readers */}
+            <h2 className="ph-sr" id="services-intro-title">Our Professional Services</h2>
+          </div>
+        ) : (
+        /* Eyebrow in the middle; the headline and lede run almost the full width below it */
         <div className="ph-top">
           <p className="eyebrow rv">Services</p>
           <h2 className="ph-title" id="services-title">
@@ -84,6 +107,7 @@ export default function Philosophy() {
           </h2>
           <p className="ph-lede rv">{HOME.thoughtful.support}</p>
         </div>
+        )}
 
         <div className="ph-cards">
           {PAGES.map((p) => (
