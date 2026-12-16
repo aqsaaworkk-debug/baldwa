@@ -65,7 +65,7 @@ html.tone-run .foot{background:transparent}
    FooterMark.tsx, GSAP owns its motion). Drawn in light: soft almond tones, a faint warm core, a low glowing sun with a halo.
    Wide screens only, centred in the screen between the mark and tagline on the left and the links on the right; its width
    leaves --fm-side (the page padding plus the wider of the two columns, ~340-410 px, and a gap) clear on each side.
-   Narrower screens and phones: not shown for now. */
+   Phones: above the line instead (responsive.css, the homepage footer block); 761-1199 px: not shown. */
 .foot-mark{display:none}
 @media (min-width:1200px){
   .foot:not(.foot--quiet) .foot-main{--fm-side:calc(clamp(16px,5vw,96px) + 400px)}

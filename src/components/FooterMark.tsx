@@ -123,8 +123,10 @@ export default function FooterMark() {
     foot.addEventListener('pointermove', onMove as EventListener);
     foot.addEventListener('pointerleave', onLeave);
 
+    // phones (client, 2026-12-16): the mark sits at the top of the footer, so it plays when it is well in view itself
+    const phone = window.matchMedia('(max-width: 760px)').matches;
     const st = ScrollTrigger.create({
-      trigger: foot, start: 'top 45%',
+      ...(phone ? { trigger: el, start: 'top 75%' } : { trigger: foot, start: 'top 45%' }),
       onEnter: () => tl.restart(),
       onLeaveBack: () => { tl.pause(0); ambient.forEach((a) => a.pause(0)); band.x = VB.x - SHEEN_W * 2; drawSheen(); },
     });

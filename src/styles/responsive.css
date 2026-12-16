@@ -188,6 +188,13 @@
   html .foot:not(.foot--quiet) .foot-nav a{font-size:14px;padding:4px 0}
   html .foot:not(.foot--quiet) .foot-nav .foot-cta{margin-top:12px;padding:10px 18px;font-size:12px}
   html .foot:not(.foot--quiet) .foot-base{margin-top:22px;font-size:11px}
+  /* the logo animation on phones too (client, 2026-12-16; FooterMark.tsx): at the top, centred, in place of the small logo,
+     with the line centred under it, then the links */
+  html .foot:not(.foot--quiet) .foot-mark{display:block;position:relative;order:-1;align-self:center;pointer-events:none;
+    width:min(190px,48vw,calc(27svh * 862 / 980));aspect-ratio:862/980;margin-bottom:-12px}
+  html .foot:not(.foot--quiet) .foot-main{gap:28px}
+  html .foot:not(.foot--quiet) .foot-left .brand{display:none}
+  html .foot:not(.foot--quiet) .foot-line{max-width:26ch;margin-inline:auto;text-align:center;font-size:17px}
 }
 
 /* About on phones (client, 2026-12-09: "content goes into the line below about us ... the illusion its going under the
@@ -210,12 +217,9 @@
   html .ab2:not(.ab2--live) .ab2-slide:nth-child(4) .ab2-title{--p:1}
 }
 
-/* Phones: the parts added on 2026-12-10 (client: "optimise the new added changes for mobile"). Footer base row: the services line on
-   its own line under the copyright (no "·"), so it doesn't break mid-phrase. Contact page studio details: label above its value,
+/* Phones: the parts added on 2026-12-10 (client: "optimise the new added changes for mobile"). Contact page studio details: label above its value,
    tighter rows, so the address reads in two lines; the map a little taller. Desktop untouched. */
 @media (max-width:760px){
-  html .foot-sep{display:none}
-  html .foot-svc{display:block}
   html .lx-reach > div{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}
   html .lx-reach dd{font-size:17px;line-height:1.5}
   html .lx-map-row{margin-top:24px}
@@ -228,3 +232,20 @@
 @media (max-width:900px) and (orientation:portrait){
   html.js .journey--live + .td:not(.td-still) + .philo--paper{margin-top:var(--td-philo-mt,-130vh)} /* TableDrop.tsx sets it */
 }
+
+/* Phones, the services notebook and Featured projects (client, 2026-12-16, iPhone screenshots; desktop unchanged):
+   - smaller pages: narrower, less padding, smaller type (the text is the same)
+   - a short gap from the pages to Featured projects: less space under the notebook, and Featured projects as tall as its
+     content (it was a full screen with the cards centred, ~340 px of empty page above its label) */
+@media (max-width:760px){
+  html .ph-cards{max-width:330px}
+  html .ph-card-in{padding:18px 20px;border-radius:22px}
+  html .ph-no{margin-bottom:8px;font-size:11px}
+  html .ph-card h3{margin-bottom:8px;font-size:16px}
+  html .ph-card p{font-size:13px;line-height:1.5}
+  html .ph-links{padding-top:12px}
+  html .ph-more{font-size:11px}
+  html .philo--paper{padding-bottom:28px}
+  html .philo--paper + .ws .ws-stage{min-height:0;padding-top:24px}
+}
+

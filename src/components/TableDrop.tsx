@@ -35,7 +35,8 @@ const STILLS = {
   mobile: { src: '/images/page/into-page-mobile.webp', page: '/images/page/into-page-mobile-page.webp', w: 1320, h: 4920, frameX: 120, frameW: 1080, frameH: 1920,
     sheet: { x: 0, y: 1320, w: 985 },
     // phones: the same under the pencil (tip at 360, 1684 in the frame), on two lines to stay large
-    words: { x: 180, our: { y: 1640, size: 84 }, lines: [{ text: 'Professional', y: 1808 }, { text: 'Services', y: 1936 }], size: 98, width: 0 } },
+    words: { x: 180, our: { y: 1690, size: 84 }, // "Our" closer to "Professional" (client, 2026-12-16; was 1640)
+    lines: [{ text: 'Professional', y: 1808 }, { text: 'Services', y: 1936 }], size: 98, width: 0 } },
 } as const;
 const FADE = .05; // screens: crossfade from the film's last frame (hides the film's scrub lag)
 const GAP = .09; // screens: between the heading's last line and the notebook pages under it (client, 2026-12-16: was .04, then .06;

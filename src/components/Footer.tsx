@@ -20,7 +20,7 @@ export default function Footer({ home = true, showCta = true }: { home?: boolean
             <NavLink to="home" className="brand" label={`${BRAND.name}, home`}><Logo id="mf" /></NavLink>
             <p className="foot-line">{BRAND.tagline}</p>
           </div>
-          {/* homepage, wide screens: the logo drawn as a blueprint in the middle (client, 2026-12-16; FooterMark.tsx) */}
+          {/* homepage: the logo animation, in the middle on wide screens, above the line on phones (client, 2026-12-16; FooterMark.tsx) */}
           {home && <FooterMark />}
           <nav className="foot-nav" aria-label="Footer">
             {links.map((l) => <Link key={`${l.href} ${l.label}`} href={l.href}>{l.label}</Link>)}
@@ -31,9 +31,9 @@ export default function Footer({ home = true, showCta = true }: { home?: boolean
           </nav>
         </div>
         {/* base row: copyright, the studio's Instagram and the site credit (client, 2026-12-10; no phone number here, on
-            request: it is on the Contact page) */}
+            request: it is on the Contact page; the services line after the copyright taken out, client 2026-12-16) */}
         <div className="foot-base">
-          <small>© {new Date().getFullYear()} {BRAND.name}<span className="foot-sep"> · </span><span className="foot-svc">PMC, Architecture, BIM engineering &amp; Interior design</span></small>
+          <small>© {new Date().getFullYear()} {BRAND.name}</small>
           <div className="foot-reach">
             <a href={CONTACT.instagram.href} target="_blank" rel="noopener noreferrer" aria-label={`Instagram, ${CONTACT.instagram.handle}`}>
               <InstagramIcon />{CONTACT.instagram.handle}
