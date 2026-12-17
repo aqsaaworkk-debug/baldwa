@@ -16,10 +16,11 @@ import { clamp, lerp, range } from './stages';
 // Client hero film (client, 2026-11-27: "BALDWA HERO VIDEO (online-video-cutter.com) (1).webm", replacing "BALDWA VIDEO (1).mp4"):
 // the same film cut down to 15.8 s: the original played at double speed up to the finished resort (its 0-30.4 s), the aerials
 // left out, then the desk (the model and a sketched sheet with a pencil). Re-encoded for scrubbing: 1280 px, 30 fps, a keyframe
-// every 10 frames, no audio, faststart, ~4.5 Mbit/s (twice the action per second of the old film). The name "NISHIT" on the
-// back of the engineer's hard hat (8.8-11.4 s and 12.1-12.9 s) was carried over from the previous encode (the name taken as the
-// difference from the clean source and shifted onto the hat frame by frame), so it is burned into the video, not overlaid on
-// the page. poster = its first frame. screens: scroll length; fewer screens play it faster (8 since 2026-11-27, the same pace
+// every 10 frames, no audio, faststart, ~4.5 Mbit/s (twice the action per second of the old film). The name "NISHIT" is
+// printed on the back of the engineer's hard hat, low on the shell just above the brim, on every frame the hat is seen
+// (client, 2026-12-17: hero-2.mp4, made by scripts/hero-nishit/desktop.py from the clean cut; before, hero.mp4, the name sat
+// high on the crown, floated, and was missing in the cross-fade and as the man walked away). Burned into the video, not
+// overlaid on the page. poster = its first frame. screens: scroll length; fewer screens play it faster (8 since 2026-11-27, the same pace
 // per scene as the previous film's 11; it was 15 at first, then 11 on 2026-11-26: "a little faster, less hero scroll").
 // Phones in portrait (client, 2026-12-02) get their own film instead: srcMobile, the client's portrait cut
 // ("Drone_shot_of_hotel_construction_c60e3202_1080p", 1080 x 1920, 24 fps, 7.9 s) with the generator's diamond mark (bottom
@@ -27,11 +28,11 @@ import { clamp, lerp, range } from './stages';
 // downloads (mobileQuery), so a phone fetches only that file; the desktop film is the fallback if it fails. Same scroll
 // length and cloud timing; the paper scene after it (HeroZoom) is the desktop one, unchanged. "NISHIT" on the back of the hard
 // hat, like the desktop film (client, 2026-12-12): hero-mobile-3.mp4, made by scripts/hero-mobile-nishit/, encoded at a
-// higher quality the same day (client: "too degraded" on phones; 15.8 MB). New names, so phones that kept an older file for
-// a day get this one.
+// higher quality the same day (client: "too degraded" on phones; 15.8 MB); redone like the desktop film on 2026-12-17
+// (hero-mobile-4.mp4). New names, so browsers that kept an older file for a day get this one.
 export const HERO_FILM = {
-  src: '/videos/hero.mp4', poster: '/images/hero-poster.jpg', screens: 5.5, // 8 until 2026-12-09 (client: "reduce scroll time")
-  srcMobile: '/videos/hero-mobile-3.mp4', mobileQuery: '(max-width: 900px) and (orientation: portrait)',
+  src: '/videos/hero-2.mp4', poster: '/images/hero-poster.jpg', screens: 5.5, // 8 until 2026-12-09 (client: "reduce scroll time")
+  srcMobile: '/videos/hero-mobile-4.mp4', mobileQuery: '(max-width: 900px) and (orientation: portrait)',
 } as { src: string; poster: string; screens: number; srcMobile?: string; mobileQuery?: string } | null;
 
 // Cloud opening of the hero film (client, 2026-11-23: "cloud dispersal on scroll like before", i.e. like the earlier film,
