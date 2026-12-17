@@ -40,7 +40,6 @@ export default function Home() {
         <FounderPreview />
         <RealWork />
         <Why />
-        <Philosophy />
         <Contact />
       </main>
       <Footer />

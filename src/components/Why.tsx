@@ -72,7 +72,9 @@ export default function Why() {
       const p = pin.current;
       if (!p || !next) return;
       const pr = p.getBoundingClientRect(), cut = pr.bottom - next.getBoundingClientRect().bottom;
-      p.style.clipPath = cut > 0 ? `inset(0 0 ${cut}px 0)` : '';
+      // rounded up and 1 px into the section, so no sub-pixel line of film shows at its bottom edge (Contact, shorter than
+      // the screen, slides over now: client, 2026-12-16)
+      p.style.clipPath = cut > 0 ? `inset(0 0 ${Math.ceil(cut) + 1}px 0)` : '';
       next.classList.toggle('ph-over', pr.bottom > 0);
     };
     const cover = next ? ScrollTrigger.create({ trigger: next, start: 'top bottom', end: 'bottom top', onUpdate: clip, onRefresh: clip, onLeave: clip, onLeaveBack: clip }) : null;

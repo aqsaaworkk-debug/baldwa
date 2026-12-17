@@ -16,9 +16,11 @@ const ALMOND = '#f2ede7', PHILO = '#748795', SMOKE = '#748795', DEEP = '#1c2836'
 export default function PageTone() {
   useGSAP(() => {
     const html = document.documentElement;
-    const philo = document.getElementById('services'), foot = document.querySelector('footer');
-    const after = philo?.nextElementSibling as HTMLElement | null; // the section right after the notebook (the FAQ)
-    if (!philo || !after || !foot) return;
+    // The Services notebook that followed Why Baldwa was taken off the homepage (client, 2026-12-16): the smoke now starts
+    // with the section after Why Baldwa (Contact), which slides up over the film the same way.
+    const philo = document.getElementById('why')?.nextElementSibling as HTMLElement | null, foot = document.querySelector('footer');
+    const after = philo?.nextElementSibling as HTMLElement | null; // a section after that one, if any
+    if (!philo || !foot) return;
     html.style.setProperty('--page-bg', ALMOND);
     html.classList.add('tone-run');
     const ahead = () => Math.round(window.innerHeight * 0.6);
@@ -27,7 +29,7 @@ export default function PageTone() {
       '--page-bg': PHILO, ease: 'none',
       scrollTrigger: { trigger: philo, start: () => `top bottom+=${ahead()}`, end: 'top bottom', scrub: true, invalidateOnRefresh: true },
     });
-    gsap.fromTo(html, { '--page-bg': PHILO }, {
+    if (after) gsap.fromTo(html, { '--page-bg': PHILO }, {
       '--page-bg': SMOKE, ease: 'none', immediateRender: false,
       scrollTrigger: { trigger: after, start: 'top bottom', end: 'top 55%', scrub: true },
     });

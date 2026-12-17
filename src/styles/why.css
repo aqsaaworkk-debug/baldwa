@@ -65,7 +65,8 @@
 /* Brand Philosophy slides up over the pinned film: it starts one screen early (negative margin) and sits above it.
    The extra screen at the end of .why-track keeps the film pinned underneath while it does. Only with the live pin. */
 /* Why.tsx clips the film at Philosophy's bottom edge, so a Philosophy shorter than the screen never shows film below it. */
-.why.why-live + .philo{margin-top:-100vh;margin-top:-100svh;z-index:2}
+/* Since the Services notebook was taken off the homepage (client, 2026-12-16), Contact is the section that slides over. */
+.why.why-live + :is(.philo,.contact){margin-top:-100vh;margin-top:-100svh;z-index:2}
 /* it paints the page colour (and its top shadow) only while the film is behind it: Why.tsx toggles .ph-over */
-.why.why-live + .philo.ph-over{background:var(--page-bg);box-shadow:0 -40px 80px -40px rgba(28,40,54,.45)}
+.why.why-live + :is(.philo,.contact).ph-over{background:var(--page-bg);box-shadow:0 -40px 80px -40px rgba(28,40,54,.45)}
 
