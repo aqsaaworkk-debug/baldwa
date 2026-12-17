@@ -88,7 +88,7 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/projects/classic-bedroom.jpg": {
+ "/images/projects/classic-bedroom.webp": {
   "w": 1600,
   "h": 1200,
   "s": [
@@ -102,7 +102,7 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/projects/dining-room.jpg": {
+ "/images/projects/dining-room.webp": {
   "w": 1800,
   "h": 1440,
   "s": [
@@ -672,6 +672,118 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/projects/gallery/bedroom-29.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/bedroom-30.webp": {
+  "w": 1536,
+  "h": 1024,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/bedroom-30.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/bedroom-30.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/bedroom-31.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/bedroom-31.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/bedroom-31.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/bedroom-32.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/bedroom-32.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/bedroom-32.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/clinic-01.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/clinic-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/clinic-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/clinic-02.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/clinic-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/clinic-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/clinic-03.webp": {
+  "w": 1280,
+  "h": 960,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/clinic-03.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/clinic-03.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/clinic-04.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/clinic-04.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/clinic-04.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/clinic-05.webp": {
+  "w": 1280,
+  "h": 959,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/clinic-05.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/clinic-05.webp",
     800
    ]
   ]
@@ -1328,6 +1440,48 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
+ "/images/projects/gallery/hospital-01.webp": {
+  "w": 1600,
+  "h": 1280,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hospital-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hospital-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hospital-02.webp": {
+  "w": 1250,
+  "h": 1000,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hospital-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hospital-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/hospital-03.webp": {
+  "w": 1250,
+  "h": 1000,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/hospital-03.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/hospital-03.webp",
+    800
+   ]
+  ]
+ },
  "/images/projects/gallery/hotel-room-01.webp": {
   "w": 1600,
   "h": 1067,
@@ -1860,6 +2014,34 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
+ "/images/projects/gallery/kitchen-08.webp": {
+  "w": 1254,
+  "h": 1254,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/kitchen-08.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/kitchen-08.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/kitchen-09.webp": {
+  "w": 1240,
+  "h": 1268,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/kitchen-09.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/kitchen-09.webp",
+    800
+   ]
+  ]
+ },
  "/images/projects/gallery/kitchen-and-dining-01.webp": {
   "w": 1600,
   "h": 856,
@@ -1940,6 +2122,20 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/projects/gallery/living-and-dining-03.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-and-dining-04.webp": {
+  "w": 1240,
+  "h": 1268,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-and-dining-04.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-and-dining-04.webp",
     800
    ]
   ]
@@ -2126,6 +2322,100 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
+ "/images/projects/gallery/living-room-14.webp": {
+  "w": 1240,
+  "h": 1268,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-14.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-room-14.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-room-15.webp": {
+  "w": 852,
+  "h": 873,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-15.webp",
+    480
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-room-16.webp": {
+  "w": 1458,
+  "h": 899,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-16.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-room-16.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-room-17.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-17.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-room-17.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-room-18.webp": {
+  "w": 1505,
+  "h": 899,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-18.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-room-18.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-room-19.webp": {
+  "w": 1600,
+  "h": 884,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-19.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-room-19.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/living-room-20.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/living-room-20.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/living-room-20.webp",
+    800
+   ]
+  ]
+ },
  "/images/projects/gallery/lounge-01.webp": {
   "w": 1600,
   "h": 1000,
@@ -2136,6 +2426,20 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/projects/gallery/lounge-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/lounge-02.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/lounge-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/lounge-02.webp",
     800
    ]
   ]
@@ -2192,6 +2496,20 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/projects/gallery/master-bedroom-04.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/master-bedroom-05.webp": {
+  "w": 1402,
+  "h": 1122,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/master-bedroom-05.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/master-bedroom-05.webp",
     800
    ]
   ]
@@ -2677,6 +2995,48 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
+ "/images/projects/gallery/residence-12.webp": {
+  "w": 1600,
+  "h": 782,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-12.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-12.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residence-13.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-13.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-13.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residence-14.webp": {
+  "w": 1600,
+  "h": 900,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residence-14.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residence-14.webp",
+    800
+   ]
+  ]
+ },
  "/images/projects/gallery/residence-site-01.webp": {
   "w": 1600,
   "h": 1200,
@@ -2729,6 +3089,20 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/projects/gallery/residence-site-04.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/residential-colony-01.webp": {
+  "w": 1600,
+  "h": 857,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/residential-colony-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/residential-colony-01.webp",
     800
    ]
   ]
@@ -2813,6 +3187,20 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/projects/gallery/study-02.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/study-03.webp": {
+  "w": 1570,
+  "h": 899,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/study-03.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/study-03.webp",
     800
    ]
   ]
@@ -2911,7 +3299,7 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/projects/living-dining.jpg": {
+ "/images/projects/living-dining.webp": {
   "w": 1600,
   "h": 891,
   "s": [
@@ -2939,7 +3327,7 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/projects/poolside-villa.jpg": {
+ "/images/projects/poolside-villa.webp": {
   "w": 1600,
   "h": 900,
   "s": [
@@ -2967,7 +3355,7 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/projects/residence-exterior.jpg": {
+ "/images/projects/residence-exterior.webp": {
   "w": 1448,
   "h": 1086,
   "s": [

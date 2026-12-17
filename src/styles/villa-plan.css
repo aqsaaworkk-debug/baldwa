@@ -33,9 +33,11 @@
 .seg button{background:none;border:0;color:var(--ink);font:600 12px/1 var(--f-sans);padding:0 6px;min-height:40px;border-radius:7px;cursor:pointer;transition:background .25s,color .25s}
 .seg button:hover{background:transparent;color:var(--fog)}
 .seg button[aria-pressed="true"]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.btn-gold{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border:1px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink);font:700 12px/1 var(--f-sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:border-color .25s,color .25s,transform .25s}
-.btn-gold:hover{border-color:var(--fog);color:var(--fog);transform:translateY(-1px)}
-.btn-gold[aria-pressed="true"]{background:transparent;border-color:var(--ink);color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+/* Rotate 360°: a solid button (client, 2026-12-17: the outlined one looked dull, "a non working button"); navy on the day look,
+   almond on the evening look; while it turns (Stop rotation) it stays solid */
+.btn-gold{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border:1px solid var(--ink);border-radius:10px;background:var(--ink);color:var(--paper);font:700 12px/1 var(--f-sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 22px -14px rgba(47,65,86,.7);transition:background-color .25s,border-color .25s,color .25s,translate .25s}
+.btn-gold:hover{background:var(--fog);border-color:var(--fog);color:#fff;translate:0 -1px}
+.btn-gold[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .btn-ghost{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border:1px solid rgba(47,65,86,.28);border-radius:10px;background:transparent;color:var(--ink);font:600 13px/1 var(--f-sans);cursor:pointer;transition:border-color .25s,background .25s,color .25s}
 .btn-ghost:hover{border-color:var(--fog);background:transparent;color:var(--fog)}
 .btn-ghost[aria-pressed="true"]{border-color:var(--ink);background:transparent;color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
@@ -67,7 +69,35 @@
 .zoom button{transition:border-color .25s,color .25s}
 .zoom button:hover{border-color:var(--fog);color:var(--fog)}
 .panel.right[hidden] ~ .zoom{right:18px}
-.sp-open{position:absolute;right:18px;top:18px;z-index:2;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+/* Top right: the floor drop-down and the Rooms button (client, 2026-12-17); beside the room list while it is open */
+.plan-tools{position:absolute;right:18px;top:18px;z-index:2;display:flex;align-items:center;gap:10px}
+.panel.right:not([hidden]) ~ .plan-tools{right:366px}
+/* the floor drop-down: a button like Rooms and its own list on the panels' frosted ground (client, 2026-12-17: no gold focus
+   ring, and the browser's own list didn't match the page) */
+.pl-floor{position:relative}
+.pl-floor-btn{display:flex;align-items:center;gap:14px;min-height:44px;padding:0 16px 0 18px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);
+  font:600 12px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .25s,color .25s}
+.pl-floor-btn svg{transition:rotate .3s var(--ease-out)}
+.pl-floor.open .pl-floor-btn svg{rotate:180deg}
+.pl-floor-btn:hover{border-color:var(--fog);color:var(--fog)}
+.pl-floor-btn:focus{outline:none}
+.pl-floor-btn:focus-visible{box-shadow:inset 0 -2px currentColor}
+.pl-floor-list{position:absolute;top:calc(100% + 8px);right:0;z-index:4;min-width:100%;margin:0;padding:6px;list-style:none;border-radius:12px;
+  background:rgba(185,186,189,.92);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
+  box-shadow:0 24px 50px -24px rgba(47,65,86,.45),0 1px 0 rgba(255,255,255,.4) inset}
+.pl-floor-list button{display:block;width:100%;text-align:left;white-space:nowrap;background:none;border:0;border-radius:8px;padding:12px 14px;color:var(--ink);
+  font:600 12px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .2s}
+.pl-floor-list button:hover{color:var(--fog)}
+.pl-floor-list button:focus{outline:none}
+.pl-floor-list button:focus-visible{color:var(--fog)}
+.pl-floor-list [aria-selected="true"] button{box-shadow:inset 2px 0 var(--ink)}
+.plan-night .pl-floor-btn{border-color:var(--paper);color:var(--paper)}
+.plan-night .pl-floor-btn:hover{border-color:var(--fog);color:var(--fog)}
+.plan-night .pl-floor-list{background:rgba(38,54,74,.95);box-shadow:0 24px 50px -24px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06) inset}
+.plan-night .pl-floor-list button{color:#eef3f7}
+.plan-night .pl-floor-list button:hover,.plan-night .pl-floor-list button:focus-visible{color:var(--fog)}
+.plan-night .pl-floor-list [aria-selected="true"] button{color:var(--paper);box-shadow:inset 2px 0 var(--paper)}
+.sp-open{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .sp-open{transition:border-color .25s,color .25s}
 .sp-open:hover{border-color:var(--fog);color:var(--fog)}
 
@@ -95,7 +125,9 @@
 .plan-night .seg{background:rgba(255,255,255,.08)}
 .plan-night .seg button{color:#d7e3ec}
 .plan-night .seg button:hover{background:transparent;color:var(--fog)}
-.plan-night .seg button[aria-pressed="true"],.plan-night .btn-gold[aria-pressed="true"],.plan-night .btn-ghost[aria-pressed="true"],.plan-night .sp-list button.hot{background:transparent;border-color:var(--paper);color:var(--paper);box-shadow:inset 0 -2px var(--paper)}
+.plan-night .seg button[aria-pressed="true"],.plan-night .btn-ghost[aria-pressed="true"],.plan-night .sp-list button.hot{background:transparent;border-color:var(--paper);color:var(--paper);box-shadow:inset 0 -2px var(--paper)}
+.plan-night .btn-gold,.plan-night .btn-gold[aria-pressed="true"]{background:var(--paper);border-color:var(--paper);color:var(--ink);box-shadow:0 12px 26px -14px rgba(0,0,0,.7)}
+.plan-night .btn-gold:hover{background:#fff;border-color:#fff;color:var(--ink)}
 .plan-night .btn-ghost{border-color:rgba(255,255,255,.24);color:#eef3f7}
 .plan-night .btn-ghost:hover{border-color:var(--fog);background:transparent;color:var(--fog)}
 .plan-night .sp-close,.plan-night .sp-list button{color:#eef3f7}

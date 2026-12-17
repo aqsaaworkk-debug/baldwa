@@ -3,6 +3,7 @@
   .panel.left{width:260px}
   .panel.right{width:290px}
   .zoom{right:326px}
+  .panel.right:not([hidden]) ~ .plan-tools{right:326px}
 }
 @media (max-width:900px){
   .foot--quiet .foot-main{grid-template-columns:1fr;gap:40px}
@@ -27,8 +28,12 @@
   .plan{padding-block:52px 44px}
   .plan-app{height:auto;display:flex;flex-direction:column;gap:12px;overflow:visible}
   .plan-app{background:none}
-  .plan-view{position:relative;inset:auto;height:min(520px,110vw);background:radial-gradient(ellipse 48% 44% at 50% 52%,color-mix(in srgb,var(--sky) 70%,transparent),transparent)}
-  .sp-open{position:static;align-self:flex-start}
+  .plan-view{position:relative;inset:auto;height:min(480px,100vw);background:radial-gradient(ellipse 48% 44% at 50% 52%,color-mix(in srgb,var(--sky) 70%,transparent),transparent)}
+  /* the floor drop-down and Rooms right under the model, then the room list, then the controls (client, 2026-12-17) */
+  .plan-tools,.panel.right:not([hidden]) ~ .plan-tools{position:static;order:1;align-self:stretch;justify-content:center}
+  .panel.right{order:2}
+  .panel.left{order:3}
+  .pl-floor-list{left:0;right:auto}
   .plan-app{padding-inline:16px}
   .plan-view{margin-inline:-16px}
   /* evening: the glow moves from the whole stage column onto the model's own box */
@@ -37,7 +42,7 @@
   .plan-view canvas{-webkit-mask-image:none;mask-image:none}
   .panel{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important}
   .panel.right{max-height:520px}
-  .zoom{right:12px!important;bottom:62px}
+  .zoom{right:12px!important;bottom:auto;top:calc(min(480px,100vw) - 156px)} /* inside the model's box, above the hint (it sat behind the controls panel) */
   .plan-hint{bottom:12px;font-size:10px;padding:9px 14px}
   .process{padding-block:52px 28px}
   .process .pr-text{font-size:14px}
@@ -191,7 +196,8 @@
   /* the logo animation on phones too (client, 2026-12-16; FooterMark.tsx): at the top, centred, in place of the small logo,
      with the line centred under it, then the links */
   html .foot:not(.foot--quiet) .foot-mark{display:block;position:relative;order:-1;align-self:center;pointer-events:none;
-    width:min(190px,48vw,calc(27svh * 862 / 980));aspect-ratio:862/980;margin-bottom:-12px}
+    --fm-w:min(190px,48vw,calc(27svh * 862 / 980));width:var(--fm-w);aspect-ratio:862/980;margin-bottom:-12px;
+    --fm-cw:calc(100vw - 24px);--fm-ch:calc(var(--fm-w) * 980 / 862 * 1.45)}
   html .foot:not(.foot--quiet) .foot-main{gap:28px}
   html .foot:not(.foot--quiet) .foot-left .brand{display:none}
   html .foot:not(.foot--quiet) .foot-line{max-width:26ch;margin-inline:auto;text-align:center;font-size:17px}

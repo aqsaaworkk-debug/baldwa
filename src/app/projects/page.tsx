@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 // Projects (client, 2026-11-27, after an "ALL PROJECTS" reference image): "All projects" in capitals, the SEO H1 as the grey
 // line under it, a hairline, the categories as centred text filters, and every photo in a four-column masonry
 // (MasonryIndex.tsx). Photos: PROJECT_PHOTOS in src/data/projects.ts. Categories with no photos are left out.
-const CATS = ['Residential', 'Commercial', 'Industrial', 'Hospitality'] as const;
+const CATS = ['Residential', 'Commercial', 'Industrial', 'Hospitality', 'Healthcare'] as const; // Healthcare: hospital and clinic renders (client, 2026-12-17)
 
 export default function ProjectsPage() {
   const filters = CATS.filter((c) => PROJECT_PHOTOS.some((p) => p.category === c)).map((c) => ({ key: c.toLowerCase(), label: c }));

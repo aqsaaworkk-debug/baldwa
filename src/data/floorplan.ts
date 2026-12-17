@@ -7,7 +7,7 @@
 // The image has no scale or room sizes, so none are shown. SCALE is an estimate (a double bed
 // is about 2.1 m long) used only for proportions.
 
-export const PLAN = {
+export const PLAN: FloorPlan = {
   image: '/images/plan/second-floor.webp',
   crop: { x: 60, y: 60, w: 1071, h: 910 },   // part of the original image the texture holds
   centre: { x: 596, y: 516 },                 // world origin
@@ -22,7 +22,21 @@ export const PLAN = {
   stairs: { x0: 566, x1: 694, yTop: 893, tread: 21, steps: 11, rise: .17 }, // steps go down towards the north
 };
 
-type R = [x0: number, y0: number, x1: number, y1: number];
+// One floor of the walkthrough's building (client, 2026-12-17: the ground and first floors added, chosen from a drop-down).
+// The second floor is the data in this file; the ground and first floors are in floorplanLower.ts, traced the same way.
+export type FloorPlan = {
+  image: string;
+  crop: { x: number; y: number; w: number; h: number };
+  centre: { x: number; y: number };
+  scale: number;
+  wall: number;
+  outline: [number, number][];
+  wells: { x0: number; y0: number; x1: number; y1: number; depth: number }[];
+  // down: steps go down into a well towards the north; up: they rise from the floor towards the north
+  stairs: { x0: number; x1: number; yTop: number; tread: number; steps: number; rise: number; up?: boolean };
+};
+
+export type R = [x0: number, y0: number, x1: number, y1: number];
 
 export const WALLS: R[] = [
   [85, 85, 617, 102], [722, 85, 1107, 102],                    // north (window over bath 2 between them)
@@ -65,8 +79,8 @@ export type Piece =
   | { t: 'cyl'; x: number; y: number; rad: number; h: number; base?: number }
   | { t: 'rbox'; x: number; y: number; w: number; d: number; rot: number; h: number };
 
-const box = (x0: number, y0: number, x1: number, y1: number, h: number, base = 0): Piece => ({ t: 'box', r: [x0, y0, x1, y1], h, base });
-const cyl = (x: number, y: number, rad: number, h: number, base = 0): Piece => ({ t: 'cyl', x, y, rad, h, base });
+export const box = (x0: number, y0: number, x1: number, y1: number, h: number, base = 0): Piece => ({ t: 'box', r: [x0, y0, x1, y1], h, base });
+export const cyl = (x: number, y: number, rad: number, h: number, base = 0): Piece => ({ t: 'cyl', x, y, rad, h, base });
 
 export const PIECES: Piece[] = [
   // bedroom 1
@@ -128,3 +142,25 @@ export const ROOMS: PlanRoom[] = [
 ];
 
 export const PLAN_FACTS = { floor: 'Second floor', bedrooms: 3, baths: 3 };
+
+export type Floor = {
+  id: 'ground' | 'first' | 'second';
+  name: string;            // in the drop-down
+  short: string;           // in the room list's heading
+  plan: FloorPlan;
+  walls: R[]; lift: R[]; glass: [number, number, number, number, number][]; doors: [number, number, number, number][];
+  pieces: Piece[]; plants: [number, number, number][]; lamps: [number, number][];
+  lights: [number, number, number, number][];
+  lowLights: number[];     // on weak devices only these lights are real lights
+  rooms: PlanRoom[];
+  facts: { floor: string; bedrooms: number; baths: number; extra: string };
+  alt: string;             // the flat plan's alt text and the 3D model's label
+};
+
+export const SECOND: Floor = {
+  id: 'second', name: 'Second floor', short: 'SECOND', plan: PLAN,
+  walls: WALLS, lift: LIFT, glass: GLASS, doors: DOORS, pieces: PIECES, plants: PLANTS, lamps: LAMPS, lights: LIGHTS,
+  lowLights: [0, 1, 2, 3, 4, 9], rooms: ROOMS,
+  facts: { floor: PLAN_FACTS.floor, bedrooms: PLAN_FACTS.bedrooms, baths: PLAN_FACTS.baths, extra: 'Lounge + terrace' },
+  alt: 'the second floor: three bedrooms with baths, a family lounge, a terrace lounge, lift and staircase',
+};

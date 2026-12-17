@@ -1,5 +1,7 @@
 /* ---------- Header ---------- */
 .top{position:fixed;top:0;left:0;right:0;z-index:60;height:calc(var(--head) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between}
+.top{pointer-events:none} /* the bar has no background: clicks pass through to the page under it (client, 2026-12-17: the plan's Rooms button under it didn't work) */
+.top > *{pointer-events:auto}
 .brand{display:block;line-height:0;text-decoration:none}
 .brand svg{height:50px;width:auto;display:block}
 html.brand-wait .brand{visibility:hidden}

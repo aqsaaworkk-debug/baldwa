@@ -3,6 +3,7 @@ import Contact from '@/components/Contact';
 import PageShell from '@/components/PageShell';
 import PageMotion from '@/components/PageMotion';
 import { Row, Rule } from '@/components/Editorial';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import InstagramIcon from '@/components/InstagramIcon';
 import StudioMap from '@/components/StudioMap';
 import { CONTACT, CONTACT_PAGE, FAQ, FAQ_LD } from '@/data/site';
@@ -56,7 +57,7 @@ export default function ContactPage() {
             {/* chat number and e-mail (client, 2026-12-16) */}
             <div>
               <dt>Chat</dt>
-              <dd><a href={CONTACT.chat.href} target="_blank" rel="noopener noreferrer">{CONTACT.chat.label}</a></dd>
+              <dd><a href={CONTACT.chat.href} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{CONTACT.chat.label}</a></dd>
             </div>
             <div>
               <dt>E-mail</dt>

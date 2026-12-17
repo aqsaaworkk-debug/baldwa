@@ -15,7 +15,7 @@ export const BRAND = {
 };
 
 // Contact details (client, 2026-12-10, as supplied; the address is shown without the city, as the client wrote it, in line
-// with the place-names rule above; the map link opens the studio in Apple Maps).
+// with the place-names rule above; the map link opens the studio's Google listing, client 2026-12-17).
 export const CONTACT = {
   phone: '090011 11009',
   tel: '+919001111009',
@@ -24,9 +24,10 @@ export const CONTACT = {
   email: 'info@baldwa.co.in',
   instagram: { href: 'https://www.instagram.com/baldwa_associates/', handle: '@baldwa_associates' },
   address: { lines: ['2nd Floor, Shyam Plaza,', '15 Hazareshwar Colony, near District Court'], street: '2nd Floor, Shyam Plaza, 15 Hazareshwar Colony, near District Court',
-    coords: [24.60104, 73.73058] as [number, number], // from the client's map link; the Contact page map centres here
-
-    map: 'https://maps.apple.com/place?address=Hari%20Vihar%20Colony,%20Udaipur%20313001,%20RJ,%20India&coordinate=24.601040,73.730580&name=2nd%20floor,%20Shyam%20plaza,%2015%20hazareshwar%20colony,%20near%20district%20court&map=h' },
+    // the studio's Google listing "Baldwa & Associates" (client, 2026-12-17, sent as a Google search for it; its place page gives
+    // these coordinates); the Contact page map centres here. Before: 24.60104, 73.73058, from an Apple Maps link.
+    coords: [24.5902971, 73.6950911] as [number, number],
+    map: 'https://www.google.com/maps/place/Baldwa+%26+Associates/@24.5902971,73.6950911,17z/data=!4m6!3m5!1s0x3967e5740ea825eb:0x5c33af3cf7134109!8m2!3d24.5902971!4d73.6950911!16s%2Fg%2F11f24w_g6l' },
 };
 // footer credit (client, 2026-12-10)
 export const CREDIT = 'Designed by Brandskey Creative Studio';
@@ -141,7 +142,7 @@ export const SERVICES: Service[] = [
     h1: 'Premier Architecture Firm',
     body: 'As a recognised architecture firm, Baldwa and Associates delivers end-to-end architectural planning, theoretical growth and implementation oversight. We design sustainable, structurally complete and visually compelling building personalised to the exclusive eco-friendly and cultural framework of each site. From early location analysis to final construction documentation, our architects ensure precision at every stage.',
     home: { h3: 'Architecture Design and Consultancy', text: 'End-to-end preparation, conceptual design and operational management for residential, financial and institutional projects.' },
-    image: { src: '/images/projects/residence-exterior.jpg', alt: 'Three-storey residence designed by Baldwa and Associates, with stepped volumes, a stone-clad entrance and a perforated jaali screen' },
+    image: { src: '/images/projects/residence-exterior.webp', alt: 'Three-storey residence designed by Baldwa and Associates, with stepped volumes, a stone-clad entrance and a perforated jaali screen' },
   },
   {
     slug: 'interior-design', nav: 'Interior Design', keyword: 'Interior designers in Udaipur',
@@ -150,7 +151,7 @@ export const SERVICES: Service[] = [
     h1: 'Bespoke Interior Designers',
     body: 'Recognised among the important interior designers, our team crafts advanced, functional interiors for residences, corporate offices and hospitality spaces. We focus on three-dimensional optimisation, material selection, lighting design and custom detailing to generate environments which reflect your effective requirements and aesthetic standards.',
     home: { h3: 'Interior Designing Services', text: 'Modified, practical and modern interior solutions constructed to reflect your personal style or brand uniqueness.' },
-    image: { src: '/images/projects/living-dining.jpg', alt: 'Interior design by Baldwa and Associates: a living room with curved seating, arched openings and soft wall lighting' },
+    image: { src: '/images/projects/living-dining.webp', alt: 'Interior design by Baldwa and Associates: a living room with curved seating, arched openings and soft wall lighting' },
   },
   {
     slug: 'bim-engineering', nav: 'BIM Engineering', keyword: 'BIM engineering services',
@@ -167,7 +168,7 @@ export const SERVICES: Service[] = [
     description: 'Strategic architectural consultancy in Udaipur for property owners, developers and institutional clients: viability studies, master planning and design audits.',
     h1: 'Inclusive Architectural Consultancy',
     body: 'Our firm delivers strategic architectural consultancy for property owners, developers and institutional clients. We provide viability studies, master planning, regulatory policy rule and design audits to ensure your project remains commercially feasible, structurally compliant and combined with long-term goals.',
-    image: { src: '/images/projects/poolside-villa.jpg', alt: 'Two-storey villa with a lawn, a shaped pool and a shaded cabana, an architectural consultancy project by Baldwa and Associates' },
+    image: { src: '/images/projects/poolside-villa.webp', alt: 'Two-storey villa with a lawn, a shaped pool and a shaded cabana, an architectural consultancy project by Baldwa and Associates' },
   },
   {
     slug: 'project-management-consultancy', nav: 'Project Management (PMC)', keyword: 'Project management consultant in Udaipur',
@@ -230,15 +231,15 @@ export const SERVICE_PHOTOS: Record<string, Photo[]> = {
     { src: '/images/realwork/gattani-residence-site.webp', alt: 'Construction crew placing and levelling concrete across the reinforced slab at Gattani Residence', label: 'Gattani Residence' },
   ],
   design: [
-    { src: '/images/projects/residence-exterior.jpg', alt: svc('architecture').image.alt, label: 'Three-storey Residence' },
-    { src: '/images/projects/living-dining.jpg', alt: svc('interior-design').image.alt, label: 'Arched Living Room' },
+    { src: '/images/projects/residence-exterior.webp', alt: svc('architecture').image.alt, label: 'Three-storey Residence' },
+    { src: '/images/projects/living-dining.webp', alt: svc('interior-design').image.alt, label: 'Arched Living Room' },
     { src: '/images/services/design-ground-floor-plan.webp', alt: 'Rendered ground floor plan with a kitchen, bedroom, courtyard pool, living and dining areas, stairs and parking', label: 'Ground floor plan' }, // client, 2026-12-09 (replaced the Poolside Villa; padded to 4:3 with the drawing's paper colour so it isn't cropped)
     { src: '/images/projects/grocery-store.webp', alt: 'Grocery store interior with arched timber shelving bays, glass-front fridges and a timber counter', label: 'Grocery store' },
-    { src: '/images/projects/dining-room.jpg', alt: 'Formal dining room with a long marble table under a brass chandelier and carved relief panels on a sage wall', label: 'Formal Dining Room' },
+    { src: '/images/projects/dining-room.webp', alt: 'Formal dining room with a long marble table under a brass chandelier and carved relief panels on a sage wall', label: 'Formal Dining Room' },
     { src: '/images/projects/living-room-terracotta.webp', alt: 'Living room with terracotta sofas, a round timber coffee table, a woven rug and a sculpted wall panel', label: 'Living room' },
     { src: '/images/projects/arched-villa-dusk.webp', alt: 'Cream villa at dusk with arched windows, a carved timber door and a columned rotunda lounge', label: 'Arched villa' },
     { src: '/images/projects/study-curved-timber.webp', alt: 'Study and lounge with curved timber wall panels, open display shelves, rounded armchairs and a desk by the door', label: 'Study and lounge' },
-    { src: '/images/projects/classic-bedroom.jpg', alt: 'Classic bedroom with carved timber doors, an ornate mirror and a patterned rug', label: 'Classic Bedroom' },
+    { src: '/images/projects/classic-bedroom.webp', alt: 'Classic bedroom with carved timber doors, an ornate mirror and a patterned rug', label: 'Classic Bedroom' },
     { src: '/images/projects/bedroom-mural-wall.webp', alt: 'Bedroom with a botanical mural wall framed in carved white panels, a TV unit, wall lanterns and a patterned rug', label: 'Bedroom' },
   ],
   bim: [

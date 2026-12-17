@@ -31,7 +31,7 @@ import { clamp, lerp, range } from './stages';
 // higher quality the same day (client: "too degraded" on phones; 15.8 MB); redone like the desktop film on 2026-12-17
 // (hero-mobile-4.mp4). New names, so browsers that kept an older file for a day get this one.
 export const HERO_FILM = {
-  src: '/videos/hero-2.mp4', poster: '/images/hero-poster.jpg', screens: 5.5, // 8 until 2026-12-09 (client: "reduce scroll time")
+  src: '/videos/hero-2.mp4', poster: '/images/hero-poster.webp', screens: 5.5, // 8 until 2026-12-09 (client: "reduce scroll time")
   srcMobile: '/videos/hero-mobile-4.mp4', mobileQuery: '(max-width: 900px) and (orientation: portrait)',
 } as { src: string; poster: string; screens: number; srcMobile?: string; mobileQuery?: string } | null;
 

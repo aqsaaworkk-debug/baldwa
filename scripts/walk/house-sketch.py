@@ -2,7 +2,7 @@
 house sketched on it from the ground up, then the real house in colour, after two reference images). Everything is made
 from the client's photo of the house, so the sketch, the colour house and the photo line up exactly.
 
-Subjects (SUBJECTS below): `house`, the Three-storey Residence (public/images/projects/residence-exterior.jpg), and
+Subjects (SUBJECTS below): `house`, the Three-storey Residence (scripts/webp-originals/residence-exterior.jpg), and
 `plant`, the industrial plant (public/images/projects/industrial-plant.webp, card 6, client 2026-12-07); both 1448 x 1086.
 Files are written as public/images/walk/<name>-cut.webp, -shade.webp, -lines.json.
 1. The house's outline: a polygon round the building, its front planter, the steps and the gate pillar (traced on the
@@ -34,7 +34,7 @@ PLANT_POLY = [(388, 110), (1176, 470), (1172, 196), (1220, 188), (1228, 490), (1
               (1426, 690), (1428, 802), (1240, 816), (490, 886), (312, 826), (300, 806), (200, 798), (40, 778), (0, 774),
               (0, 702), (44, 662), (58, 606), (98, 552), (98, 464), (152, 456)]
 SUBJECTS = {
-    'house': dict(src='public/images/projects/residence-exterior.jpg', poly=HOUSE_POLY, flat=880, min_len=14, max_lines=900),
+    'house': dict(src='scripts/webp-originals/residence-exterior.jpg', poly=HOUSE_POLY, flat=880, min_len=14, max_lines=900),
     'plant': dict(src='public/images/projects/industrial-plant.webp', poly=PLANT_POLY, flat=790, min_len=44, max_lines=420)  # longer lines only: the cladding ribs made a thicket,
 }
 POLY = HOUSE_POLY

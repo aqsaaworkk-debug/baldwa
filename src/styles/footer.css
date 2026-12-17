@@ -62,7 +62,7 @@ html.tone-run .foot{background:transparent}
 }
 
 /* The logo in depth in the homepage footer's middle (client, 2026-12-16, like the faded sun film that sat there before;
-   FooterMark.tsx, GSAP owns its motion). Drawn in light: soft almond tones, a faint warm core, a low glowing sun with a halo.
+   FooterMark.tsx: constructed in 3D on a drafting board as it comes in, client 2026-12-17). A warm halo behind it.
    Wide screens only, centred in the screen between the mark and tagline on the left and the links on the right; its width
    leaves --fm-side (the page padding plus the wider of the two columns, ~340-410 px, and a gap) clear on each side.
    Phones: above the line instead (responsive.css, the homepage footer block); 761-1199 px: not shown. */
@@ -72,16 +72,26 @@ html.tone-run .foot{background:transparent}
   /* the small logo above the tagline is taken out where the animated one shows (client, 2026-12-16) */
   .foot:not(.foot--quiet) .foot-left .brand{display:none}
   .foot:not(.foot--quiet) .foot-mark{display:block;position:absolute;left:50%;top:50%;translate:-50% -50%;pointer-events:none;
-    width:min(320px,calc(40vh * 862 / 980),calc(100vw - 2 * var(--fm-side)));aspect-ratio:862/980}
+    --fm-w:min(320px,calc(40vh * 862 / 980),calc(100vw - 2 * var(--fm-side)));width:var(--fm-w);aspect-ratio:862/980;
+    /* the drafting board while the mark is built: the space between the columns, and a little more height */
+    --fm-cw:max(var(--fm-w),min(calc(var(--fm-w) * 2.8),calc(100vw - 2 * var(--fm-side) + 40px)));--fm-ch:calc(var(--fm-w) * 980 / 862 * 1.7)}
 }
 /* the halo: a warm glow round the sun in a wider, cooler haze, both fading out with no edge */
 .fm-glow{position:absolute;left:50%;top:66%;width:200%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
   background:radial-gradient(closest-side,rgba(244,178,81,.15),rgba(244,178,81,.11) 12%,rgba(244,178,81,.065) 26%,rgba(244,178,81,.032) 42%,
     rgba(244,178,81,.012) 60%,rgba(244,178,81,.003) 80%,rgba(244,178,81,0))}
-.fm-cam{position:absolute;inset:0;perspective:1600px} /* P in FooterMark.tsx */
-.fm-turn,.fm-rig{position:absolute;inset:0;transform-style:preserve-3d}
-.fm-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.fm-dust{position:absolute;border-radius:50%;background:var(--paper);opacity:var(--o);box-shadow:0 0 6px rgba(242,237,231,.5)}
+/* the 3D scene (src/lib/three/footerMark.ts): its canvas is wider than the mark, centred on it, so the drafting board has room
+   while the mark is built (client 2026-12-17); while building (.fm-masked) it fades out at its edges, then the fade opens
+   wide (--fm-s) and is taken off. At rest the camera puts the mark exactly over the mark's box. */
+.fm-cam{position:absolute;left:50%;top:50%;translate:-50% -50%;width:var(--fm-cw,100%);height:var(--fm-ch,100%)}
+.fm-cam.fm-masked{-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent);mask-image:radial-gradient(closest-side,#000 58%,transparent);
+  -webkit-mask-size:calc(var(--fm-s,1) * 100%) calc(var(--fm-s,1) * 100%);mask-size:calc(var(--fm-s,1) * 100%) calc(var(--fm-s,1) * 100%);
+  -webkit-mask-position:50% 50%;mask-position:50% 50%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.fm-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* the flat mark, for no script, no WebGL or reduced motion; it steps aside for the scene */
+.fm-flat{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.foot-mark.fm-3d .fm-flat{display:none}
+.foot-mark:not(.fm-3d) .fm-cam{display:none}
 .fm-piece{fill:url(#fm-tone)}
 .fm-ray{fill:rgba(244,178,81,.38)}
 .fm-sun-disc{opacity:.82}

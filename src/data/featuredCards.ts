@@ -1,6 +1,6 @@
 // The homepage's Featured projects grid (WalkStory.tsx; client, 2026-12-05): six 16:9 cards, three across, two down.
 // 1 Three-storey Residence: the house drawn from scratch in a loop (its floor plan in pen, the house sketched on it from the
-// ground up, then the colour house; src/data/housePlan.ts, scripts/walk/house-sketch.py). 2 Poolside Villa: the client's
+// ground up, then the colour house; src/data/housePlan.ts, scripts/walk/house-sketch.py). 2 Farmhouse: the client's
 // film, looping. 3 Interior: six interiors as an expanding-strip gallery (after the client's reference recording: one
 // picture open wide, the others narrow rounded strips; the next one opens in turn, by itself).
 // 4 PMC: the client's Virtual Binz film (site to finished building), looping. 5 Thailand Poshtel: since 2026-12-08 a film
@@ -25,10 +25,12 @@ export type FeaturedCard =
 const G = '/images/w/800/projects/gallery';
 
 export const FEATURED_CARDS: FeaturedCard[] = [
-  { key: 'residence', area: 'c1', name: 'Three-storey Residence', kind: 'drawn', poster: '/images/projects/residence-exterior.jpg',
+  { key: 'residence', area: 'c1', name: 'Three-storey Residence', kind: 'drawn', poster: '/images/projects/residence-exterior.webp',
     alt: 'A three-storey house with a jali screen and balconies, drawn from its plan to the finished house', sketch: 'house', plan: HOUSE_PLAN },
-  { key: 'villa', area: 'c2', name: 'Poolside Villa', kind: 'film', src: '/videos/projects/poolside-villa.webm',
-    poster: '/images/projects/poolside-villa.jpg', alt: 'Poolside villa' },
+  // (client, 2026-12-17) the client's 1217.webm walkthrough, played 1.7x faster (1.2x first, "too slow" next to the other
+  // films), named Farmhouse (was Poolside Villa): 1280 x 720 30 fps H.264, ~4.7 Mbit/s, no sound; the poster is its first frame
+  { key: 'villa', area: 'c2', name: 'Farmhouse', kind: 'film', src: '/videos/projects/farmhouse.mp4',
+    poster: '/images/projects/farmhouse-film.webp', alt: 'Farmhouse: the gate, the pool with its fire bowls, the house from above and the garden path' },
   { key: 'interior', area: 'c3', name: 'Interior', kind: 'strips', images: [
     { src: `${G}/living-room-02.webp`, alt: 'Living room with cream sofas, a jali panel and gold screens' },
     { src: `${G}/master-bedroom-03.webp`, alt: 'Bedroom with an arched fluted headboard wall and botanical murals' },

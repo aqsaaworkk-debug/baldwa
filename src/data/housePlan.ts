@@ -1,5 +1,5 @@
 // The floor plan drawn in pen at the start of the homepage walk (WalkStory.tsx; client, 2026-12-05, after a blueprint
-// reference image). A plan of the house in the client's photo (residence-exterior.jpg): its ground floor, front garden,
+// reference image). A plan of the house in the client's photo (residence-exterior.webp): its ground floor, front garden,
 // steps and path, drawn in the photo's own pixels (viewBox 1448 x 1086), so that when the sheet tilts back the house's
 // front wall lies under the front of the house in the photo (the sheet tilts about y = 905, the foot of the steps).
 // The rooms behind the front are a plausible layout only (no real plan was supplied); no names or sizes are written on it.

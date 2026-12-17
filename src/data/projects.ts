@@ -11,7 +11,7 @@ import type { SceneKey, TodKey } from '@/lib/three/scenes';
 
 export type Project = {
   name: string;
-  category: 'Residential' | 'Industrial' | 'Commercial' | 'Hospitality';
+  category: 'Residential' | 'Industrial' | 'Commercial' | 'Hospitality' | 'Healthcare';
   type: string;
   location: string;
   text: string;
@@ -28,7 +28,7 @@ export const projects: Project[] = [
     type: 'Villa · Landscape & pool',
     location: '[Location]',
     text: 'A two-storey villa opening onto a lawn and a shaped pool, with a sunken lounge set into the water, a shaded cabana and sun loungers along the deck.',
-    image: '/images/projects/poolside-villa.jpg',
+    image: '/images/projects/poolside-villa.webp',
     scene: 'sunfold',
     tod: 'golden',
   },
@@ -38,7 +38,7 @@ export const projects: Project[] = [
     type: 'Family home · Exterior',
     location: '[Location]',
     text: 'Stepped volumes with deep overhangs, a stone-clad entrance, a perforated jaali screen and glass balconies on every floor, framed by a planted front garden.',
-    image: '/images/projects/residence-exterior.jpg',
+    image: '/images/projects/residence-exterior.webp',
     scene: 'courtyard',
     tod: 'day',
   },
@@ -48,7 +48,7 @@ export const projects: Project[] = [
     type: 'Interior · Living & dining',
     location: '[Location]',
     text: 'Curved seating around a sculpted timber table, arched openings and soft wall lighting, flowing into a dining area that opens to the terrace.',
-    image: '/images/projects/living-dining.jpg',
+    image: '/images/projects/living-dining.webp',
     scene: 'pavilion',
     tod: 'dusk',
   },
@@ -58,7 +58,7 @@ export const projects: Project[] = [
     type: 'Interior · Dining',
     location: '[Location]',
     text: 'A long marble table under a brass chandelier, with carved relief panels on a sage wall, inlaid stone floors and a full-height timber cabinet.',
-    image: '/images/projects/dining-room.jpg',
+    image: '/images/projects/dining-room.webp',
     scene: 'terraces',
     tod: 'morning',
   },
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     type: 'Interior · Bedroom',
     location: '[Location]',
     text: 'A tufted bed with gilded detailing, carved timber doors and wardrobe, patterned floor tiles and a coffered ceiling with a brass chandelier.',
-    image: '/images/projects/classic-bedroom.jpg',
+    image: '/images/projects/classic-bedroom.webp',
     scene: 'stepwell',
     tod: 'noon',
   },

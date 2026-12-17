@@ -2,7 +2,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { villa } from '@/data/villa';
-import { PLAN_FACTS, ROOMS } from '@/data/floorplan';
+import { DEFAULT_FLOOR, FLOORS } from '@/data/floorplanLower';
 import { hasWebGL, prefersReducedMotion } from '@/lib/dom';
 import { PLAN_VIEWS, type PlanControls, type PlanLight, type PlanView } from '@/lib/three/planControls';
 
@@ -12,10 +12,13 @@ import { PLAN_VIEWS, type PlanControls, type PlanLight, type PlanView } from '@/
 const PlanScene = dynamic(() => import('./three/PlanScene'), { ssr: false });
 
 const D2R = Math.PI / 180;
-const VIEWS: [PlanView, string][] = [['iso', '3D'], ['top', 'Plan'], ['front', 'Front']];
+// 3D and Plan only (client, 2026-12-17: the Front button taken off; the opening sequence still ends on the front view)
+const VIEWS: [PlanView, string][] = [['iso', '3D'], ['top', 'Plan']];
 const LIGHTS: [PlanLight, string][] = [['evening', 'Evening'], ['day', 'Day']];
 
 export default function VillaPlan() {
+  const [floorId, setFloorId] = useState(DEFAULT_FLOOR); // client, 2026-12-17: ground, first and second floors from a drop-down
+  const floor = FLOORS.find((f) => f.id === floorId)!;
   const [view, setViewState] = useState<PlanView>('iso');
   const [light, setLight] = useState<PlanLight>('evening');
   const [spin, setSpin] = useState(false);
@@ -23,6 +26,8 @@ export default function VillaPlan() {
   const [specOpen, setSpecOpen] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
   const [sel, setSel] = useState<string | null>(null);
+  const [floorOpen, setFloorOpen] = useState(false); // the floor list (its own list in the page's colours, not the browser's)
+  const floorEl = useRef<HTMLDivElement>(null);
   const [env, setEnv] = useState<{ webgl: boolean; reduced: boolean; low: boolean } | null>(null);
   const [onScreen, setOnScreen] = useState(false); // the scene stops rendering when it is scrolled away
   const [near, setNear] = useState(false);   // close to the viewport: mount the scene
@@ -50,6 +55,17 @@ export default function VillaPlan() {
     return () => { mount.disconnect(); start.disconnect(); seen.disconnect(); };
   }, []);
 
+  useEffect(() => { window.dispatchEvent(new Event('bw-head')); }, [light]);
+
+  // the floor list closes on a click outside it and on Escape
+  useEffect(() => {
+    if (!floorOpen) return;
+    const away = (e: Event) => { if (!floorEl.current?.contains(e.target as Node)) setFloorOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { setFloorOpen(false); floorEl.current?.querySelector<HTMLButtonElement>('.pl-floor-btn')?.focus(); } };
+    document.addEventListener('pointerdown', away); document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', key); };
+  }, [floorOpen]);
+
   const takeOver = () => { ctl.current.intro = false; };
   const setView = (v: PlanView) => {
     takeOver(); setViewState(v);
@@ -66,11 +82,12 @@ export default function VillaPlan() {
     if (on && view === 'top') { setViewState('iso'); ctl.current.elT = PLAN_VIEWS.iso.el; }
   };
   const select = (id: string | null) => { takeOver(); setSel((s) => (id && s !== id ? id : null)); };
+  const pickFloor = (id: string) => { takeOver(); setHover(null); setSel(null); setFloorId(id as typeof floorId); setFloorOpen(false); };
   const zoom = (f: number) => { takeOver(); ctl.current.zoomT = Math.max(.6, Math.min(2.8, ctl.current.zoomT * f)); };
   // The opening sequence reports its steps, so the buttons show where the camera is.
   const onIntro = (step: PlanView | 'done') => {
     if (step === 'done') return;
-    setViewState(step);
+    setViewState(step === 'front' ? 'iso' : step); // the front view is a 3D view: no button of its own
   };
 
   // Drag anywhere on the model to rotate (and tilt, outside the plan view).
@@ -90,27 +107,29 @@ export default function VillaPlan() {
 
   return (
     // Evening light turns the whole section dark (villa-plan.css, .plan-night); Day keeps it on the page canvas.
-    <section id="plan" className={`plan${light === 'evening' ? ' plan-night' : ''}`}>
+    // In the evening look the header's menu lines turn light over it (data-head, Header.tsx; client, 2026-12-17: the navy
+    // lines vanished on the dark section and caught clicks meant for the Rooms button under them).
+    <section id="plan" className={`plan${light === 'evening' ? ' plan-night' : ''}`} data-head={light === 'evening' ? 'light' : undefined}>
       <div className="gut"><div className="wrap plan-head rv">
         <h2 className="eyebrow sec-label">Interactive <span className="g-word">layout</span></h2>
       </div></div>
       <div>
-        <div className="plan-app">
+        <div className="plan-app" data-head-away="">
           <div className="plan-view" ref={viewEl} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onUp}>
             {env?.webgl && near && (
-              <PlanScene view={view} light={light} labels={labels} specOpen={specOpen} hover={hover} sel={sel} play={play}
+              <PlanScene floor={floor} view={view} light={light} labels={labels} specOpen={specOpen} hover={hover} sel={sel} play={play}
                 onHover={setHover} onSelect={select} onIntro={onIntro} ctl={ctl} reduced={env.reduced} active={onScreen} low={env.low} />
             )}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {env && !env.webgl && <img className="plan-flat" src="/images/plan/second-floor.webp" alt="Plan of the second floor: three bedrooms with baths, a family lounge, a terrace lounge, lift and staircase" />}
+            {env && !env.webgl && <img className="plan-flat" src={floor.plan.image} alt={`Plan of ${floor.alt}`} />}
             <div className="plan-hint">{env && !env.webgl ? '3D preview needs WebGL' : <><b>Drag</b> to rotate <span aria-hidden="true">·</span> <b>Tap</b> a room</>}</div>
           </div>
 
           <aside className="panel left" aria-label="Model controls">
-            <div className="pl-brand"><div><b>{villa.name}</b><span>{PLAN_FACTS.floor} · by Baldwa</span></div></div>
+            <div className="pl-brand"><div><b>{villa.name}</b><span>{floor.facts.floor} · by Baldwa</span></div></div>
             <div>
               <p className="pl-title">This floor</p>
-              <div className="pl-chip"><span>{PLAN_FACTS.bedrooms} bedrooms</span><i /><span>{PLAN_FACTS.baths} baths</span><i /><span>Lounge + terrace</span></div>
+              <div className="pl-chip"><span>{floor.facts.bedrooms} {floor.facts.bedrooms === 1 ? 'bedroom' : 'bedrooms'}</span><i /><span>{floor.facts.baths} baths</span><i /><span>{floor.facts.extra}</span></div>
             </div>
             <div>
               <p className="pl-title">View</p>
@@ -141,9 +160,9 @@ export default function VillaPlan() {
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" /></svg>
               </button>
             </div>
-            <div className="sp-sub">Villa: <b>{villa.name.split(' ')[0]}</b> &nbsp;|&nbsp; Floor: <b className="g">SECOND</b></div>
+            <div className="sp-sub">Villa: <b>{villa.name.split(' ')[0]}</b> &nbsp;|&nbsp; Floor: <b className="g">{floor.short}</b></div>
             <ul className="sp-list">
-              {ROOMS.map((r) => (
+              {floor.rooms.map((r) => (
                 <li key={r.id}>
                   <button type="button" className={`open-air${r.id === hover || r.id === sel ? ' hot' : ''}`}
                     onPointerEnter={() => setHover(r.id)} onPointerLeave={() => setHover(null)}
@@ -153,12 +172,36 @@ export default function VillaPlan() {
                 </li>
               ))}
             </ul>
-            <div className="sp-foot"><span>Rooms and spaces</span><b>{ROOMS.length}</b></div>
+            <div className="sp-foot"><span>Rooms and spaces</span><b>{floor.rooms.length}</b></div>
           </aside>
 
-          {!specOpen && (
-            <button className="sp-open" onClick={() => setSpecOpen(true)}>Rooms</button>
-          )}
+          {/* top right (client, 2026-12-17): the floor drop-down beside the Rooms button, to explore the other floors */}
+          <div className="plan-tools">
+            <div className={`pl-floor${floorOpen ? ' open' : ''}`} ref={floorEl}>
+              <button type="button" className="pl-floor-btn" aria-haspopup="listbox" aria-expanded={floorOpen} aria-label={`${floor.name}: explore other floors`}
+                onClick={() => setFloorOpen((o) => !o)}>
+                {floor.name}
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+              </button>
+              {floorOpen && (
+                <ul className="pl-floor-list" role="listbox" aria-label="Floors">
+                  {FLOORS.map((f) => (
+                    <li key={f.id} role="option" aria-selected={f.id === floorId}>
+                      <button type="button" autoFocus={f.id === floorId} onClick={() => pickFloor(f.id)}
+                        onKeyDown={(e) => {
+                          if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+                          e.preventDefault();
+                          const all = Array.from(floorEl.current!.querySelectorAll<HTMLButtonElement>('.pl-floor-list button'));
+                          const i = all.indexOf(e.currentTarget);
+                          all[(i + (e.key === 'ArrowDown' ? 1 : all.length - 1)) % all.length].focus();
+                        }}>{f.name}</button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            {!specOpen && <button className="sp-open" onClick={() => setSpecOpen(true)}>Rooms</button>}
+          </div>
           <div className="zoom">
             <button aria-label="Zoom in" onClick={() => zoom(1.25)}>+</button>
             <button aria-label="Zoom out" onClick={() => zoom(1 / 1.25)}>−</button>
