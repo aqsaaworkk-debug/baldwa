@@ -19,7 +19,9 @@ import { clamp, lerp, range } from './stages';
 // every 10 frames, no audio, faststart, ~4.5 Mbit/s (twice the action per second of the old film). The name "NISHIT" is
 // printed on the back of the engineer's hard hat, low on the shell just above the brim, on every frame the hat is seen
 // (client, 2026-12-17: hero-2.mp4, made by scripts/hero-nishit/desktop.py from the clean cut; before, hero.mp4, the name sat
-// high on the crown, floated, and was missing in the cross-fade and as the man walked away). Burned into the video, not
+// high on the crown, floated, and was missing in the cross-fade and as the man walked away). hero-3.mp4 since 2026-12-18
+// (client: the name still moved on the hat as he walked): it follows the hat's tracked position frame by frame, no longer
+// smoothed (`win` in desktop.py). Burned into the video, not
 // overlaid on the page. poster = its first frame. screens: scroll length; fewer screens play it faster (8 since 2026-11-27, the same pace
 // per scene as the previous film's 11; it was 15 at first, then 11 on 2026-11-26: "a little faster, less hero scroll").
 // Phones in portrait (client, 2026-12-02) get their own film instead: srcMobile, the client's portrait cut
@@ -31,7 +33,7 @@ import { clamp, lerp, range } from './stages';
 // higher quality the same day (client: "too degraded" on phones; 15.8 MB); redone like the desktop film on 2026-12-17
 // (hero-mobile-4.mp4). New names, so browsers that kept an older file for a day get this one.
 export const HERO_FILM = {
-  src: '/videos/hero-2.mp4', poster: '/images/hero-poster.webp', screens: 5.5, // 8 until 2026-12-09 (client: "reduce scroll time")
+  src: '/videos/hero-3.mp4', poster: '/images/hero-poster.webp', screens: 5.5, // 8 until 2026-12-09 (client: "reduce scroll time")
   srcMobile: '/videos/hero-mobile-4.mp4', mobileQuery: '(max-width: 900px) and (orientation: portrait)',
 } as { src: string; poster: string; screens: number; srcMobile?: string; mobileQuery?: string } | null;
 

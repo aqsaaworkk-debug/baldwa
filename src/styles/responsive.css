@@ -34,6 +34,8 @@
   .panel.right{order:2}
   .panel.left{order:3}
   .pl-floor-list{left:0;right:auto}
+  /* while the floor list is open the panels under it step aside (they covered the list), keeping their place so nothing jumps; back when a floor is chosen */
+  .plan-app.floor-open .panel{visibility:hidden}
   .plan-app{padding-inline:16px}
   .plan-view{margin-inline:-16px}
   /* evening: the glow moves from the whole stage column onto the model's own box */
@@ -253,5 +255,12 @@
   html .ph-more{font-size:11px}
   html .philo--paper{padding-bottom:28px}
   html .philo--paper + .ws .ws-stage{min-height:0;padding-top:24px}
+}
+/* Phones (client, 2026-12-18: the sketch above On site "too small"): 64vw wide instead of 48vw; the gaps round it grow to
+   match (it reaches 70% of its height, 11.4vw, above On site and 4.9vw into it), so it keeps its clear band */
+@media (max-width:760px){
+  html .rw-sketch{width:64vw}
+  html .fp{padding-bottom:calc(11.4vw + 56px)}
+  html .fp + .rw{padding-top:calc(4.9vw + 48px)}
 }
 

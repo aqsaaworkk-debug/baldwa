@@ -114,7 +114,7 @@ export default function VillaPlan() {
         <h2 className="eyebrow sec-label">Interactive <span className="g-word">layout</span></h2>
       </div></div>
       <div>
-        <div className="plan-app" data-head-away="">
+        <div className={`plan-app${floorOpen ? ' floor-open' : ''}`} data-head-away="">
           <div className="plan-view" ref={viewEl} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onUp}>
             {env?.webgl && near && (
               <PlanScene floor={floor} view={view} light={light} labels={labels} specOpen={specOpen} hover={hover} sel={sel} play={play}

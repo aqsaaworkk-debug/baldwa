@@ -27,6 +27,11 @@ CFG = dict(
     B=dict(ref=380, box=(900, 575, 1050, 690), track=(range(380, 424), range(380, 343, -1)), keys=[(344, 348), (354, 418)], span=(343, 423),
            shell=dict(cx=977, y_eq=641, a=42.5, top=593, text_y=634, width=35.7, cap=6.3)),
     handover=(345, 349),
+    # smoothing windows (frames) for the hat's position, size and turn. The man's walk bobs the hat ~15 px in uneven steps
+    # (the film is the older cut at double speed); smoothing the position (5, 9, 13 before) left the name 2-4 px off the
+    # hat, alternating frame by frame, so it shook on the shell (client, 2026-12-18). Position follows the track exactly
+    # now; size and turn keep a light smoothing (their per-frame noise would flicker the lettering).
+    win=(1, 5, 5),
     # the hat's share of the picture in the fades in (after the flash) and out (measured: the frame as a mix of the frames
     # either side of the fade)
     weight=([253, 255, 256, 257, 258, 412, 416, 418, 420, 422, 424], [0, .46, .55, .74, 1, 1, .81, .72, .47, .26, 0]),
@@ -47,7 +52,7 @@ def paths():
     for k in ('A', 'B'):
         info, tr = T[k]
         keys = [i for i in tr if any(a <= i <= b for a, b in CFG[k]['keys'])]
-        P[k] = (Path(info, tr, keys, span=CFG[k]['span']), Shell(**CFG[k]['shell']))
+        P[k] = (Path(info, tr, keys, win=CFG['win'], span=CFG[k]['span']), Shell(**CFG[k]['shell']))
     return dict(A=P['A'], B=(Handover(*P['A'], *P['B'], *CFG['handover']), P['B'][1]))
 
 L = Lettering()
