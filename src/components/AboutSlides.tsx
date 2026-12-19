@@ -55,7 +55,7 @@ export default function AboutSlides() {
   const pager = useRef<((k: number) => void) | null>(null);
   const [active, setActive] = useState(0);
   const f = ABOUT.founder;
-  const [q1, q2] = (() => { const w = HOME.thoughtful.h2.split(' '); const k = Math.ceil(w.length / 2); return [w.slice(0, k).join(' '), w.slice(k).join(' ')]; })();
+  const [q1, q2] = f.quote;
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -176,14 +176,25 @@ export default function AboutSlides() {
       <div className="ab2-pin">
         <div className="ab2-track" ref={track}>
 
-          {/* 1. About us: the statement, the figures, the founder */}
+          {/* 1. About us (client, 2026-12-18): the year founded, the founder's quote, his bio (in place of the brief's About
+              paragraph, body[0]), the figures and his portrait. His name heads the bio, so the quote has no attribution here. */}
           <div className="ab2-slide ab2-s-about" id="ab2-s0">
             <div className="ab2-in">
               <Head i={0} {...HEADS[0]} h1 />
               <div className="ab2-body">
                 <div className="ab2-about-copy">
-                  <p className="ab2-quote ab2-rise"><span className="ab2-qmark" aria-hidden="true" /><span>{q1}</span><strong>{q2}</strong></p>
-                  <p className="ab2-lede ab2-rise">{ABOUT.body[0]}</p>
+                  <div className="ab2-about-top ab2-rise">
+                    <p className="ab2-est">{ABOUT.established}</p>
+                    <p className="ab2-quote"><span className="ab2-qmark" aria-hidden="true" /><span>{q1}</span><strong>{q2}</strong></p>
+                  </div>
+                  <div className="ab2-bio ab2-rise">
+                    <h2 className="ab2-bio-head">
+                      <span className="ab2-bio-l">{f.bioLabel}</span>
+                      <span className="ab2-bio-name">{f.name}</span>
+                      <span className="ab2-bio-role">{f.role} <i aria-hidden="true">|</i> {f.degree}</span>
+                    </h2>
+                    <div className="ab2-lede ab2-bio-text">{f.bio.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}</div>
+                  </div>
                   <dl className="ab2-stats ab2-rise">
                     {ABOUT.stats.map((s, k) => (
                       <div key={k} className="ab2-stat">

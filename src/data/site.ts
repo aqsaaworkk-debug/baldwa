@@ -58,9 +58,11 @@ export const HOME = {
     ],
   },
   thoughtful: {
-    h2: 'Creating Thoughtful Spaces Through Design', // About slide 1's quote
-    founder: 'Good design. Great execution. Serious commitment.', // homepage "Meet the founder" statement (client, 2026-12-10)
-    text: 'At Baldwa & Associates, we continue that model design extends beyond surface aesthetics. Our aim is to engineer spaces which operate with efficiency, encourage comfort and articulate a different architectural vision.',
+    // homepage "Meet the founder": the statement is the founder's quote (ABOUT.founder.quote, client 2026-12-18, replacing
+    // "Good design. Great execution. Serious commitment."), then this paragraph, the design philosophy (client, 2026-12-18,
+    // as supplied, replacing the brief's "At Baldwa & Associates, we continue that model design extends beyond surface
+    // aesthetics. ..."). About slide 1's quote "Creating Thoughtful Spaces Through Design" also gave way to the founder's quote.
+    text: 'We believe architecture goes beyond aesthetics. Every space must respond to the people who inhabit it, the purpose it serves and the value it creates over time.',
     support: 'By incorporating architecture planning, interior design and building information modelling (BIM) engineering, we distribute inclusive support across every phase of your project development.',
   },
 };
@@ -77,16 +79,25 @@ export const ABOUT = {
     'Our practice complements creative exploration with severe technical accuracy. Through this balanced approach, we advance environments that seamlessly combine structural functionality, aesthetic modification and practical implementation.',
     'We function on the value that every instruction warrants a custom-made strategy, wherein architectural design, visualisation and engineering disciplines attention to accomplishes measurable and meaningful results.',
   ],
-  // About page layout (client, 2026-11-24, after a StoryMuse "About us" reference). The statement is the brief's own sentence
-  // from HOME.thoughtful.text; the parts marked `em` are set in the light weight.
-  statement: [
-    { text: 'Our aim is to engineer spaces which operate with ' }, { text: 'efficiency', em: true }, { text: ', encourage ' },
-    { text: 'comfort', em: true }, { text: ' and articulate a different architectural vision.' },
-  ] as { text: string; em?: boolean }[],
-  // Founder portrait supplied by the client (2026-11-24); name from the client (2026-12-02).
+  // body[0] is no longer shown (client, 2026-12-18: slide 1 shows the founder's bio in its place); body[1] and body[2] are
+  // Our Approach's text.
+  // Slide 1's line above the founder (client, 2026-12-18, "Established in Udaipur in 2015,." as supplied; About page only,
+  // where place names may appear)
+  established: 'Established in Udaipur in 2015',
+  // Founder portrait supplied by the client (2026-11-24); name from the client (2026-12-02); role, degree, bio and quote
+  // from the client (2026-12-18, as supplied; "Founder" before).
   founder: {
     name: 'Nishit Baldwa',
-    role: 'Founder',
+    role: 'Founder & Director',
+    degree: 'B.Arch',
+    bioLabel: 'About the founder',
+    bio: [
+      'A graduate of Aayojan School of Architecture and Design, Nishit Baldwa founded Baldwa & Associates in 2015 with a vision to bridge the gap between architectural design and project execution.',
+      "Drawing inspiration from his family's background in marble and real estate, he established an independent practice focused on purposeful design, functionality and precision in execution.",
+      'Under his leadership, Baldwa & Associates has grown into a multidisciplinary practice with domestic and international project exposure, integrating architecture, engineering, interiors and digital construction technologies.',
+    ],
+    // shown in two parts: the second in gold (the gold accent the old quotes had)
+    quote: ['To build not just what stands,', 'but what serves.'] as [string, string],
     // black and white portrait from the client (2026-12-02), shown as a framed photo on the About slide (founder.webp and the
     // cut-out made from it, founder-cutout.webp, are no longer used)
     image: { src: '/images/about/founder-portrait.webp', alt: 'Black and white portrait of Nishit Baldwa, founder of Baldwa and Associates, smiling in a checked blazer with arms folded, in front of a slat wall', width: 853, height: 1280 },
@@ -243,10 +254,10 @@ export const SERVICE_PHOTOS: Record<string, Photo[]> = {
     { src: '/images/projects/bedroom-mural-wall.webp', alt: 'Bedroom with a botanical mural wall framed in carved white panels, a TV unit, wall lanterns and a patterned rug', label: 'Bedroom' },
   ],
   bim: [
-    { src: '/images/services/bim-site-team.webp', alt: 'Drone view of the site team in hard hats and safety vests on a reinforced slab during a concrete pour', label: 'Slab pour' }, // client, 2026-12-09 (replaced the plant services yard, now on the Projects page)
-    { src: '/images/services/bim-concrete-pump.webp', alt: 'Drone view of a transit mixer feeding a concrete pump on site, between flowering bougainvillea', label: 'Concrete pump' }, // client, 2026-12-09
-    { src: '/images/services/bim-apartment-model.webp', alt: '3D model of a white seven-storey apartment building with glass balconies and timber accents', label: '3D model' }, // client, 2026-12-09 (replaced the Residence render)
-    { src: '/images/services/bim-exploded-model.webp', alt: 'Exploded 3D model of a house: roof, floors, facade panels and windows lifted apart above the concrete frame, with colour-coded service pipes', label: 'BIM model' }, // client, 2026-12-09
+    { src: '/images/services/bim-glass-roof-model.webp', alt: 'BIM model of a building with a curved glass grid roof and flowing horizontal louvres, shown in colour among line-drawn neighbouring blocks', label: 'Glass roof model' }, // client, 2026-12-19 (replaced the slab pour drone photo)
+    { src: '/images/services/bim-section-facade.webp', alt: 'Building section with floor levels beside a cutaway 3D model of a tower with curved facade panels and a sculpted roof', label: 'Section and 3D model' }, // client, 2026-12-19 (replaced the concrete pump; whole sheet centred at 4:3 on its own white so it isn't cropped)
+    { src: '/images/services/bim-ceiling-plan-2.webp', alt: 'Ground floor ceiling plan of a retail building, its areas coloured by ceiling level, with a legend and title block', label: 'Ceiling plan' }, // client, 2026-12-19 (replaced the apartment building model; whole sheet at 4:3)
+    { src: '/images/services/bim-zone-plan.webp', alt: 'Floor plan of a large curved building divided by red lines into seven numbered zones', label: 'Zone plan' }, // client, 2026-12-19 (replaced the exploded house model)
     // the bed sections drawing was taken off on request (client, 2026-12-02)
   ],
 };

@@ -3439,58 +3439,58 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/services/bim-apartment-model.webp": {
-  "w": 1198,
-  "h": 1313,
-  "s": [
-   [
-    "/images/w/480/services/bim-apartment-model.webp",
-    480
-   ],
-   [
-    "/images/w/800/services/bim-apartment-model.webp",
-    800
-   ]
-  ]
- },
- "/images/services/bim-concrete-pump.webp": {
-  "w": 1600,
-  "h": 900,
-  "s": [
-   [
-    "/images/w/480/services/bim-concrete-pump.webp",
-    480
-   ],
-   [
-    "/images/w/800/services/bim-concrete-pump.webp",
-    800
-   ]
-  ]
- },
- "/images/services/bim-exploded-model.webp": {
-  "w": 1448,
-  "h": 1086,
-  "s": [
-   [
-    "/images/w/480/services/bim-exploded-model.webp",
-    480
-   ],
-   [
-    "/images/w/800/services/bim-exploded-model.webp",
-    800
-   ]
-  ]
- },
- "/images/services/bim-site-team.webp": {
+ "/images/services/bim-ceiling-plan-2.webp": {
   "w": 1600,
   "h": 1200,
   "s": [
    [
-    "/images/w/480/services/bim-site-team.webp",
+    "/images/w/480/services/bim-ceiling-plan-2.webp",
     480
    ],
    [
-    "/images/w/800/services/bim-site-team.webp",
+    "/images/w/800/services/bim-ceiling-plan-2.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/bim-glass-roof-model.webp": {
+  "w": 1536,
+  "h": 1024,
+  "s": [
+   [
+    "/images/w/480/services/bim-glass-roof-model.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/bim-glass-roof-model.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/bim-section-facade.webp": {
+  "w": 1672,
+  "h": 1254,
+  "s": [
+   [
+    "/images/w/480/services/bim-section-facade.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/bim-section-facade.webp",
+    800
+   ]
+  ]
+ },
+ "/images/services/bim-zone-plan.webp": {
+  "w": 1600,
+  "h": 1200,
+  "s": [
+   [
+    "/images/w/480/services/bim-zone-plan.webp",
+    480
+   ],
+   [
+    "/images/w/800/services/bim-zone-plan.webp",
     800
    ]
   ]
