@@ -176,8 +176,8 @@ export default function AboutSlides() {
       <div className="ab2-pin">
         <div className="ab2-track" ref={track}>
 
-          {/* 1. About us (client, 2026-12-18): the year founded, the founder's quote, his bio (in place of the brief's About
-              paragraph, body[0]), the figures and his portrait. His name heads the bio, so the quote has no attribution here. */}
+          {/* 1. About us (client, 2026-12-18; order 2026-12-19): the year founded and the founder's quote, his bio (in place of
+              the brief's About paragraph, body[0]), then the figures with his name and role at their right, and his portrait. */}
           <div className="ab2-slide ab2-s-about" id="ab2-s0">
             <div className="ab2-in">
               <Head i={0} {...HEADS[0]} h1 />
@@ -185,16 +185,9 @@ export default function AboutSlides() {
                 <div className="ab2-about-copy">
                   <div className="ab2-about-top ab2-rise">
                     <p className="ab2-est">{ABOUT.established}</p>
-                    <p className="ab2-quote"><span className="ab2-qmark" aria-hidden="true" /><span>{q1}</span><strong>{q2}</strong></p>
+                    <p className="ab2-quote"><span className="ab2-qmark" aria-hidden="true" /><span>{q1}</span>{' '}<strong>{q2}</strong></p>
                   </div>
-                  <div className="ab2-bio ab2-rise">
-                    <h2 className="ab2-bio-head">
-                      <span className="ab2-bio-l">{f.bioLabel}</span>
-                      <span className="ab2-bio-name">{f.name}</span>
-                      <span className="ab2-bio-role">{f.role} <i aria-hidden="true">|</i> {f.degree}</span>
-                    </h2>
-                    <div className="ab2-lede ab2-bio-text">{f.bio.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}</div>
-                  </div>
+                  <div className="ab2-lede ab2-bio-text ab2-rise">{f.bio.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}</div>
                   <dl className="ab2-stats ab2-rise">
                     {ABOUT.stats.map((s, k) => (
                       <div key={k} className="ab2-stat">
@@ -203,6 +196,10 @@ export default function AboutSlides() {
                       </div>
                     ))}
                   </dl>
+                  <p className="ab2-bio-head ab2-rise">
+                    <strong className="ab2-bio-name">{f.name}</strong>
+                    <span className="ab2-bio-role">{f.role} <i aria-hidden="true">|</i> {f.degree}</span>
+                  </p>
                 </div>
                 <figure className="ab2-founder ab2-rise">
                   <img src={f.image.src} alt={f.image.alt} width={f.image.width} height={f.image.height} fetchPriority="high" />

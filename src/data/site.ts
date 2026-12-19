@@ -90,7 +90,6 @@ export const ABOUT = {
     name: 'Nishit Baldwa',
     role: 'Founder & Director',
     degree: 'B.Arch',
-    bioLabel: 'About the founder',
     bio: [
       'A graduate of Aayojan School of Architecture and Design, Nishit Baldwa founded Baldwa & Associates in 2015 with a vision to bridge the gap between architectural design and project execution.',
       "Drawing inspiration from his family's background in marble and real estate, he established an independent practice focused on purposeful design, functionality and precision in execution.",

@@ -96,6 +96,9 @@ export type GalleryPhoto = { src: string; alt: string; label: string; category: 
 export const PROJECT_PHOTOS: GalleryPhoto[] = [
   ...projects.filter((p) => p.image).map((p) => ({ src: p.image!, alt: `${p.name}: ${p.type}`, label: p.name, category: p.category })),
   { src: '/images/projects/living-room-terracotta.webp', alt: 'Living room with terracotta sofas, a round timber coffee table, a woven rug and a sculpted wall panel', label: 'Living room', category: 'Residential' },
+  // client, 2026-12-19 (pasted in chat): first in the Commercial filter, so keep them ahead of every other Commercial photo
+  { src: '/images/projects/gallery/virtual-binz-interior-01.webp', alt: 'Office cabin with a sage green wall unit, a palm leaf mural, lit display shelves, tan leather sofas and a timber desk', label: 'Virtual Binz Interior', category: 'Commercial' },
+  { src: '/images/projects/gallery/virtual-binz-interior-02.webp', alt: 'Office cabin with a framed leaf mural behind a timber desk, lit shelving and a grey tiled wall with glowing metal screens', label: 'Virtual Binz Interior', category: 'Commercial' },
   { src: '/images/projects/grocery-store.webp', alt: 'Grocery store interior with arched timber shelving bays, glass-front fridges and a timber counter', label: 'Grocery store', category: 'Commercial' },
   { src: '/images/projects/study-curved-timber.webp', alt: 'Study and lounge with curved timber wall panels, open display shelves, rounded armchairs and a desk by the door', label: 'Study and lounge', category: 'Residential' },
   { src: '/images/projects/bedroom-mural-wall.webp', alt: 'Bedroom with a botanical mural wall framed in carved white panels, a TV unit, wall lanterns and a patterned rug', label: 'Bedroom', category: 'Residential' },

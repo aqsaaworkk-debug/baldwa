@@ -3261,6 +3261,34 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
+ "/images/projects/gallery/virtual-binz-interior-01.webp": {
+  "w": 1600,
+  "h": 844,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/virtual-binz-interior-01.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/virtual-binz-interior-01.webp",
+    800
+   ]
+  ]
+ },
+ "/images/projects/gallery/virtual-binz-interior-02.webp": {
+  "w": 1519,
+  "h": 1036,
+  "s": [
+   [
+    "/images/w/480/projects/gallery/virtual-binz-interior-02.webp",
+    480
+   ],
+   [
+    "/images/w/800/projects/gallery/virtual-binz-interior-02.webp",
+    800
+   ]
+  ]
+ },
  "/images/projects/grocery-store.webp": {
   "w": 718,
   "h": 962,
